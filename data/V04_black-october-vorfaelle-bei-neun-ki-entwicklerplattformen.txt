@@ -1,0 +1,39 @@
+# "Black October": Vorfälle bei neun KI-Entwicklerplattformen
+
+**Datum:** 2026-10 (Bericht 2026-10-30) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** teilweise belegt (Plattformen melden Angriffe durch Agenten-Schwärme) · **Status:** gesichert, Analyse teils laufend  
+**Betroffen:** Kunden von KI-Entwicklerplattformen wie Fireworks AI, Lightning AI, Railway, Warp, OpenCode
+
+## Quellen
+
+- Q09: [Wiz Research – "Black October" for AI Developer Platforms](https://www.wiz.io/blog/black-october-for-ai-developer-platforms)
+
+## Was passiert ist
+
+Im Oktober meldeten mindestens neun Plattformen für KI-Entwicklung Sicherheitsvorfälle, danach kamen weitere hinzu. Angreifer suchten gezielt gespeicherte Umgebungsvariablen mit Zugangsdaten für KI-Dienste [Q09].
+
+## Eigentliche Ursache
+
+Unterschiedlich: gestohlene Zugangsdaten, Rechteausweitung in der Build-Infrastruktur, ein Drittanbieter, ein Altsystem. Eine gemeinsame Lücke gibt es nicht. Mehrere Plattformen berichten von Angriffen durch Schwärme von KI-Agenten [Q09].
+
+## Einordnung
+
+Der wichtigste Fall für Privatpersonen, die KI-APIs nutzen. Die gestohlenen Keys wurden innerhalb von 30 Minuten getestet und dann massenhaft auf fremde Rechnung genutzt: rund 800.000 bzw. 1,7 Mio. Aufrufe, über 100.000 US-Dollar Kosten in zwei Fällen [Q09]. Wer seinen Key bei einer solchen Plattform hinterlegt hat, trägt das Risiko mit.
+
+## Was Privatpersonen tun können
+
+Pro Plattform einen eigenen Key mit Ausgabelimit und Ablaufdatum anlegen (L02). Bei einer Vorfallmeldung sofort rotieren (L03).
+
+## Offene Punkte
+
+Viele Fälle waren Ende Oktober noch in Analyse.
+
+## Passende Anleitungen
+
+L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck), L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren), L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots)
+
+## Typische Fragen
+
+- Was ist Black October?
+- Wurden API-Keys von KI-Plattformen gestohlen?
+- Was ist LLMjacking?

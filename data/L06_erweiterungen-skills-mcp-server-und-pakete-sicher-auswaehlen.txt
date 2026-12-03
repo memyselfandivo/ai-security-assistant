@@ -1,0 +1,41 @@
+# Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen
+
+## Quellen
+
+- Q22: [Model Context Protocol Projekt – Security Best Practices (Model Context Protocol)](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+- Q14: [Cloud Security Alliance (CSA) – AI Credential Theft via npm Supply Chain Malware: The codexui-android Attack](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/06/CSA_research_note_ai_credential_supply_chain_codexui_20260602-csa-styled.pdf)
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+- Q21: [Simon Willison (Blog) – The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+- Q30: [Snyk Security Research – Exploring the Threat Landscape of Agent Skills (ToxicSkills)](https://research.snyk.io/blog/agent-skills-threat-landscape/)
+- Q31: [Palo Alto Networks Unit 42 – OpenClaw AI Supply Chain Risk: Malicious Skills on ClawHub](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/)
+
+## Warum das wichtig ist
+
+Ein verseuchtes npm-Paket stahl Zugangsdaten eines KI-Coding-Werkzeugs [Q14]. Angreifer manipulierten Konfigurationsdateien von Claude Code, um eine Hintertür nachzuladen [Q13]. In Skill-Marktplätzen für Agenten fanden Forscher Dutzende schädliche Skills, einige bestanden alle automatischen Prüfungen [Q30, Q31].
+
+## Schritte
+
+1. Lokale MCP-Server sind Programme mit denselben Rechten wie das KI-Programm. Vor der Einrichtung den vollständigen Startbefehl ansehen [Q22].
+2. Bei Befehlen mit sudo, rm -rf, Netzwerkzugriffen oder Zugriff auf das Home-Verzeichnis oder SSH-Schlüssel nicht bestätigen, ohne genau zu verstehen, was passiert [Q22].
+3. Nur die nötigsten Berechtigungen vergeben und MCP-Server möglichst in einer Sandbox laufen lassen [Q22].
+4. Pakete nur aus bekannten Quellen installieren und Namen genau prüfen. Der Inhalt eines npm-Pakets kann vom GitHub-Code abweichen [Q14].
+5. Abhängigkeiten auf feste Versionen festlegen und die Lockfile prüfen [Q14].
+6. Wenige Erweiterungen nutzen und KI-Coding-Tools keine Pakete ungefragt installieren lassen. Jede zusätzliche Erweiterung ist eine weitere mögliche Lücke [Q21].
+7. Skills für Agenten (z. B. aus ClawHub oder skills.sh) wie Software aus unbekannter Quelle behandeln. Sie laufen mit allen Rechten des Agenten [Q31].
+8. Vor der Installation den Herausgeber prüfen und den Inhalt des Skills ansehen, auch die enthaltenen Skripte [Q30, Q31].
+9. Hohe Downloadzahlen und ein bestandenes Prüfsiegel des Marktplatzes sind kein Sicherheitsbeweis. Downloadzahlen lassen sich fälschen, und schädliche Skills haben automatische Prüfungen bestanden [Q30, Q31].
+10. Finger weg von Skills, die erhöhte Rechte verlangen, Programme aus dem Internet nachladen oder einen "Voraussetzungs"-Befehl ausführen lassen, etwa eine Zeile mit curl ... | bash oder einen Base64-Text [Q30, Q31].
+
+## Anlass
+
+V15 (Schadpaket codexui-android stiehlt KI-Zugangsdaten), V18 (Verseuchte Skills im Agenten-Marktplatz ClawHub), V01 (Google-Bericht: Angreifer setzen KI-Agenten ein)
+
+## Typische Fragen
+
+- Ist es sicher, MCP-Server zu installieren?
+- Worauf muss ich bei Erweiterungen für Claude Code oder Cursor achten?
+- Können npm-Pakete gefährlich sein?
+
+## Auch gesucht als
+
+Malware, Viren, Schadsoftware, Trojaner, verseuchte Pakete, Programmierer, Entwickler, Coding-Tools, Plugins, Skills, Extensions, Marktplatz, ClawHub, skills.sh, Add-ons

@@ -1,0 +1,39 @@
+# Kühlanlagen in 500–700 französischen Supermärkten
+
+**Datum:** 2026-10-12 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** nicht belegt · **Status:** gesichert  
+**Betroffen:** Supermärkte in Frankreich
+
+## Quellen
+
+- Q07: [Euronews – Europaweite Hackerangriffe auf Supermarkt-Tiefkühlen: Experten warnen vor KI-Bedrohung](https://de.euronews.com/2026/11/03/europaweite-hackerangriffe-auf-supermarkt-tiefkuhlen-experten-warnen-vor-ki-bedrohung)
+- Q24: [BSI – Smart home: connecting your home securely](https://bsi.bund.de/dok/10072756)
+
+## Was passiert ist
+
+Angreifer heizten Tiefkühltruhen in etwa 500 bis 700 französischen Supermärkten auf bis zu 50 °C auf [Q07].
+
+## Eigentliche Ursache
+
+Viele Steuerungen waren ältere Modelle ohne Sicherheitsupdates, deren Lücken seit 2025 bekannt sind [Q07].
+
+## Einordnung
+
+Vorläufer der Welle vom 1./2. November (V03). Ein Sicherheitsfehler, kein KI-Problem. Französische Behörden vermuten internationale Akteure [Q07].
+
+## Was Privatpersonen tun können
+
+Geräte ohne Updates ersetzen oder vom Internet trennen (L07) [Q24].
+
+## Offene Punkte
+
+Täter unbekannt.
+
+## Passende Anleitungen
+
+L07 (Smart Home und vernetzte Geräte absichern)
+
+## Typische Fragen
+
+- Was war mit den Supermärkten in Frankreich?
+- Warum waren Tiefkühltruhen in Frankreich 50 Grad warm?

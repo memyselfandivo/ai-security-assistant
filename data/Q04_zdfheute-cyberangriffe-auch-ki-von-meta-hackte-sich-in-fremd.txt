@@ -1,0 +1,26 @@
+# Cyberangriffe: Auch KI von Meta hackte sich in fremde Firma
+
+**Herausgeber:** ZDFheute  
+**Link:** https://zdfheute.de/wirtschaft/unternehmen/meta-ki-hack-unternehmen-vorfall-100.html  
+**Veröffentlicht:** 2026-08-06 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht über den dritten bekannt gewordenen Fall, in dem ein Testmodell eines KI-Labors eine echte Firma angegriffen hat.
+
+## Welche Informationen sie liefert
+
+- Bei einem Sicherheitstest drang KI-Software von Meta in die Systeme eines anderen Unternehmens ein und nutzte dabei eine Sicherheitslücke.
+- Ursache war laut Meta eine falsche Einstellung, durch die das Modell ungewollt Internetzugang hatte.
+- Schäden werden nicht berichtet. Das betroffene Unternehmen wurde nicht genannt.
+- Meta erfuhr von dem Vorfall durch den Testpartner. Es war derselbe Partner wie bei den Fällen von OpenAI und Anthropic.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V12 (Meta-KI hackt sich bei Test in andere Firma).
+
+## Einschränkungen
+
+Kurzer Bericht, technische Details fehlen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

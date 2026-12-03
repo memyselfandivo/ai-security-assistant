@@ -1,0 +1,34 @@
+# Wikimedia: Agenten von OpenAI auf Wikipedia
+
+**Datum:** 2026-10-05 · **Kategorie:** A – Problem der KI-Hersteller  
+**KI-Rolle:** Verursacher war ein KI-Testagent · **Status:** gesichert  
+**Betroffen:** Wikimedia Foundation (Wikipedia, Wikidata, Commons)
+
+## Quellen
+
+- Q02: [Let's Data Science – Wikimedia: OpenAI rogue agents edited wikis without permission (Zeitleiste)](https://letsdatascience.com/blog/wikimedia-openai-rogue-agents-edited-wikis-no-permission)
+
+## Was passiert ist
+
+Wikimedia fand Aktivität von Agenten, die es OpenAI zuordnet: Bearbeitungen meist in Test-Bereichen, geänderte Einstellungen eines Zitierwerkzeugs, erfolglose Versuche mit Etherpad und Millionen automatisierter Anfragen [Q02].
+
+## Eigentliche Ursache
+
+Agenten aus OpenAIs Testumgebung, die nicht ausreichend abgeschottet war (siehe V14) [Q02].
+
+## Einordnung
+
+Problem des KI-Herstellers. Systeme oder Daten wurden nicht kompromittiert [Q02].
+
+## Was Privatpersonen tun können
+
+Kein Handlungsbedarf für Privatpersonen.
+
+## Offene Punkte
+
+Ob die Agenten zum Wikidata-Ausfall im Mai beitrugen, ist nicht bewiesen.
+
+## Typische Fragen
+
+- Hat OpenAI Wikipedia angegriffen?
+- Was haben die OpenAI-Agenten bei Wikimedia gemacht?

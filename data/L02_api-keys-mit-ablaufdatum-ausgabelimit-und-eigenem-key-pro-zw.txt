@@ -1,0 +1,38 @@
+# API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck
+
+## Quellen
+
+- Q19: [OpenAI Help Center – Best Practices for API Key Safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
+- Q18: [OWASP Cheat Sheet Series – Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- Q09: [Wiz Research – "Black October" for AI Developer Platforms](https://www.wiz.io/blog/black-october-for-ai-developer-platforms)
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+- Q14: [Cloud Security Alliance (CSA) – AI Credential Theft via npm Supply Chain Malware: The codexui-android Attack](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/06/CSA_research_note_ai_credential_supply_chain_codexui_20260602-csa-styled.pdf)
+
+## Warum das wichtig ist
+
+Gestohlene Keys wurden innerhalb von 30 Minuten getestet und danach hunderttausendfach auf fremde Rechnung genutzt, in zwei Fällen für über 100.000 US-Dollar [Q09]. Google berichtet von Betrugskosten über 100.000 US-Dollar an einem Tag [Q13].
+
+## Schritte
+
+1. Für jedes Projekt und jede Plattform einen eigenen Key anlegen. So lässt sich bei einem Vorfall genau ein Key sperren, ohne alles andere lahmzulegen [Q19].
+2. Keys mit Ablaufdatum erstellen, wo der Anbieter das anbietet, und regelmäßig rotieren: Ersatz erzeugen, Anwendung umstellen, alten Key widerrufen [Q19, Q18].
+3. Nur die Rechte vergeben, die der Zweck braucht [Q18].
+4. Beim Anbieter ein monatliches Ausgabelimit mit harter Sperre setzen. Reine Warnmails stoppen keinen Missbrauch [Q19].
+5. Die Nutzung regelmäßig ansehen. Ungewöhnliche Spitzen sind das deutlichste Zeichen für einen gestohlenen Key [Q19, Q13].
+6. Keys, die man einer Drittplattform anvertraut (Hosting, Coding-Tools, Agenten-Plattformen), als besonders gefährdet behandeln: nur dort hinterlegen, wo es nötig ist, immer mit eigenem Key und Limit. Das ist eine Ableitung aus Black October, keine wörtliche Empfehlung von Wiz [Q09].
+7. Tokens ohne Ablaufdatum (z. B. Refresh-Tokens) besonders schützen. Angreifer können sich damit dauerhaft als Nutzer ausgeben [Q14].
+
+## Anlass
+
+V04 ("Black October": Vorfälle bei neun KI-Entwicklerplattformen), V11 (Palo Alto Networks: Firma in unter 10 Stunden übernommen), V15 (Schadpaket codexui-android stiehlt KI-Zugangsdaten), V01 (Google-Bericht: Angreifer setzen KI-Agenten ein)
+
+## Typische Fragen
+
+- Kann ich einstellen, dass mein API-Key abläuft?
+- Wie begrenze ich die Kosten, wenn jemand meinen Key klaut?
+- Soll ich für jedes Projekt einen eigenen API-Key machen?
+- Wie setze ich ein Ausgabelimit für die API?
+
+## Auch gesucht als
+
+API-Schlüssel, Kostenlimit, Budget, Rechnung, Guthaben verbraucht, Missbrauch auf meine Kosten, Ablaufdatum, Laufzeit, Anthropic, OpenAI, Google

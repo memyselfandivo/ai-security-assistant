@@ -1,0 +1,24 @@
+# --- Geheimnisse: niemals ins Repository ---
+.env
+.env.*
+
+# --- Große Dateien, die sich neu erzeugen lassen ---
+# Embedding-Modell und Vector Store des Chatbots
+local_storage/
+# Judge-Embedding-Modell und Test-Indizes der Evaluation
+evaluation/evaluation_embedding_models/
+evaluation/evaluation_vector_stores/
+
+# --- Kursmaterial (nicht eigene Arbeit, jederzeit neu vom Kurs erhältlich) ---
+# Der führende / bedeutet: nur im Projektordner selbst, nicht in Unterordnern
+/[0-9]_*.ipynb
+
+# --- Automatisch erzeugte Dateien ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# --- Einstellungen nur für diesen Rechner ---
+.python-version
+.vscode/

@@ -1,0 +1,33 @@
+# Smart Home und vernetzte Geräte absichern
+
+## Quellen
+
+- Q24: [BSI – Smart home: connecting your home securely](https://bsi.bund.de/dok/10072756)
+- Q08: [Pasquale Pillitteri (Blog) – Cyberangriff auf Supermarkt-Tiefkühler in sieben europäischen Ländern](https://pasqualepillitteri.it/de/news/29563/cyberangriff-supermarkt-tiefkuehler-sieben-laender-europa)
+- Q07: [Euronews – Europaweite Hackerangriffe auf Supermarkt-Tiefkühlen: Experten warnen vor KI-Bedrohung](https://de.euronews.com/2026/11/03/europaweite-hackerangriffe-auf-supermarkt-tiefkuhlen-experten-warnen-vor-ki-bedrohung)
+- Q35: [AP (via KPTV) – Cyberattack on blood bank freezers thwarted, follows supermarket fridge hacks](https://www.kptv.com/2026/11/05/cyberattack-blood-bank-freezers-thwarted-follows-supermarket-fridge-hacks/?outputType=amp)
+
+## Warum das wichtig ist
+
+Die Kühlanlagen in Supermärkten wurden manipuliert, weil die Steuerungen offen im Internet hingen, teils mit Werkspasswort und ohne Updates [Q08, Q07]. Dasselbe Muster gilt für Geräte zu Hause.
+
+## Schritte
+
+1. Schon vor dem Kauf prüfen, ob der Hersteller über die Lebensdauer Sicherheitsupdates liefert [Q24].
+2. Für jedes Gerät das Standardpasswort durch ein eigenes ersetzen, mindestens 8 Zeichen, für das WLAN mindestens 20 [Q24].
+3. Am Router die Firewall einschalten, das voreingestellte Passwort ändern und Updates einspielen [Q24].
+4. Geräte nur mit dem Internet verbinden, wenn Fernzugriff wirklich nötig ist. Für den Fernzugriff besser ein VPN nutzen als offene Portfreigaben [Q24].
+5. UPnP am Router abschalten, damit Geräte nicht selbst Verbindungen nach außen öffnen [Q24].
+6. Vernetzte Geräte in ein eigenes WLAN oder ins Gäste-WLAN legen [Q24].
+7. Automatische Updates aktivieren und Geräte ohne Sicherheitsupdates ersetzen oder vom Internet trennen [Q24, Q07].
+8. Wenn ein Dienstleister das Gerät aus der Ferne wartet, nachfragen, wie dieser Zugang geschützt ist. Bei der Blutbank EFS kamen die Angreifer über einen Lieferanten von Kühltechnik herein [Q35].
+
+## Anlass
+
+V03 (Kühlanlagen in Supermärkten in sieben Ländern manipuliert), V08 (Kühlanlagen in 500–700 französischen Supermärkten), V20 (Angriff auf Kühlräume der französischen Blutbank EFS)
+
+## Typische Fragen
+
+- Wie sichere ich mein Smart Home ab?
+- Muss ich das Passwort meiner Kamera ändern?
+- Wie mache ich meinen Router sicher?

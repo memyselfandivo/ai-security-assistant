@@ -1,0 +1,27 @@
+# Drittanbieter-Apps in gewissem Umfang Zugriff auf Ihre Google-Kontodaten gewähren
+
+**Herausgeber:** Google Konto-Hilfe  
+**Link:** https://support.google.com/accounts/answer/14012355?hl=de  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Google-Hilfe dazu, welche Arten von Zugriff Apps bekommen können und wie man sie widerruft.
+
+## Welche Informationen sie liefert
+
+- Vor dem Zustimmen genau prüfen, welche Informationen und Berechtigungen eine App anfordert, und nur vertrauenswürdigen Anbietern Zugriff geben.
+- Das Google-Passwort nie an eine Drittanbieter-App weitergeben, denn ein Passwort gibt uneingeschränkten Zugriff.
+- Es gibt drei Stufen: Profilinformationen abrufen (Name, E-Mail, Bild), Daten abrufen und kopieren (z. B. Kontakte, Fotos) und Daten verwalten (bearbeiten, erstellen, löschen).
+- Bei manchen Apps lässt sich der Zugriff auf eine einmalige Kopie oder auf 30 bzw. 180 Tage begrenzen. Vor dem Ablauf benachrichtigt Google.
+- Zugriffe lassen sich jederzeit auf der Seite der verknüpften Apps entfernen. Danach kann die App nicht mehr auf die Daten zugreifen. Bereits kopierte Daten bleiben beim Anbieter, ihre Löschung muss man dort verlangen.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L12 (Freigaben für Apps und Agenten prüfen und entziehen).
+
+## Einschränkungen
+
+Gilt für Google-Konten, das Prinzip ist bei anderen Anbietern ähnlich.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

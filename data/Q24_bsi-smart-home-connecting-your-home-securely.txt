@@ -1,0 +1,29 @@
+# Smart home: connecting your home securely
+
+**Herausgeber:** BSI  
+**Link:** https://bsi.bund.de/dok/10072756  
+**Veröffentlicht:** 2022-08-01 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Empfehlungen des BSI zur Absicherung vernetzter Geräte im Haushalt. Direkt übertragbar auf die Lehre aus den Kühlanlagen-Angriffen.
+
+## Welche Informationen sie liefert
+
+- Schon vor dem Kauf prüfen, ob der Hersteller über die Lebensdauer Updates liefert. Automatische Updates aktivieren und Geräte ohne Sicherheitsupdates ersetzen.
+- Router: Firewall einschalten, voreingestelltes Passwort ändern, Updates einspielen.
+- Für jedes Gerät ein eigenes Passwort statt des Standardpassworts setzen, mindestens 8 Zeichen, für das WLAN mindestens 20. Zwei-Faktor-Anmeldung nutzen, wo angeboten.
+- Das Smart Home nur mit dem Internet verbinden, wenn Fernzugriff wirklich nötig ist. Für sicheren Fernzugriff wird ein VPN empfohlen.
+- UPnP am Router abschalten, damit Geräte nicht unkontrolliert Verbindungen ins Internet öffnen.
+- Vernetzte Geräte in ein eigenes WLAN oder ins Gäste-WLAN legen.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V03 (Kühlanlagen in Supermärkten in sieben Ländern manipuliert), V08 (Kühlanlagen in 500–700 französischen Supermärkten), V20 (Angriff auf Kühlräume der französischen Blutbank EFS).
+Stützt die Anleitungen: L07 (Smart Home und vernetzte Geräte absichern), L10 (KI-formuliertes Phishing und Kontoschutz).
+
+## Einschränkungen
+
+Stand 2022, Grundsätze weiterhin gültig. Deutsche Fassung auf bsi.bund.de verfügbar.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

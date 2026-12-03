@@ -1,0 +1,36 @@
+# Storm-0940 automatisiert Angriffe mit dem KI-Framework ARTEX
+
+**Datum:** 2026-09 bis 2026-10 (Bericht 2026-10-21) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** belegt · **Status:** gesichert  
+**Betroffen:** Hunderte Organisationen, u. a. Kunden von ConnectWise
+
+## Quellen
+
+- Q12: [SecurityWeek – China APT Uses AI Pentest Tool Artex in ConnectWise Attacks](https://www.securityweek.com/china-apt-uses-ai-pentest-tool-artex-in-connectwise-attacks/amp/)
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+
+## Was passiert ist
+
+Eine mit China verbundene Gruppe nutzte das frei verfügbare KI-Pentest-Framework ARTEX für Passwort-Spraying und den Missbrauch von OAuth-Anwendungen, unter anderem gegen Kunden von ConnectWise [Q12].
+
+## Eigentliche Ursache
+
+Bekannte Methoden (Passwort-Spraying, verwundbare Anwendungen), durch KI stark beschleunigt: über 2.900 Anmeldeversuche pro Minute [Q12].
+
+## Einordnung
+
+KI als Beschleuniger alter Methoden. Ziel waren Firmen und Behörden. Die meisten Versuche scheiterten, über 151.000 Anmeldungen schlugen fehl [Q12].
+
+## Was Privatpersonen tun können
+
+Kein direkter Handlungsbedarf für Privatpersonen. Allgemein schützen starke, einzigartige Passwörter und Passkeys gegen Passwort-Angriffe (L10).
+
+## Passende Anleitungen
+
+L10 (KI-formuliertes Phishing und Kontoschutz)
+
+## Typische Fragen
+
+- Was ist ARTEX?
+- Nutzen chinesische Hacker KI?
+- Was ist mit ConnectWise passiert?

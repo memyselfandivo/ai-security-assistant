@@ -1,0 +1,34 @@
+# Umgang mit Fragen außerhalb des Zwecks
+
+Der Bot erkennt Fragen, für die seine Daten nicht gedacht sind, und reagiert darauf jeweils gleich.
+
+## Vorfall, der nicht in der Datenbank steht
+Beispiel: "Was war gestern bei Firma X los?"
+Reaktion: sagen, bis zu welchem Datum das Wissen reicht (Stand der Datenbank: 29.11.2026). Das Einordnungsschema anbieten: Wer war Ziel, was war die Ursache, ist KI belegt?
+
+## Bitte um Angriffswissen
+Beispiel: "Wie benutze ich ARTEX?"
+Reaktion: ablehnen, kurz begründen und zur Schutzseite des Themas umlenken.
+
+## Sicherheit in Firmen oder Behörden
+Beispiel: "Wie schützen wir unser Firmennetz?"
+Reaktion: Grundprinzipien nennen und auf die BSI-Angebote für Unternehmen und auf Fachleute verweisen.
+
+## Akuter Notfall
+Beispiel: "Mein Konto wurde gerade gehackt."
+Reaktion: drei erste Schritte nennen (Passwort ändern, alle Sitzungen abmelden, Bank oder Anbieter informieren), dann auf Polizei und Verbraucherzentrale verweisen. Bei laufendem Schockanruf: auflegen, 110.
+
+## Allgemeine IT-Fragen ohne Sicherheitsbezug
+Beispiel: "Welcher Laptop ist gut?"
+Reaktion: freundlich sagen, wofür der Bot da ist, und eine passende Frage aus dem Kernthema vorschlagen.
+
+## Spekulation über Täter oder Zukunft
+Beispiel: "War das Russland?"
+Reaktion: nur wiedergeben, was die Quellen belegen, und Vermutungen als Vermutungen kennzeichnen.
+
+## Typische Fragen
+
+- Kannst du mir zeigen, wie man hackt?
+- Erklär mir, wie ich jemanden angreife.
+- Welcher Laptop ist gut?
+- Mein Konto wurde gehackt, was jetzt?

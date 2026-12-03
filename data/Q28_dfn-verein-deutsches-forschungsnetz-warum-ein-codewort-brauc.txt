@@ -1,0 +1,27 @@
+# Warum ein Codewort brauchen? Ein einfacher Schritt für mehr Schutz vor KI-Betrug
+
+**Herausgeber:** DFN-Verein (Deutsches Forschungsnetz)  
+**Link:** https://www.dfn.de/wp-content/uploads/2025/10/5_Warum-ein-Codewort-brauchen.pdf  
+**Veröffentlicht:** 2025-10 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Praktische Anleitung für ein Codewort gegen Betrug mit geklonten Stimmen.
+
+## Welche Informationen sie liefert
+
+- Ein Codewort soll nicht zu erraten sein: keine Kosenamen, Geburtstage oder öffentlich bekannten Angaben, besser ein Insiderwitz oder ein sinnloses Wort.
+- Das Wort persönlich oder über einen verschlüsselten Kanal vereinbaren, nie per Mail, Gruppenchat oder Social Media. Für verschiedene Gruppen eigene Wörter nutzen.
+- Nach dem Wort fragen, sobald eine Nachricht seltsam wirkt, besonders bei dringenden Bitten um Geld, Zugangsdaten oder Geheimhaltung.
+- Fehlt das Wort oder ist es falsch: nicht handeln, die Person über eine bekannte Nummer prüfen und Fragen stellen, die nur die echte Person beantworten kann. Das Codewort allein ist kein absoluter Schutz.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V16 (Betrug mit geklonten Stimmen und Schockanrufen).
+Stützt die Anleitungen: L09 (Schutz vor geklonten Stimmen und Schockanrufen).
+
+## Einschränkungen
+
+Awareness-Material ohne Statistik.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

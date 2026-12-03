@@ -1,0 +1,26 @@
+# What to know after nationwide FAA ground stop (Liveblog)
+
+**Herausgeber:** ABC7 News  
+**Link:** https://abc7news.com/20038887/  
+**Veröffentlicht:** 2026-11-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Liveblog zu den Flugausfällen, Quelle für den Systemausfall bei United Airlines und die Aussagen zum KI-Werkzeug SMART.
+
+## Welche Informationen sie liefert
+
+- Am Montag, 16. November, meldete United Airlines einen systemweiten Ausfall, wenige Tage nach dem FAA-Startstopp. Abflüge verzögerten sich, Flüge in der Luft waren nicht betroffen.
+- United löste das technische Problem später und erklärte, es gebe keinen Hinweis auf ein Sicherheitsproblem.
+- Eine Verbindung zwischen dem United-Ausfall und dem FAA-Startstopp stellt der Bericht nicht her.
+- FAA-Chef Bedford führte den FAA-Startstopp auf fehlerhafte Geräte zurück und sagte, es gebe keinerlei Hinweis auf etwas mit KI. Auch der Entwickler des KI-Werkzeugs SMART wies eine Beteiligung zurück.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V19 (FAA-Startstopp und Ausfälle bei US-Airlines).
+
+## Einschränkungen
+
+Liveblog, Ursache des United-Ausfalls nicht genannt.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

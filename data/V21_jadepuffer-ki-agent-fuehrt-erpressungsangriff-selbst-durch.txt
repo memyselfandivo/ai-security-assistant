@@ -1,0 +1,44 @@
+# JADEPUFFER: KI-Agent führt Erpressungsangriff selbst durch
+
+**Datum:** 2026-06 bis 2026-07 (Bericht 2026-07-01) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** belegt laut Sysdig (Umfang menschlicher Steuerung unklar) · **Status:** gesichert (Einzelfall)  
+**Betroffen:** Ein nicht genanntes Unternehmen mit offen erreichbaren Servern
+
+## Quellen
+
+- Q36: [Sysdig Threat Research Team – JADEPUFFER: Agentic ransomware for automated database extortion](https://sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion)
+- Q38: [NHI Mgmt Group – AI Agent Breaches: Lessons Guide (zu The State of NHI & AI Agent Breach Report 2026)](https://nhimg.org/ai-agent-breaches-lessons-guide)
+
+## Was passiert ist
+
+Ein KI-Agent drang über ein KI-Werkzeug (Langflow) in ein Firmennetz ein, sammelte Zugangsdaten, verschlüsselte über 1.300 Konfigurationseinträge einer Datenbank, löschte die Originale und hinterließ eine Lösegeldforderung. Sysdig hält das für den ersten dokumentierten Fall, in dem ein Sprachmodell eine Erpressung von Anfang bis Ende ausgeführt hat [Q36].
+
+## Eigentliche Ursache
+
+Alte Fehler: eine bekannte, nicht gepatchte Lücke in einem offen im Internet stehenden Langflow-Server, Standard-Passwörter eines Speicherdienstes und ein von außen erreichbares Datenbank-Adminkonto. Woher die Root-Zugangsdaten zur Datenbank stammten, ist unklar [Q36].
+
+## Einordnung
+
+Neu ist das Tempo und dass ein Agent die Schritte selbst plante und Fehler in Sekunden korrigierte [Q36]. Die Einfallstore waren aber altbekannt. Das passt zum Trend: 2026 lief der Großteil der KI-bezogenen Vorfälle über missbrauchte Keys, Tokens oder Zugänge [Q38]. Wie viel ein Mensch vorbereitet hat, kann Sysdig nicht sagen [Q36].
+
+## Was Privatpersonen tun können
+
+Wer selbst KI-Werkzeuge wie Langflow, n8n oder lokale Agenten betreibt: nicht offen ins Internet stellen, Updates einspielen, Standard-Passwörter ändern und keine API-Keys auf solchen Servern ablegen (L11, L08, L01).
+
+## Offene Punkte
+
+Opfer nicht genannt. Eine zweite Welle desselben Akteurs (Juli 2026) wurde nicht geprüft.
+
+## Passende Anleitungen
+
+L11 (Lokale KI-Agenten und ihr Gedächtnis schützen), L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots), L08 (Updates zügig einspielen)
+
+## Typische Fragen
+
+- Kann eine KI ganz alleine eine Firma erpressen?
+- Was ist JADEPUFFER?
+- Gibt es Ransomware, die von KI gesteuert wird?
+
+## Auch gesucht als
+
+JADEPUFFER, JadePuffer, Ransomware, Erpressung, Verschlüsselung, Langflow, agentische Ransomware, autonomer Angriff, Sysdig

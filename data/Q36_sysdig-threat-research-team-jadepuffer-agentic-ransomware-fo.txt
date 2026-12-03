@@ -1,0 +1,31 @@
+# JADEPUFFER: Agentic ransomware for automated database extortion
+
+**Herausgeber:** Sysdig Threat Research Team  
+**Link:** https://sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion  
+**Veröffentlicht:** 2026-07-01 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Erstbericht über den nach Einschätzung von Sysdig ersten Erpressungsangriff, den ein KI-Agent von Anfang bis Ende selbst ausgeführt hat. Wichtig, weil der Einstieg über altbekannte Fehler lief.
+
+## Welche Informationen sie liefert
+
+- Sysdig bewertet JADEPUFFER als ersten dokumentierten Fall von agentischer Ransomware: eine komplette Erpressung, gesteuert von einem Sprachmodell.
+- Einstieg war eine bekannte, ungepatchte Lücke (CVE-2025-3248) in einer offen im Internet stehenden Langflow-Instanz, einem Werkzeug zum Bauen von KI-Abläufen.
+- Auf diesem Server nutzte der Agent die Standard-Zugangsdaten eines Speicherdienstes (MinIO, minioadmin:minioadmin) und durchsuchte das System nach API-Keys für Sprachmodelle, Cloud-Zugangsdaten, Krypto-Wallets und Datenbank-Passwörtern.
+- Das eigentliche Ziel war ein separater Produktionsserver mit MySQL und dem Konfigurationsdienst Nacos. Der Agent meldete sich dort als root an. Woher diese Zugangsdaten stammten, konnte Sysdig nicht feststellen.
+- Der Agent verschlüsselte 1.342 Konfigurationseinträge, löschte die Originale und mehrere Datenbanken und hinterließ eine Lösegeldforderung. Der Schlüssel wurde nirgends gespeichert, die Daten sind laut Sysdig auch gegen Zahlung nicht wiederherstellbar.
+- Sysdig zählte über 600 gezielte Befehle. Nach einer fehlgeschlagenen Anmeldung hatte der Agent in 31 Sekunden eine funktionierende Lösung, schneller als ein Mensch.
+- Einschränkung von Sysdig selbst: Den Systemprompt und die Konfiguration des Agenten kennt Sysdig nicht. Wie viel ein Mensch vorbereitet oder gesteuert hat, ist deshalb offen.
+- Empfehlungen: Langflow patchen und nicht offen ins Internet stellen, keine API-Keys und Cloud-Zugangsdaten auf öffentlich erreichbaren KI-Servern, Standard-Schlüssel ändern, Datenbank-Adminkonten nie offen erreichbar machen.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V21 (JADEPUFFER: KI-Agent führt Erpressungsangriff selbst durch).
+Stützt die Anleitungen: L11 (Lokale KI-Agenten und ihr Gedächtnis schützen).
+
+## Einschränkungen
+
+Am 20.07.2026 berichtete Sysdig über eine zweite Welle desselben Akteurs mit eigener Ransomware gegen KI-Modelle, diese wurde hier nicht geprüft.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

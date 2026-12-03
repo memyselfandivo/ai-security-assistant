@@ -1,0 +1,43 @@
+# Infostealer stiehlt Einrichtung und Gedächtnis des KI-Agenten OpenClaw
+
+**Datum:** 2026-02 (Bericht 2026-02-16) · **Kategorie:** D – Risiko der eigenen KI-Nutzung  
+**KI-Rolle:** Ziel war ein persönlicher KI-Agent · **Status:** gesichert (Einzelfall)  
+**Betroffen:** Nutzer des lokalen KI-Agenten OpenClaw
+
+## Quellen
+
+- Q29: [The Hacker News – Infostealer Steals OpenClaw AI Agent Configuration Files and Gateway Tokens](https://thehackernews.com/2026/02/infostealer-steals-openclaw-ai-agent.html)
+
+## Was passiert ist
+
+Eine weit verbreitete Schadsoftware zum Datendiebstahl (Infostealer) griff bei einem Opfer die Dateien des lokalen KI-Agenten OpenClaw ab: den Gateway-Token, kryptografische Schlüssel und die Datei mit den Verhaltensregeln des Agenten [Q29].
+
+## Eigentliche Ursache
+
+Der Rechner des Opfers war mit einem gewöhnlichen Infostealer infiziert, vermutlich einer Variante von Vidar. Die Schadsoftware hatte kein Spezialmodul für KI-Agenten, sie sammelte einfach bestimmte Dateien ein. Der Agent speicherte seine Zugangsdaten und sein Wissen über den Nutzer als Dateien auf dem Rechner [Q29].
+
+## Einordnung
+
+Das erste bekannte Beispiel dafür, dass ein persönlicher KI-Agent selbst zur Beute wird. Wer einen Agenten mit vielen Diensten verbindet, legt ein Paket aus Zugängen und privatem Wissen auf seinen Rechner. Experten erwarten, dass Infostealer bald gezielt danach suchen [Q29].
+
+## Was Privatpersonen tun können
+
+Lokale Agenten wie ein Schlüsselbund behandeln: den Rechner sauber halten, den Agenten nicht offen ins Internet stellen, nur nötige Dienste verbinden und bei Verdacht alle Tokens des Agenten erneuern (L11, L03).
+
+## Offene Punkte
+
+Einzelfall vom Februar 2026, also vor dem Zeitraum Juni bis November. Wie viele weitere Opfer es gibt, ist unbekannt.
+
+## Passende Anleitungen
+
+L11 (Lokale KI-Agenten und ihr Gedächtnis schützen), L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren)
+
+## Typische Fragen
+
+- Können Hacker meinen KI-Agenten klauen?
+- Was ist mit OpenClaw passiert?
+- Stiehlt Schadsoftware das Gedächtnis meiner KI?
+
+## Auch gesucht als
+
+OpenClaw, Clawdbot, Moltbot, Infostealer, Vidar, Datendieb, Memory, Gedächtnis, soul.md

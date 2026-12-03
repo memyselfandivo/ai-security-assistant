@@ -1,0 +1,27 @@
+# Telefonbetrug durch Schockanrufe
+
+**Herausgeber:** Polizeiliche Kriminalprävention (polizei-beratung.de)  
+**Link:** https://www.polizei-beratung.de/aktuelles/detailansicht/telefonbetrug-durch-schockanrufe/  
+**Veröffentlicht:** 2026-07-02 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Polizeihinweise zu Schockanrufen. Gilt unverändert, wenn die Stimme per KI gefälscht ist.
+
+## Welche Informationen sie liefert
+
+- Anrufer geben sich als Angehörige, Polizei oder Anwälte aus und erfinden einen Notfall, etwa einen Unfall, eine Operation gegen Bargeld oder eine Kaution.
+- Sie bauen Zeitdruck und einen emotionalen Schock auf, damit man schnell entscheidet.
+- Bei Unsicherheit auflegen und die Person unter der bekannten Nummer zurückrufen, nicht über die Rückruftaste. Im Zweifel die 110 wählen.
+- Keine persönlichen oder finanziellen Angaben machen und nie Geld oder Wertsachen an Unbekannte übergeben. Eine Vertrauensperson oder die Polizei einbeziehen.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V16 (Betrug mit geklonten Stimmen und Schockanrufen).
+Stützt die Anleitungen: L09 (Schutz vor geklonten Stimmen und Schockanrufen).
+
+## Einschränkungen
+
+Erwähnt weder KI-Stimmen noch ein Familien-Codewort, dafür siehe Q28.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

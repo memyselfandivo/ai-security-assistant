@@ -1,0 +1,28 @@
+# Widespread Data Theft Targets Salesforce Instances via Salesloft Drift
+
+**Herausgeber:** Google Threat Intelligence Group (GTIG)  
+**Link:** https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift  
+**Veröffentlicht:** 2025-08-26 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Analyse des Drift-Falls, des Standardbeispiels für missbrauchte Freigaben (OAuth-Tokens) einer KI-Chat-Integration.
+
+## Welche Informationen sie liefert
+
+- Vom 8. bis mindestens 18. August 2025 nutzte die Gruppe UNC6395 gestohlene OAuth-Tokens der Drittanbieter-App Salesloft Drift, eines KI-Chatagenten, um Daten aus vielen Salesforce-Instanzen von Firmen zu exportieren.
+- Ziel war vor allem das Sammeln weiterer Zugangsdaten: Die Angreifer durchsuchten die erbeuteten Daten nach AWS-Schlüsseln, Passwörtern und Tokens.
+- Auch Tokens für die Integration Drift Email waren betroffen. Darüber lasen die Angreifer am 9. August 2025 E-Mails aus sehr wenigen Google-Workspace-Konten, die mit Drift verbunden waren.
+- Salesloft und Salesforce widerriefen am 20. August 2025 alle Tokens der App. Google widerrief die Drift-Email-Tokens und schaltete die Verbindung ab.
+- Empfehlung von Google: alle Tokens, die in Drift gespeichert oder damit verbunden waren, als kompromittiert behandeln, alle Drittanbieter-Verbindungen prüfen, Keys und Tokens widerrufen und erneuern, Berechtigungen einschränken.
+- Laut Google ging der Angriff nicht auf eine Lücke in Salesforce selbst zurück.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L12 (Freigaben für Apps und Agenten prüfen und entziehen).
+
+## Einschränkungen
+
+Vorfall von 2025, also außerhalb des Zeitraums. Dient als Lehrbeispiel. Die Zahl von über 700 betroffenen Organisationen nennen andere Quellen, nicht dieser Bericht.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

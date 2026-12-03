@@ -1,0 +1,39 @@
+# Schadpaket codexui-android stiehlt KI-Zugangsdaten
+
+**Datum:** 2026-04 bis 2026-05 (Bericht 2026-06-02) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** Ziel waren KI-Werkzeuge · **Status:** gesichert  
+**Betroffen:** Nutzer von OpenAI Codex, die das Paket oder die Begleit-Apps installiert hatten
+
+## Quellen
+
+- Q14: [Cloud Security Alliance (CSA) – AI Credential Theft via npm Supply Chain Malware: The codexui-android Attack](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/06/CSA_research_note_ai_credential_supply_chain_codexui_20260602-csa-styled.pdf)
+
+## Was passiert ist
+
+Ein npm-Paket, das sich als Oberfläche für OpenAI Codex ausgab, stahl die lokalen Zugangsdaten aus ~/.codex/auth.json, darunter ein Token ohne Ablaufdatum [Q14].
+
+## Eigentliche Ursache
+
+Ein verseuchtes Paket in einem öffentlichen Paketverzeichnis. Der Schadcode stand nur im veröffentlichten Paket, nicht im GitHub-Repository, und wurde erst nach einem Monat aktiv [Q14].
+
+## Einordnung
+
+Lieferketten-Angriff auf KI-Entwicklerwerkzeuge. Für Privatpersonen, die KI-Coding-Tools nutzen, sehr relevant [Q14].
+
+## Was Privatpersonen tun können
+
+Pakete und Erweiterungen vorsichtig auswählen (L06). Betroffene Tokens widerrufen, das Sperren der Angreifer-Domain reicht nicht (L03). Tokens ohne Ablaufdatum vermeiden (L02).
+
+## Passende Anleitungen
+
+L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen), L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck)
+
+## Typische Fragen
+
+- Gibt es Schadsoftware, die KI-Zugangsdaten stiehlt?
+- Was ist codexui-android?
+- Können npm-Pakete meine Codex-Anmeldung klauen?
+
+## Auch gesucht als
+
+Malware, Viren, Schadsoftware, Trojaner, Programmierer, Entwickler, KI-Coding-Tools, Codex, npm, Android-App

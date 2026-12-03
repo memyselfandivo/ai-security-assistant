@@ -1,0 +1,51 @@
+# Non-Human Identities und Agenten-Rechte einfach erklärt
+
+Wenn in Nachrichten von "Non-Human Identities", "Agent Identity" oder "OAuth" die Rede ist, geht es um eine einfache Frage: Wer oder was darf in meinem Namen auf meine Konten zugreifen?
+
+## Quellen
+
+- Q38: [NHI Mgmt Group – AI Agent Breaches: Lessons Guide (zu The State of NHI & AI Agent Breach Report 2026)](https://nhimg.org/ai-agent-breaches-lessons-guide)
+- Q37: [Google Threat Intelligence Group (GTIG) – Widespread Data Theft Targets Salesforce Instances via Salesloft Drift](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift)
+- Q40: [Google Konto-Hilfe – Drittanbieter-Apps in gewissem Umfang Zugriff auf Ihre Google-Kontodaten gewähren](https://support.google.com/accounts/answer/14012355?hl=de)
+- Q18: [OWASP Cheat Sheet Series – Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+
+## Die Grundidee
+Ein Mensch meldet sich mit Passwort oder Passkey an. Programme und KI-Agenten brauchen ebenfalls einen Ausweis, um auf Dienste zuzugreifen. Diese Ausweise nennt man Non-Human Identities (NHI), also nicht-menschliche Identitäten. Dazu gehören API-Keys, Tokens, Freigaben für Apps und Dienstkonten.
+
+Vergleich: Ein KI-Agent mit Zugriff auf deinen Kalender ist wie eine Person, der du einen Zweitschlüssel für dein Büro gibst. Die Frage ist, welche Türen der Schlüssel öffnet und wie lange er gilt.
+
+## Die wichtigsten Begriffe
+- **Authentication** (Anmeldung): Wer bist du?
+- **Authorization** (Berechtigung): Was darfst du?
+- **API-Key**: ein dauerhafter Schlüssel für einen Dienst, oft ohne Ablaufdatum.
+- **Token**: ein digitaler Ausweis, den ein Programm nach einer Freigabe bekommt. Ein Access Token gilt meist kurz, ein Refresh Token holt neue Access Tokens und gilt oft sehr lange.
+- **OAuth**: das Verfahren hinter "Mit Google anmelden" oder "App X möchte auf deinen Kalender zugreifen". Man gibt einer App Zugriff, ohne ihr das Passwort zu verraten [Q40].
+- **Scope** (Umfang): welche Daten eine Freigabe umfasst, zum Beispiel nur das Profil oder das ganze Postfach.
+- **Delegierte Rechte**: Ein Agent handelt in deinem Namen mit deinen Rechten.
+- **Standing Permission** (Dauerberechtigung): eine Freigabe, die bestehen bleibt, auch wenn niemand sie mehr braucht.
+- **Least Privilege** (minimale Rechte): nur so viele Rechte vergeben, wie die Aufgabe braucht [Q18].
+
+## Warum das gerade wichtig ist
+KI-Agenten brauchen viele solcher Schlüssel, und jeder davon kann gestohlen oder missbraucht werden. Laut einer Auswertung waren 2026 bis Oktober 33 von 53 bekannten Vorfällen mit nicht-menschlichen Identitäten KI-bezogen, und in 79 % davon wurde ein Key, Token oder Zugang missbraucht [Q38].
+
+Das bekannteste Beispiel ist der Drift-Fall von 2025: Angreifer stahlen die Tokens eines KI-Chatagenten, den viele Firmen mit ihren Systemen verbunden hatten, und lasen damit Daten aus [Q37].
+
+## Was das für Privatpersonen heißt
+Die Regeln für Firmen gelten im Kleinen auch zu Hause:
+- Freigaben für Apps und Agenten regelmäßig prüfen und entziehen (L12).
+- API-Keys mit Ablaufdatum und Limit nutzen (L02) und nach Vorfällen erneuern (L03).
+- Agenten nur die nötigsten Rechte geben (L05) und lokale Agenten schützen (L11).
+
+## Für Firmen (nur auf ausdrückliche Nachfrage erklären)
+Fachleute empfehlen für Unternehmen: für jeden Agenten und jeden KI-Key einen Verantwortlichen, minimale und kurzlebige Zugangsdaten, eine Freigabepflicht für zerstörende oder nach außen sendende Aktionen außerhalb des Modells, Ausgabelimits pro Key und einen geprobten Notschalter, der alle Zugänge eines Agenten auf einmal sperrt [Q38]. Für die Umsetzung im Unternehmen auf Fachleute und das BSI verweisen.
+
+## Typische Fragen
+
+- Was sind Non-Human Identities?
+- Was ist OAuth?
+- Was ist der Unterschied zwischen Authentication und Authorization?
+- Was bedeutet Agent Identity?
+
+## Auch gesucht als
+
+NHI, Non-Human Identity, nicht-menschliche Identität, Maschinenidentität, Agent Identity, IAM, Identity and Access Management, OAuth, Scope, Least Privilege, Dienstkonto

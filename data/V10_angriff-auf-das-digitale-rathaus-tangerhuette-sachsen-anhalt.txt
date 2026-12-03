@@ -1,0 +1,34 @@
+# Angriff auf das digitale Rathaus Tangerhütte (Sachsen-Anhalt)
+
+**Datum:** 2026-09 (Bericht 2026-10-14) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** vermutet, nicht bestätigt · **Status:** Ermittlungen laufen  
+**Betroffen:** Gemeinde Tangerhütte, vorsorglich vier weitere Kommunen
+
+## Quellen
+
+- Q06: [KOMMUNAL – Erster KI-Angriff auf eine deutsche Kommune? (Tangerhütte)](https://kommunal.de/erster-ki-angriff-auf-deutsche-kommune-tangerhuette)
+
+## Was passiert ist
+
+Angreifer nutzten eine unbekannte Lücke in der Software des digitalen Rathauses. Sie erreichten nur Testkonten, keine echten Bürgerdaten [Q06].
+
+## Eigentliche Ursache
+
+Eine Zero-Day-Lücke in der Rathaus-Software [Q06].
+
+## Einordnung
+
+KI wird wegen des Tempos vermutet: viele Befehle in sehr kurzer Zeit, Code offenbar während des Angriffs geschrieben. Die Experten haben die Logs nicht selbst ausgewertet, das LKA hat nichts bestätigt [Q06]. Der Bot soll den Fall als vermutet kennzeichnen.
+
+## Was Privatpersonen tun können
+
+Kein Handlungsbedarf für Bürger, echte Daten waren nicht betroffen.
+
+## Offene Punkte
+
+KI-Beteiligung unbestätigt, Ermittlungen laufen.
+
+## Typische Fragen
+
+- Hat eine KI das Rathaus in Tangerhütte gehackt?
+- Gab es den ersten KI-Angriff auf eine deutsche Gemeinde?

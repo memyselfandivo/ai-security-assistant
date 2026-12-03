@@ -1,0 +1,32 @@
+# KI-formuliertes Phishing und Kontoschutz
+
+## Quellen
+
+- Q26: [Verbraucherzentrale – Passkeys als Alternative zu Passwörtern](https://www.verbraucherzentrale.de/node/94842)
+- Q25: [BSI – Software Updates – A Pillar of IT Security](https://bsi.bund.de/dok/6599164)
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+- Q17: [Borncity – Microsoft 365: Ausfall könnte bis zu 7 Milliarden Dollar gekostet haben](https://borncity.com/news/microsoft-365-ausfall-koennte-bis-zu-7-milliarden-dollar-gekostet-haben/)
+- Q24: [BSI – Smart home: connecting your home securely](https://bsi.bund.de/dok/10072756)
+
+## Warum das wichtig ist
+
+Kriminelle nutzen KI, um Phishing-Seiten und Nachrichten zu erstellen [Q13]. Nach dem Microsoft-Ausfall kursierten laut einem Bericht gefälschte Statusmeldungen [Q17].
+
+## Schritte
+
+1. Fehlerfreie Sprache ist kein Echtheitsmerkmal mehr. Auch perfekt formulierte Nachrichten können Phishing sein [Q13].
+2. Passkeys nutzen, wo Dienste sie anbieten. Sie sind an die echte Webseite gebunden und funktionieren auf Fälschungen nicht [Q26].
+3. Bei Passkeys Backup-Codes getrennt aufbewahren und möglichst mehrere Geräte registrieren [Q26].
+4. Wo es keine Passkeys gibt, Zwei-Faktor-Anmeldung einschalten [Q24].
+5. Nach großen Ausfällen oder Vorfällen den Status nur über die offiziellen Seiten des Dienstes prüfen, nicht über Links in Mails [Q17, nicht vollständig geprüft].
+6. Warnungen und Update-Aufforderungen nur aus vertrauenswürdiger Quelle folgen [Q25].
+
+## Anlass
+
+V01 (Google-Bericht: Angreifer setzen KI-Agenten ein), V02 (Microsoft 365: weltweiter Ausfall von Outlook, Teams und Copilot), V07 (Storm-0940 automatisiert Angriffe mit dem KI-Framework ARTEX), V19 (FAA-Startstopp und Ausfälle bei US-Airlines)
+
+## Typische Fragen
+
+- Woran erkenne ich Phishing, wenn die Mails perfekt geschrieben sind?
+- Was sind Passkeys?
+- Ich habe eine Mail zum Microsoft-Ausfall bekommen, ist die echt?

@@ -1,0 +1,28 @@
+# Erster KI-Angriff auf eine deutsche Kommune? (Tangerhütte)
+
+**Herausgeber:** KOMMUNAL  
+**Link:** https://kommunal.de/erster-ki-angriff-auf-deutsche-kommune-tangerhuette  
+**Veröffentlicht:** 2026-10-14 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht über den Angriff auf das digitale Rathaus von Tangerhütte. Wichtig als Beispiel für einen Fall, in dem KI nur vermutet und nicht bestätigt ist.
+
+## Welche Informationen sie liefert
+
+- Das digitale Rathaus von Tangerhütte (Landkreis Stendal, Sachsen-Anhalt) wurde aus Sicherheitsgründen vom Netz genommen. Der Angriff lief über Nacht, ein IT-Mitarbeiter bemerkte am Morgen Unregelmäßigkeiten.
+- Laut Softwarehersteller nutzten die Angreifer eine bis dahin unbekannte Lücke (Zero-Day).
+- Die Angreifer erreichten nur Testkonten und keine echten Bürgerdaten.
+- Vier weitere Kommunen nahmen ihre digitalen Rathäuser vorsorglich vom Netz und fanden keine Angriffsspuren.
+- KI wird vermutet, weil sehr viele Befehle in sehr kurzer Zeit ausgeführt wurden und der Angriffscode offenbar während des Angriffs auf dem Server entwickelt wurde.
+- Die zitierten Experten haben die Logdateien nicht selbst ausgewertet. Das LKA Sachsen-Anhalt hat den KI-Einsatz weder bestätigt noch ausgeschlossen. Die Polizei ermittelt wegen Ausspähens von Daten.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V10 (Angriff auf das digitale Rathaus Tangerhütte (Sachsen-Anhalt)).
+
+## Einschränkungen
+
+Genaues Angriffsdatum fehlt (laut Volksstimme im September 2026). KI-Beteiligung unbestätigt.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

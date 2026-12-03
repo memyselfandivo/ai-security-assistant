@@ -1,0 +1,29 @@
+# Mit Google anmelden: Die App ist weg, der Zugriff ist geblieben
+
+**Herausgeber:** Notebookcheck  
+**Link:** https://www.notebookcheck.com/Mit-Google-anmelden-Die-App-ist-weg-der-Zugriff-ist-geblieben.1398527.0.html  
+**Veröffentlicht:** 2026-09-14 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Verständliche Anleitung, wo man Freigaben für Apps bei Google, Apple, Microsoft und Facebook findet und entfernt.
+
+## Welche Informationen sie liefert
+
+- Wer "Mit Google anmelden" nutzt, gibt einem fremden Dienst ein Token. Dieses Token liegt auf dem Server des Dienstes, deshalb entzieht das Löschen der App den Zugriff nicht.
+- Google: myaccount.google.com/linkedapps. Dort gibt es die Bereiche "Über Google anmelden", "Zugriff auf Ihr Google-Konto" und verknüpfte Konten. Eintrag öffnen und die Anmeldung beenden oder den Zugriff entfernen.
+- Apple: account.apple.com, dann "Anmelden und Sicherheit" und "Mit Apple anmelden". Auf dem iPhone unter Einstellungen, eigener Name, "Mit Apple anmelden". Apple ordnet nach Entwickler, das Entfernen gilt für alle Apps dieses Anbieters.
+- Microsoft: account.microsoft.com/privacy/app-access. Manche Berechtigungen lassen sich nicht widerrufen, wenn ein Administrator sie erteilt hat. Facebook: Einstellungen, Bereich "Apps und Websites".
+- Ein neues Google-Passwort entzieht nur Tokens mit Gmail-Berechtigung. Zugriffe auf Anmeldung, Drive, Kalender und Kontakte bleiben bestehen.
+- Der Widerruf löscht keine Daten beim Drittanbieter. Dafür muss man den Anbieter selbst bitten.
+- Empfehlung: alle Listen durchgehen und alles entfernen, was man nicht wiedererkennt oder seit Monaten nicht genutzt hat.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L12 (Freigaben für Apps und Agenten prüfen und entziehen).
+
+## Einschränkungen
+
+Menüpfade können sich ändern.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

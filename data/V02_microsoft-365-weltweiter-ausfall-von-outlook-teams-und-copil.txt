@@ -1,0 +1,41 @@
+# Microsoft 365: weltweiter Ausfall von Outlook, Teams und Copilot
+
+**Datum:** 2026-11-12 bis 2026-11-14 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** keine (kein Angriff) · **Status:** vorläufig (Abschlussbericht angekündigt)  
+**Betroffen:** Nutzer von Microsoft 365 in über 70 Ländern
+
+## Quellen
+
+- Q15: [The Register – Microsoft blames monster email outage on software defect introduced in July fix](https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026)
+- Q16: [Borncity – Microsoft 365-Ausfall: Über 7,4 Millionen Meldungen weltweit registriert](https://borncity.com/news/microsoft-365-ausfall-ueber-74-millionen-meldungen-weltweit-registriert/)
+- Q17: [Borncity – Microsoft 365: Ausfall könnte bis zu 7 Milliarden Dollar gekostet haben](https://borncity.com/news/microsoft-365-ausfall-koennte-bis-zu-7-milliarden-dollar-gekostet-haben/)
+
+## Was passiert ist
+
+Vom 12. bis 13. November fielen Outlook, Teams, Copilot und weitere Microsoft-365-Dienste weltweit aus, die letzte Kundenmeldung kam am 14. November [Q15]. Es gingen über 7,4 Mio. Störungsmeldungen ein [Q16].
+
+## Eigentliche Ursache
+
+Ein Softwarefehler aus einem Update vom Juli 2026 ließ die Netzwerk-Gateways unter hoher Last hängen. Lasttests liefen auf schwächerer Hardware als im Betrieb, deshalb fiel der Fehler nicht auf. Ausgelöst wurde der Ausfall durch zusätzlichen Verkehr nach einer Teams-Umschaltung bei gleichzeitig rund 14 % weniger Kapazität [Q15, Q16]. Microsoft schloss einen Cyberangriff aus [Q16].
+
+## Einordnung
+
+Kein Hack und kein KI-Problem, sondern ein Betriebsfehler. Viele Menschen vermuten bei so großen Ausfällen automatisch einen Angriff. Der Bot soll das klar richtigstellen. In derselben Woche fielen auch der US-Flugverkehr und Systeme von United Airlines aus (V19). Auch dort gab es keine Hinweise auf einen Angriff, eine Häufung von Pannen ist kein Beweis für einen koordinierten Angriff.
+
+## Was Privatpersonen tun können
+
+Nach großen Ausfällen auf Phishing achten: Kriminelle verschickten laut einem Bericht gefälschte Statusmeldungen [Q17, nicht vollständig geprüft]. Den Status eines Dienstes nur über dessen offizielle Seiten prüfen, nicht über Links in Mails (L10).
+
+## Offene Punkte
+
+Der Abschlussbericht war für den 20.11.2026 angekündigt und wurde nicht geprüft. Die Phishing-Aussage stammt nur aus einem Suchauszug.
+
+## Passende Anleitungen
+
+L10 (KI-formuliertes Phishing und Kontoschutz)
+
+## Typische Fragen
+
+- Warum waren Outlook und Teams im November ausgefallen?
+- War der Microsoft-Ausfall ein Hackerangriff?
+- Was war mit Microsoft 365 los?

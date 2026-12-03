@@ -1,0 +1,40 @@
+# PHP2Shell: Behördenseiten weltweit offline
+
+**Datum:** 2026-10-21 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** KI half beim Finden (Verteidiger) · **Status:** gesichert  
+**Betroffen:** Betreiber von PHP-Webseiten, darunter Behörden in Deutschland, Frankreich, Belgien, den Niederlanden, Finnland und Tschechien
+
+## Quellen
+
+- Q11: [Al Jazeera – World leaders warn of security flaws found in PHP programming language](https://aljazeera.com/news/2026/10/22/world-leaders-warn-against-security-flaw-found-in-php-computer-programming)
+- Q25: [BSI – Software Updates – A Pillar of IT Security](https://bsi.bund.de/dok/6599164)
+
+## Was passiert ist
+
+Zwei schwere Lücken in PHP wurden bekannt. Viele Regierungen nahmen vorsorglich Webseiten vom Netz, in Deutschland das Bundesministerium für Digitales und Staatsmodernisierung [Q11].
+
+## Eigentliche Ursache
+
+Uralte Fehler im PHP-Code, die Codeausführung ohne Passwort erlauben. Sicherheitsforscher von Calif (mit OpenAI) und Wiz fanden sie im August mit Hilfe von KI [Q11].
+
+## Einordnung
+
+Hier hat KI zuerst den Verteidigern geholfen. Gefährlich wurde es, weil Angreifer veröffentlichte Lücken heute sehr schnell ausnutzen. Für Privatpersonen ohne eigene Webseite gab es kein direktes Risiko.
+
+## Was Privatpersonen tun können
+
+Wer selbst eine Webseite, ein Blog oder einen Heimserver mit PHP betreibt, muss sofort aktualisieren. Allgemein gilt: Updates zügig einspielen (L08) [Q25].
+
+## Offene Punkte
+
+Zahl der tatsächlichen Einbrüche unbekannt.
+
+## Passende Anleitungen
+
+L08 (Updates zügig einspielen)
+
+## Typische Fragen
+
+- Was ist PHP2Shell?
+- Warum waren Behördenwebseiten im Oktober offline?
+- Hat KI die PHP-Lücke gefunden?

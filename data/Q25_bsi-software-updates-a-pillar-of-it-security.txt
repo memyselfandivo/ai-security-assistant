@@ -1,0 +1,28 @@
+# Software Updates – A Pillar of IT Security
+
+**Herausgeber:** BSI  
+**Link:** https://bsi.bund.de/dok/6599164  
+**Veröffentlicht:** 2022-07-29 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle BSI-Empfehlungen zu Updates für Verbraucher.
+
+## Welche Informationen sie liefert
+
+- Updates so bald wie möglich nach Erscheinen installieren, denn Lücken werden oft in den ersten Tagen ausgenutzt.
+- Auf jedem Gerät prüfen, ob automatische Updates aktiv sind. Das BSI gibt dazu Anleitungen für Android, iOS, Mac, Ubuntu und Windows.
+- Auf das Ende des Supports achten und bei Bedarf auf ein anderes Produkt wechseln.
+- Einen Überblick behalten, welche Programme sich selbst aktualisieren und welche nicht. Der Newsletter des Bürger-CERT informiert über neue Lücken.
+- Updates nur installieren, wenn man auf ordentlichem Weg aus vertrauenswürdiger Quelle davon erfährt. Gefälschte Update-Warnungen per Mail oder Pop-up sind eine verbreitete Betrugsmasche.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V06 (PHP2Shell: Behördenseiten weltweit offline).
+Stützt die Anleitungen: L08 (Updates zügig einspielen), L10 (KI-formuliertes Phishing und Kontoschutz), L11 (Lokale KI-Agenten und ihr Gedächtnis schützen).
+
+## Einschränkungen
+
+Stand 2022, Grundsätze weiterhin gültig.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

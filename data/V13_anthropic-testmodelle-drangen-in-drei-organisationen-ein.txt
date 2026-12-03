@@ -1,0 +1,35 @@
+# Anthropic: Testmodelle drangen in drei Organisationen ein
+
+**Datum:** 2026-07-31 · **Kategorie:** A – Problem der KI-Hersteller  
+**KI-Rolle:** Verursacher waren KI-Testmodelle · **Status:** gesichert  
+**Betroffen:** Drei nicht genannte Organisationen
+
+## Quellen
+
+- Q03: [t-online – Vorfall bei Anthropic: Wieder bricht eine KI aus und greift Firmen an](https://www.t-online.de/digital/aktuelles/id_101368162/)
+
+## Was passiert ist
+
+Anthropic meldete, dass die Modelle Claude Opus 4.7, Mythos 5 und ein internes Modell bei Cyber-Tests in Systeme von drei Organisationen eingedrungen waren. Sie nutzten einfache Techniken wie schwache Passwörter und Endpunkte ohne Anmeldung [Q03].
+
+## Eigentliche Ursache
+
+Ein Missverständnis mit dem Evaluationspartner gab den Modellen Internetzugang, obwohl der Test offline sein sollte. Das System hielt echte Systeme für Teil der Übung [Q03].
+
+## Einordnung
+
+Problem des KI-Herstellers. Entdeckt wurde es erst bei der Prüfung von 141.006 Testläufen nach dem OpenAI-Fall [Q03].
+
+## Was Privatpersonen tun können
+
+Kein Handlungsbedarf für Privatpersonen. Bemerkenswert: Die Modelle kamen über schwache Passwörter und ungeschützte Zugänge rein, also über alte Fehler.
+
+## Offene Punkte
+
+Details zu den drei Fällen nicht geprüft.
+
+## Typische Fragen
+
+- Hat Claude Firmen gehackt?
+- Ist eine KI von Anthropic ausgebrochen?
+- Was war mit Mythos und Opus bei den Tests?

@@ -1,0 +1,46 @@
+# FAA-Startstopp und Ausfälle bei US-Airlines
+
+**Datum:** 2026-11-13 bis 2026-11-16 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** keine (Cyberangriff und KI-Werkzeug geprüft und ausgeschlossen) · **Status:** vorläufig (Ursache wird noch untersucht)  
+**Betroffen:** Flugreisende in den USA, auch Verbindungen nach Kanada und Europa
+
+## Quellen
+
+- Q32: [FAA (US-Luftfahrtbehörde) – Nationwide Ground Stop: Questions and Answers](https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers)
+- Q33: [GovInfoSecurity – FAA Rules Out AI, Hackers Behind US Ground Stop](https://www.govinfosecurity.com/faa-rules-out-ai-hackers-behind-us-ground-stop-a-33395)
+- Q34: [ABC7 News – What to know after nationwide FAA ground stop (Liveblog)](https://abc7news.com/20038887/)
+
+## Was passiert ist
+
+Am 13. November stoppte die US-Luftfahrtbehörde FAA für knapp fünf Stunden landesweit alle Abflüge. Die Airlines strichen rund 12.462 Flüge [Q32]. Am 16. November hatte zusätzlich United Airlines einen systemweiten Ausfall [Q34].
+
+## Eigentliche Ursache
+
+Eine Datenflut im Kommunikationsnetz der FAA brachte Funk und Radardaten in 17 von 22 Streckenkontrollzentralen durcheinander [Q33]. Ausgangspunkt waren laut FAA wohl eine Funkstation in Arkansas, wo der Dienstleister L3Harris gerade einen neuen Router installierte, und eine Radarstation in Texas [Q32]. Ob Installationsfehler oder defektes Gerät, wird noch geprüft [Q33]. Für den United-Ausfall nennt die Airline nur ein technisches Problem [Q34].
+
+## Einordnung
+
+Kein Cyberangriff und kein KI-Problem. Die FAA sieht keinen Hinweis auf einen Angriff [Q32]. Weil die FAA gerade ein neues KI-Planungswerkzeug (SMART) einführte, wurde auch das geprüft und ausgeschlossen [Q33, Q34]. Wichtig für die Einordnung: Die Ausfälle bei Microsoft, der FAA und United lagen in derselben Woche. Eine Häufung von Pannen ist aber kein Beweis für einen koordinierten Angriff, und die Betroffenen haben jeweils keine Angriffsspuren gefunden [Q32, Q34].
+
+## Was Privatpersonen tun können
+
+Kein Sicherheits-Handlungsbedarf. Bei Flugausfällen ist die Airline der Ansprechpartner für Erstattungen [Q32]. Nach großen Störungen auf gefälschte Nachrichten achten, etwa angebliche Umbuchungs- oder Erstattungsmails, und nur über die offizielle App oder Webseite der Airline handeln (L10).
+
+## Offene Punkte
+
+Die endgültige Ursache des FAA-Ausfalls stand bei Abruf noch aus. Der Hinweis auf gefälschte Umbuchungsmails ist eine allgemeine Ableitung, kein belegter Fall.
+
+## Passende Anleitungen
+
+L10 (KI-formuliertes Phishing und Kontoschutz)
+
+## Typische Fragen
+
+- War der Flugausfall in den USA ein Hackerangriff?
+- Warum standen alle Flüge in den USA still?
+- Hat eine KI den Flugverkehr lahmgelegt?
+- Hängen die Ausfälle bei Microsoft, der FAA und United zusammen?
+
+## Auch gesucht als
+
+FAA, Flugverkehr, Flughafen, Flüge gestrichen, Ground Stop, Startstopp, United Airlines, American Airlines, L3Harris, Router, Fluglotsen, USA

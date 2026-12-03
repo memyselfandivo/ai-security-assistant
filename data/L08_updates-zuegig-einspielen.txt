@@ -1,0 +1,30 @@
+# Updates zügig einspielen
+
+## Quellen
+
+- Q25: [BSI – Software Updates – A Pillar of IT Security](https://bsi.bund.de/dok/6599164)
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+- Q11: [Al Jazeera – World leaders warn of security flaws found in PHP programming language](https://aljazeera.com/news/2026/10/22/world-leaders-warn-against-security-flaw-found-in-php-computer-programming)
+
+## Warum das wichtig ist
+
+Angreifer vergleichen inzwischen mit KI den Code vor und nach einem Update, um frisch geschlossene Lücken sofort auszunutzen [Q13]. Bei PHP2Shell rieten Behörden, nicht aktualisierbare Seiten ganz vom Netz zu nehmen [Q11].
+
+## Schritte
+
+1. Updates so bald wie möglich nach Erscheinen installieren [Q25].
+2. Auf allen Geräten prüfen, ob automatische Updates aktiv sind [Q25].
+3. Auf das Ende des Supports achten und Geräte oder Programme ohne Updates ersetzen [Q25].
+4. Wer eine eigene Webseite, ein Blog oder einen Heimserver betreibt, auch Server-Software wie PHP oder WordPress aktuell halten [Q11].
+5. Updates nur über den offiziellen Weg installieren. Gefälschte Update-Warnungen per Mail oder Pop-up sind eine Betrugsmasche [Q25].
+6. Wer informiert bleiben will, kann den Newsletter des Bürger-CERT beim BSI abonnieren [Q25].
+
+## Anlass
+
+V06 (PHP2Shell: Behördenseiten weltweit offline), V01 (Google-Bericht: Angreifer setzen KI-Agenten ein)
+
+## Typische Fragen
+
+- Muss ich Updates sofort installieren?
+- Wie schalte ich automatische Updates ein?
+- Warum sind Updates jetzt wichtiger wegen KI?

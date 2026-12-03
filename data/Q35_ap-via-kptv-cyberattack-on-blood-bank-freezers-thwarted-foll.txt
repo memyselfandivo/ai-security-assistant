@@ -1,0 +1,30 @@
+# Cyberattack on blood bank freezers thwarted, follows supermarket fridge hacks
+
+**Herausgeber:** AP (via KPTV)  
+**Link:** https://www.kptv.com/2026/11/05/cyberattack-blood-bank-freezers-thwarted-follows-supermarket-fridge-hacks/?outputType=amp  
+**Veröffentlicht:** 2026-11-05 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Agenturbericht zum Angriff auf Kühlräume des französischen Blutspendedienstes EFS.
+
+## Welche Informationen sie liefert
+
+- Am Montag, 2. November, griffen Unbekannte Kühlanlagen an drei Standorten des französischen Blutspendedienstes EFS an, in denen Blutplasma lagert.
+- Betroffen war ein Lieferant von Kühltechnik. Laut Bericht ist das die Firma Coolworld, die erklärte, die Lücke stecke in einem Bauteil eines weiteren Zulieferers und sei nur bei wenigen Geräten ausgenutzt worden.
+- Laut der Zeitung Le Canard Enchaîné versuchten die Angreifer, Temperaturen von normalerweise etwa minus 30 Grad auf bis zu 110 Grad hochzustellen.
+- Gelagert waren Plasmabeutel für Transfusionen und Plasma für die Herstellung von Medikamenten. Sie wurden verlegt oder gesichert.
+- Die Überwachung schlug sofort Alarm, Mitarbeiter griffen rechtzeitig ein. Laut EFS gingen keine Blutprodukte verloren, Blutspende und Versorgung liefen normal weiter.
+- Täter sind nicht bekannt. Die französische Cybersicherheitsbehörde und das Gesundheitsministerium ermitteln.
+- Der Bericht stellt den Fall in eine Reihe mit den Angriffen auf Supermarkt-Kühlanlagen. KI wird im Artikel nicht erwähnt.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V20 (Angriff auf Kühlräume der französischen Blutbank EFS).
+Stützt die Anleitungen: L07 (Smart Home und vernetzte Geräte absichern).
+
+## Einschränkungen
+
+Die genauen Gerätetypen nennt der Bericht nicht. Andere Medien nennen unter Berufung auf BleepingComputer Steuerungen von Danfoss und Copeland/Dixell, das wurde hier nicht geprüft.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

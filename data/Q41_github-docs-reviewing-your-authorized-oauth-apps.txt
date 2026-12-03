@@ -1,0 +1,26 @@
+# Reviewing your authorized OAuth apps
+
+**Herausgeber:** GitHub Docs  
+**Link:** https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Anleitung, wie man auf GitHub die Apps mit Zugriff auf das eigene Konto prüft und entfernt. Relevant für alle, die KI-Coding-Tools mit GitHub verbinden.
+
+## Welche Informationen sie liefert
+
+- Weg: Profilbild oben rechts, Settings, im Bereich Integrations auf Applications, dann der Reiter Authorized OAuth Apps.
+- Unbekannte oder veraltete Apps über das Drei-Punkte-Menü und Revoke entfernen. Mit Revoke all lassen sich alle auf einmal entfernen.
+- Besonders auf neu autorisierte Apps mit weitreichenden Rechten achten, vor allem mit Zugriff auf private Repositories.
+- Für GitHub Apps gibt es eine eigene Übersicht (Review installations), die hier nicht beschrieben wird.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L12 (Freigaben für Apps und Agenten prüfen und entziehen).
+
+## Einschränkungen
+
+Personal Access Tokens werden auf dieser Seite nicht behandelt.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

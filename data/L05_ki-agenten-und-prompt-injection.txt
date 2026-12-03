@@ -1,0 +1,29 @@
+# KI-Agenten und Prompt Injection
+
+## Quellen
+
+- Q20: [OWASP GenAI Security Project – LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- Q21: [Simon Willison (Blog) – The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+## Warum das wichtig ist
+
+Prompt Injection gilt bei OWASP als wichtigstes Risiko für KI-Anwendungen. Je mehr Agenten selbst handeln dürfen, desto größer der mögliche Schaden [Q20].
+
+## Schritte
+
+1. Verstehen, wie der Angriff funktioniert: Anweisungen können in Webseiten, Mails, Dokumenten oder Bildern versteckt sein, die der Agent liest. Sie sind für Menschen oft unsichtbar [Q20].
+2. Die gefährliche Dreierkombination vermeiden: Ein Agent, der private Daten sieht, fremde Inhalte liest und nach außen senden kann, lässt sich zum Datenabfluss missbrauchen [Q21].
+3. Agenten nur die nötigsten Rechte geben und riskante Aktionen (Mails senden, Dateien löschen, Geld) nur nach eigener Bestätigung ausführen lassen [Q20].
+4. Besonders vorsichtig sein, wenn man Werkzeuge verschiedener Herkunft kombiniert, etwa über MCP. Für solche selbst gebauten Kombinationen kann kein Anbieter garantieren [Q21].
+5. Sich nicht auf die Anweisung im Prompt verlassen, das Modell solle fremden Anweisungen nicht folgen. Das ist kein verlässlicher Schutz [Q21].
+6. Es gibt derzeit keine absolut sichere Abwehr. Die Maßnahmen verringern den möglichen Schaden [Q20].
+
+## Anlass
+
+V01 (Google-Bericht: Angreifer setzen KI-Agenten ein)
+
+## Typische Fragen
+
+- Was ist Prompt Injection?
+- Ist es gefährlich, einem KI-Agenten Zugriff auf meine Mails zu geben?
+- Kann eine Webseite meinen KI-Assistenten manipulieren?

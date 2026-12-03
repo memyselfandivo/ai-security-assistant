@@ -1,0 +1,40 @@
+# Betrug mit geklonten Stimmen und Schockanrufen
+
+**Datum:** laufend (2026) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** belegt in Einzelfällen, Umfang unklar · **Status:** laufende Betrugsmasche  
+**Betroffen:** Privatpersonen, besonders ältere Menschen und Familien
+
+## Quellen
+
+- Q27: [Polizeiliche Kriminalprävention (polizei-beratung.de) – Telefonbetrug durch Schockanrufe](https://www.polizei-beratung.de/aktuelles/detailansicht/telefonbetrug-durch-schockanrufe/)
+- Q28: [DFN-Verein (Deutsches Forschungsnetz) – Warum ein Codewort brauchen? Ein einfacher Schritt für mehr Schutz vor KI-Betrug](https://www.dfn.de/wp-content/uploads/2025/10/5_Warum-ein-Codewort-brauchen.pdf)
+
+## Was passiert ist
+
+Betrüger geben sich am Telefon als Angehörige, Polizei oder Anwälte aus und erfinden einen Notfall. Mit KI lassen sich Stimmen inzwischen aus kurzen Aufnahmen nachbilden [Q27, Q28].
+
+## Eigentliche Ursache
+
+Die alte Masche des Schockanrufs, durch KI-Stimmen glaubwürdiger [Q27, Q28].
+
+## Einordnung
+
+Der Fall, der Privatpersonen am direktesten trifft. Die Abwehr ist einfach und braucht keine Technik [Q27, Q28].
+
+## Was Privatpersonen tun können
+
+Auflegen, unter der bekannten Nummer zurückrufen, im Zweifel 110. Ein Familien-Codewort vereinbaren (L09).
+
+## Offene Punkte
+
+Medien berichteten im Oktober 2026 über eine Interpol-Warnkampagne zu Deepfake-Betrug. Diese Quelle konnte nicht geöffnet werden.
+
+## Passende Anleitungen
+
+L09 (Schutz vor geklonten Stimmen und Schockanrufen)
+
+## Typische Fragen
+
+- Kann jemand meine Stimme mit KI nachmachen?
+- Meine Eltern haben einen Schockanruf bekommen, war das KI?
+- Was sind Deepfake-Anrufe?

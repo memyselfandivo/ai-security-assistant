@@ -1,0 +1,35 @@
+# Palo Alto Networks: Firma in unter 10 Stunden übernommen
+
+**Datum:** 2026 Sommer (Bericht 2026-09-16) · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** belegt · **Status:** gesichert (Opfer anonym)  
+**Betroffen:** Ein europäisches IT- und Softwareunternehmen
+
+## Quellen
+
+- Q05: [Semafor – Anatomy of an AI-powered hack](https://www.semafor.com/article/09/16/2026/anatomy-of-an-ai-powered-hack)
+
+## Was passiert ist
+
+Ein Angreifer setzte KI-Agenten ein und drang in unter 10 Stunden bis zu den Cloud-Schlüsseln einer Firma vor. Menschen hätten dafür etwa zwei Wochen gebraucht [Q05].
+
+## Eigentliche Ursache
+
+Einstieg über einen öffentlich erreichbaren API-Endpunkt. Entscheidend waren Passwörter und Tokens, die Entwickler fest in den Code geschrieben hatten. Damit kamen die Agenten ins Build-System und an die Cloud-Schlüssel [Q05].
+
+## Einordnung
+
+KI beschleunigte den Angriff, das eigentliche Einfallstor waren aber alte Fehler: offene Schnittstellen und Secrets im Code. Der Angriff wurde vor dem vollen Erfolg gestoppt [Q05].
+
+## Was Privatpersonen tun können
+
+Genau das passiert auch in Hobbyprojekten: Keys gehören nie in den Code (L01) und sollten begrenzte Rechte haben (L02).
+
+## Passende Anleitungen
+
+L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck)
+
+## Typische Fragen
+
+- Wie schnell kann eine KI eine Firma hacken?
+- Was war der 10-Stunden-Hack?
+- Wie sind die Angreifer mit KI in die Firma gekommen?

@@ -1,0 +1,28 @@
+# The lethal trifecta for AI agents
+
+**Herausgeber:** Simon Willison (Blog)  
+**Link:** https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/  
+**Veröffentlicht:** 2025-06-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Einfache Faustregel, mit der auch Laien prüfen können, ob eine Agenten-Einrichtung gefährlich ist.
+
+## Welche Informationen sie liefert
+
+- Gefährlich wird ein KI-Agent, wenn drei Fähigkeiten zusammenkommen: Zugriff auf private Daten, Kontakt mit nicht vertrauenswürdigen Inhalten und die Möglichkeit, nach außen zu kommunizieren.
+- Mit allen drei kann ein Angreifer Anweisungen in fremden Inhalten verstecken, die den Agenten private Daten lesen und nach außen schicken lassen.
+- Sprachmodelle befolgen Anweisungen, wo immer sie stehen, und können echte nicht zuverlässig von eingeschleusten unterscheiden. Dem Modell zu sagen, es solle nicht gehorchen, ist kein verlässlicher Schutz.
+- Schutzprodukte, die etwa 95 % der Angriffe abfangen, reichen in der Sicherheit nicht.
+- Empfehlung: die drei Fähigkeiten nicht in einem Agenten kombinieren, jedes Werkzeug auf die drei Risiken prüfen und besonders vorsichtig sein, wenn man Werkzeuge verschiedener Herkunft kombiniert, etwa über MCP.
+- Wer Werkzeuge selbst kombiniert, kann sich nicht auf die Anbieter verlassen.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L05 (KI-Agenten und Prompt Injection), L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen).
+
+## Einschränkungen
+
+Meinungsbeitrag eines Einzelnen, aber in der Fachwelt breit aufgegriffen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,26 @@
+# Microsoft 365-Ausfall: Über 7,4 Millionen Meldungen weltweit registriert
+
+**Herausgeber:** Borncity  
+**Link:** https://borncity.com/news/microsoft-365-ausfall-ueber-74-millionen-meldungen-weltweit-registriert/  
+**Veröffentlicht:** 2026-11 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Deutschsprachige Zusammenfassung von Ursachen und Folgen des Microsoft-Ausfalls.
+
+## Welche Informationen sie liefert
+
+- Weltweit gingen mehr als 7,4 Mio. Störungsmeldungen ein, betroffen waren Dienste in über 70 Ländern.
+- Microsoft nennt drei zusammenwirkende Ursachen: einen versteckten Fehler in einem Gateway-Prozess aus dem Juli 2026, Lasttests auf älterer Hardware mit anderen Verkehrsmustern und zusätzlichen Verkehr nach einer Teams-Umschaltung bei rund 14 % weniger Gateway-Kapazität.
+- Microsoft bezeichnete den Vorfall als rein technisches Problem und schloss einen Cyberangriff aus.
+- Die Systeme wurden ab dem 13.11. mit Einzelkorrekturen stabilisiert, die letzte Kundenmeldung kam am 14.11.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V02 (Microsoft 365: weltweiter Ausfall von Outlook, Teams und Copilot).
+
+## Einschränkungen
+
+Blog, Angaben stimmen mit Q15 überein.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

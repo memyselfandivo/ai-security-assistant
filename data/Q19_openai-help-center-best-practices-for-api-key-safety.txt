@@ -1,0 +1,29 @@
+# Best Practices for API Key Safety
+
+**Herausgeber:** OpenAI Help Center  
+**Link:** https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Empfehlungen eines großen KI-Anbieters zum Schutz von API-Keys. Die Grundsätze gelten sinngemäß auch für andere Anbieter.
+
+## Welche Informationen sie liefert
+
+- Jede Person bekommt einen eigenen Key, Keys werden nicht geteilt.
+- Keys mit Ablaufdatum anlegen und regelmäßig rotieren: Ersatz erstellen, Anwendungen umstellen, alten Key widerrufen. Administratoren können eine maximale Laufzeit festlegen.
+- Keys nie in Browser- oder App-Code ausliefern, Anfragen immer über ein eigenes Backend leiten.
+- Keys nie in ein Repository committen, auch private Repositories können durch ein Datenleck offengelegt werden.
+- Den Key als Umgebungsvariable (OPENAI_API_KEY) ablegen, damit der Code ihn nutzt, ohne ihn zu enthalten. Für den Betrieb wird ein Secrets-Manager empfohlen.
+- Nutzung überwachen und monatliche Ausgabelimits mit harter Durchsetzung setzen, denn reine Warnungen stoppen keinen Verkehr. Bei Verdacht sofort rotieren.
+- Optional nur Anfragen von bekannten IP-Adressen zulassen.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck).
+
+## Einschränkungen
+
+Die Seite wird häufig geändert. Bezieht sich auf OpenAI, ähnliche Seiten gibt es bei Anthropic, Google und anderen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

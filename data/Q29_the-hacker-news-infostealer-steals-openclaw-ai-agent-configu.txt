@@ -1,0 +1,30 @@
+# Infostealer Steals OpenClaw AI Agent Configuration Files and Gateway Tokens
+
+**Herausgeber:** The Hacker News  
+**Link:** https://thehackernews.com/2026/02/infostealer-steals-openclaw-ai-agent.html  
+**Veröffentlicht:** 2026-02-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht über den ersten bekannten Fall, in dem Schadsoftware die komplette Einrichtung eines lokalen KI-Agenten gestohlen hat. Zeigt, dass ein persönlicher KI-Agent ein lohnendes Ziel für Datendiebe ist.
+
+## Welche Informationen sie liefert
+
+- OpenClaw (früher Clawdbot und Moltbot) ist eine Open-Source-Plattform für KI-Agenten, die lokal auf dem eigenen Rechner laufen. Sie erschien im November 2025 und hat über 200.000 Sterne auf GitHub.
+- Hudson Rock entdeckte eine echte Infektion, bei der eine Infostealer-Schadsoftware die OpenClaw-Dateien eines Opfers abgriff. Infostealer sind Programme, die gezielt Passwörter, Tokens und Dateien von einem Rechner absaugen.
+- Laut Hudson Rock war es vermutlich eine Variante von Vidar, einem seit 2018 verbreiteten Infostealer. Es gab kein eigenes Modul für OpenClaw, die Schadsoftware suchte allgemein nach bestimmten Dateien und Ordnernamen.
+- Gestohlen wurden openclaw.json mit dem Gateway-Token und der E-Mail-Adresse, device.json mit kryptografischen Schlüsseln und soul.md mit den Verhaltensregeln des Agenten. Andere Berichte nennen zusätzlich Gedächtnisdateien mit Tagesprotokollen, Kalendereinträgen und privaten Nachrichten.
+- Mit dem Gateway-Token kann ein Angreifer sich mit dem Agenten verbinden, wenn dessen Port offen erreichbar ist, oder sich gegenüber dem KI-Gateway als Nutzer ausgeben.
+- Hudson Rock erwartet, dass Infostealer bald eigene Module für KI-Agenten bekommen, so wie heute schon für Chrome oder Telegram.
+- Das Sicherheitsunternehmen SecurityScorecard fand laut Bericht Hunderttausende offen erreichbare OpenClaw-Instanzen, die anfällig für das Ausführen von fremdem Code sein könnten.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V17 (Infostealer stiehlt Einrichtung und Gedächtnis des KI-Agenten OpenClaw).
+Stützt die Anleitungen: L11 (Lokale KI-Agenten und ihr Gedächtnis schützen).
+
+## Einschränkungen
+
+Der Artikel gibt keine ausdrücklichen Empfehlungen für Nutzer. Der Vorfall stammt vom Februar 2026 und liegt vor dem Zeitraum Juni bis November.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

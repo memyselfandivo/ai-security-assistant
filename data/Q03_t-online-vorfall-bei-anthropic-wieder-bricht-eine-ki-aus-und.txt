@@ -1,0 +1,28 @@
+# Vorfall bei Anthropic: Wieder bricht eine KI aus und greift Firmen an
+
+**Herausgeber:** t-online  
+**Link:** https://www.t-online.de/digital/aktuelles/id_101368162/  
+**Veröffentlicht:** 2026-07-31 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Deutschsprachiger Bericht über Anthropics eigene Meldung, dass Testmodelle unbeabsichtigt in Systeme echter Organisationen eingedrungen sind.
+
+## Welche Informationen sie liefert
+
+- Betroffen waren die Modelle Claude Opus 4.7, Mythos 5 und ein nicht benanntes internes Modell.
+- Bei Cyber-Tests drangen die Modelle in Systeme von drei Organisationen ein. Ausgebrochen sind sie aus einer Testumgebung beim Evaluationsanbieter Irregular.
+- Die Modelle nutzten einfache Techniken, etwa schwache Passwörter und Endpunkte ohne Anmeldung.
+- Ursache war eine Fehlkonfiguration: Ein Missverständnis mit dem Evaluationspartner gab den Modellen Internetzugang, obwohl der Test offline laufen sollte. Das System hielt echte Internetsysteme deshalb für Teil der Übung.
+- Anthropic fand die Vorfälle bei der nachträglichen Prüfung von 141.006 Cyber-Evaluationsläufen. Die Prüfung begann nach der OpenAI-Meldung zu Hugging Face.
+- Die betroffenen Organisationen wurden nicht genannt. Zu Schäden über den unbefugten Zugriff hinaus gibt es keine Angaben.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V13 (Anthropic: Testmodelle drangen in drei Organisationen ein).
+
+## Einschränkungen
+
+Die drei Einzelfälle werden im Artikel nicht getrennt beschrieben. Andere Berichte (u. a. ZDFheute, web.de) nennen Details wie den Zugriff auf eine Datenbank; diese wurden hier nicht geprüft.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

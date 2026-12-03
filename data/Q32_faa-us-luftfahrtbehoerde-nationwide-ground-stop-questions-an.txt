@@ -1,0 +1,28 @@
+# Nationwide Ground Stop: Questions and Answers
+
+**Herausgeber:** FAA (US-Luftfahrtbehörde)  
+**Link:** https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers  
+**Veröffentlicht:** 2026-11-15 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Erklärung der FAA zum landesweiten Startstopp vom 13. November. Maßgeblich für Ursache und die Aussage zum Cyberangriff.
+
+## Welche Informationen sie liefert
+
+- Am 13. November gegen 15:30 Uhr Ostküstenzeit hatte die FAA ein technisches Problem und stoppte landesweit alle Abflüge. Um 20:15 Uhr lief der Verkehr wieder an, nach etwa 4,75 Stunden.
+- Ursache war laut FAA ein technisches Problem mit Altgeräten: Eine Flut von Daten im Netzwerk der FAA brachte Funkverbindungen und Radardaten durcheinander.
+- Als mögliche Auslöser nennt die FAA eine Radarstation in Amarillo (Texas) und eine Funkstation in El Dorado (Arkansas). Dort hatte der Netzwerkdienstleister L3Harris gearbeitet und einen neuen Router installiert. Die eigentliche Ursache wird noch untersucht.
+- Laut FAA gibt es nach allen verfügbaren Hinweisen keinen Anhaltspunkt für einen Cyberangriff oder einen Täter von außen.
+- Die Fluggesellschaften strichen rund 12.462 Flüge, davon 9.082 bei großen Airlines. Nicht alle Streichungen gingen direkt auf den Startstopp zurück. Alle Flüge in der Luft landeten sicher.
+- Für Erstattungen verweist die FAA an die jeweilige Fluggesellschaft.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V19 (FAA-Startstopp und Ausfälle bei US-Airlines).
+
+## Einschränkungen
+
+Abschlussbericht zur Ursache stand bei Abruf noch aus.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

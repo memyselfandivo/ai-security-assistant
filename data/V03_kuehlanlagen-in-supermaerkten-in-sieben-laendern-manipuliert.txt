@@ -1,0 +1,45 @@
+# Kühlanlagen in Supermärkten in sieben Ländern manipuliert
+
+**Datum:** 2026-11-01 bis 2026-11-02 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** nicht belegt · **Status:** gesichert (Zahlen vorläufig)  
+**Betroffen:** Supermärkte und kleine Läden in Schweden, Belgien, Luxemburg, Irland, den Niederlanden, Estland und Finnland, laut weiteren Berichten auch in Deutschland
+
+## Quellen
+
+- Q08: [Pasquale Pillitteri (Blog) – Cyberangriff auf Supermarkt-Tiefkühler in sieben europäischen Ländern](https://pasqualepillitteri.it/de/news/29563/cyberangriff-supermarkt-tiefkuehler-sieben-laender-europa)
+- Q07: [Euronews – Europaweite Hackerangriffe auf Supermarkt-Tiefkühlen: Experten warnen vor KI-Bedrohung](https://de.euronews.com/2026/11/03/europaweite-hackerangriffe-auf-supermarkt-tiefkuhlen-experten-warnen-vor-ki-bedrohung)
+- Q24: [BSI – Smart home: connecting your home securely](https://bsi.bund.de/dok/10072756)
+
+## Was passiert ist
+
+In der Nacht vom 1. auf den 2. November stellten Angreifer in vielen Märkten die Temperaturen von Kühl- und Tiefkühlanlagen hoch, teils auf +50 °C. Waren mussten entsorgt werden [Q08, Q07].
+
+## Eigentliche Ursache
+
+Die Steuerungen (vor allem von Danfoss) waren über das Internet erreichbar, oft für die Fernwartung. In den Niederlanden liefen sie laut Danfoss ohne geschütztes Netz und mit dem Standard-Werkspasswort. Danfoss hatte am 13. Oktober geraten, sie vom Netz zu nehmen [Q08].
+
+## Einordnung
+
+Klassischer Sicherheitsfehler, kein KI-Problem. Für einen solchen Angriff braucht man keine KI. Experten sagen nur allgemein, dass KI das Finden solcher Lücken erleichtert [Q07]. Täter und Motiv sind unbekannt.
+
+## Was Privatpersonen tun können
+
+Die Lehre gilt eins zu eins für Smart-Home-Geräte zu Hause: Werkspasswort ändern, Geräte nicht offen ins Internet hängen, Updates einspielen (L07) [Q24].
+
+## Offene Punkte
+
+Fälle in Deutschland (NRW, Niedersachsen, Bayern) und die spätere Bekennung von NoName057(16) wurden nicht an Originalquellen geprüft.
+
+## Passende Anleitungen
+
+L07 (Smart Home und vernetzte Geräte absichern)
+
+## Typische Fragen
+
+- Wer hat die Kühltruhen in den Supermärkten gehackt?
+- War der Supermarkt-Kühlschrank-Hack ein KI-Angriff?
+- Waren auch deutsche Supermärkte betroffen?
+
+## Auch gesucht als
+
+Aldi, Lidl, Edeka, Rewe, Kühlregal, Kühlschrank, Tiefkühltruhe, Supermarkt, Lebensmittel

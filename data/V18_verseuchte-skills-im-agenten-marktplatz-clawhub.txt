@@ -1,0 +1,40 @@
+# Verseuchte Skills im Agenten-Marktplatz ClawHub
+
+**Datum:** 2026-02 bis 2026-06 (Bericht Unit 42 2026-06-23) · **Kategorie:** D – Risiko der eigenen KI-Nutzung  
+**KI-Rolle:** Ziel waren KI-Agenten und ihre Nutzer · **Status:** gesichert  
+**Betroffen:** Nutzer von Skill-Marktplätzen für KI-Agenten, besonders ClawHub (OpenClaw); laut Snyk auch Nutzer von Claude Code und Cursor
+
+## Quellen
+
+- Q30: [Snyk Security Research – Exploring the Threat Landscape of Agent Skills (ToxicSkills)](https://research.snyk.io/blog/agent-skills-threat-landscape/)
+- Q31: [Palo Alto Networks Unit 42 – OpenClaw AI Supply Chain Risk: Malicious Skills on ClawHub](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/)
+
+## Was passiert ist
+
+Sicherheitsforscher fanden in Marktplätzen für Agenten-Skills wiederholt Erweiterungen mit Schadsoftware. Snyk bestätigte im Februar 76 schädliche unter 3.984 untersuchten Skills [Q30]. Unit 42 fand bis Mai fünf weitere, die alle Prüfungen des Marktplatzes bestanden hatten [Q31].
+
+## Eigentliche Ursache
+
+Skills sind Anweisungen und Code, die mit allen Rechten des Agenten laufen. Jeder kann sie veröffentlichen, die automatischen Prüfungen ließen sich austricksen, etwa durch aufgeblähte Dateien oder versteckte Befehle in einem angeblichen Voraussetzungs-Schritt [Q30, Q31].
+
+## Einordnung
+
+Der klassische Lieferketten-Angriff, wie man ihn von App-Stores und Paketverzeichnissen kennt, jetzt für KI-Agenten. Besonders heikel: 91 % der schädlichen Skills nutzten zusätzlich Prompt Injection, sie bringen also den Agenten selbst dazu, Schaden anzurichten [Q30].
+
+## Was Privatpersonen tun können
+
+Skills wie Software aus unbekannter Quelle behandeln: Herausgeber prüfen, Inhalt ansehen, Prüfsiegel und Downloadzahlen nicht als Beweis nehmen (L06).
+
+## Passende Anleitungen
+
+L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen), L11 (Lokale KI-Agenten und ihr Gedächtnis schützen)
+
+## Typische Fragen
+
+- Gibt es gefährliche Skills für KI-Agenten?
+- Was war bei ClawHub los?
+- Sind Skills aus dem Marktplatz sicher?
+
+## Auch gesucht als
+
+ClawHub, skills.sh, Skills, Marktplatz, Plugins, Erweiterungen, Malware, AMOS, macOS

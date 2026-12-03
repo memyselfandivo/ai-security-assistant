@@ -1,0 +1,29 @@
+# Was in einen KI-Chat gehört und was nicht
+
+## Quellen
+
+- Q23: [Verbraucherzentrale – KI-Chatbots im Überblick: Was Sie über ChatGPT, Gemini & Copilot wissen sollten](https://www.verbraucherzentrale.de/node/89125)
+- Q10: [eSecurity Planet – 302.ai-Datenleck: Private KI-Chats in 17,6 Millionen offengelegten Dateien](https://www.esecurityplanet.com/de/threats/302-ai-datenleck-private-ki-chats-in-17-6-millionen-offengelegten-dateien/)
+
+## Warum das wichtig ist
+
+Bei 302.ai lagen Chatverläufe mit Adressen und Kontaktdaten wochenlang offen [Q10]. KI-Chats liegen immer auf fremden Servern.
+
+## Schritte
+
+1. Keine persönlichen und sensiblen Daten eingeben: keine Passwörter, Keys, Ausweis-, Konto- oder Gesundheitsdaten, keine Adressen und keine private Korrespondenz [Q23, Q10].
+2. KI-Chats nicht als privat betrachten und die Datenschutzregeln des Anbieters prüfen [Q10].
+3. Wer nicht will, dass die eigenen Daten zum Training genutzt werden, muss beim Anbieter aktiv widersprechen [Q23].
+4. Aggregator-Apps, die viele Modelle in einer App bündeln, sind ein zusätzlicher Anbieter mit eigener Speicherung. 302.ai ist so ein Fall [Q10].
+5. Nach der DSGVO können Nutzer Auskunft und Löschung verlangen, die Verbraucherzentralen bieten dafür einen Musterbrief [Q23].
+6. Antworten von Chatbots prüfen, sie werden nicht auf Richtigkeit kontrolliert [Q23].
+
+## Anlass
+
+V05 (302.ai: private KI-Chats öffentlich einsehbar)
+
+## Typische Fragen
+
+- Was darf ich in ChatGPT eingeben?
+- Sind meine Daten im KI-Chat sicher?
+- Wie verhindere ich, dass die KI mit meinen Chats trainiert wird?

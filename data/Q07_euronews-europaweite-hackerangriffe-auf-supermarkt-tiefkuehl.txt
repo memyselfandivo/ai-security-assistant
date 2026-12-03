@@ -1,0 +1,29 @@
+# Europaweite Hackerangriffe auf Supermarkt-Tiefkühlen: Experten warnen vor KI-Bedrohung
+
+**Herausgeber:** Euronews  
+**Link:** https://de.euronews.com/2026/11/03/europaweite-hackerangriffe-auf-supermarkt-tiefkuhlen-experten-warnen-vor-ki-bedrohung  
+**Veröffentlicht:** 2026-11-03 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht über die Kühlanlagen-Angriffe in Frankreich und weiteren Ländern mit Experteneinschätzungen. Zeigt, dass die KI-Verbindung eine Vermutung ist.
+
+## Welche Informationen sie liefert
+
+- Betroffen waren Supermarktketten in Belgien, Luxemburg, Estland, den Niederlanden und Irland, auch Schweden meldete Fälle.
+- Einige Wochen zuvor waren Tiefkühltruhen in etwa 500 bis 700 französischen Supermärkten betroffen, die Temperaturen stiegen auf bis zu 50 °C.
+- Niemand hat sich zu den Angriffen bekannt, offiziell beschuldigt wurde niemand. Französische Behörden vermuten beim Angriff vom 12. Oktober internationale Akteure.
+- Laut einer zitierten Expertin waren viele der in Frankreich betroffenen Steuerungen ältere Modelle ohne Sicherheitsupdates, deren Lücken seit 2025 bekannt sind.
+- Zur Rolle von KI sagen Experten nur allgemein, dass KI das Finden und Ausnutzen von Lücken erleichtert. Dass KI bei diesen Angriffen eingesetzt wurde, belegt der Artikel nicht.
+- Vermutungen über einen staatlichen Akteur sind ausdrücklich Experteneinschätzungen und keine Ermittlungsergebnisse.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V03 (Kühlanlagen in Supermärkten in sieben Ländern manipuliert), V08 (Kühlanlagen in 500–700 französischen Supermärkten).
+Stützt die Anleitungen: L07 (Smart Home und vernetzte Geräte absichern).
+
+## Einschränkungen
+
+Hersteller und Passwortfrage werden hier nicht behandelt, dafür siehe Q08.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

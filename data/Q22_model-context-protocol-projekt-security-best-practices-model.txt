@@ -1,0 +1,28 @@
+# Security Best Practices (Model Context Protocol)
+
+**Herausgeber:** Model Context Protocol Projekt  
+**Link:** https://modelcontextprotocol.io/specification/draft/basic/security_best_practices  
+**Veröffentlicht:** Entwurf, laufend gepflegt · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Offizielle Sicherheitshinweise zu MCP. Relevant für Nutzer von KI-Werkzeugen, die MCP-Server installieren.
+
+## Welche Informationen sie liefert
+
+- Lokale MCP-Server sind Programme, die auf dem eigenen Rechner laufen. Ohne Sandbox und Zustimmungsdialog können sie beliebigen Code mit den Rechten des KI-Programms ausführen.
+- Typische Angriffe: ein schädlicher Startbefehl in der Konfiguration, Schadcode im Server selbst oder ein offen erreichbarer lokaler Server.
+- KI-Programme sollen vor der Einrichtung den vollständigen Startbefehl anzeigen und eine ausdrückliche Zustimmung verlangen.
+- Warnsignale in Befehlen sind etwa sudo, rm -rf, Netzwerkzugriffe und Zugriffe auf das Home-Verzeichnis oder SSH-Schlüssel.
+- MCP-Server sollen in einer Sandbox mit minimalen Rechten laufen. Weitere Rechte werden nur gezielt vergeben.
+- Berechtigungen (Scopes) sollen klein beginnen und nur bei Bedarf erweitert werden, damit ein gestohlenes Token wenig Schaden anrichtet.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen), L11 (Lokale KI-Agenten und ihr Gedächtnis schützen).
+
+## Einschränkungen
+
+Großteils technische Spezifikation für Entwickler. Für Nutzer relevant ist vor allem der Teil zu lokalen Servern.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

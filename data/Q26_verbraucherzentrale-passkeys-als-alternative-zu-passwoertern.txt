@@ -1,0 +1,27 @@
+# Passkeys als Alternative zu Passwörtern
+
+**Herausgeber:** Verbraucherzentrale  
+**Link:** https://www.verbraucherzentrale.de/node/94842  
+**Veröffentlicht:** 2024-04-25 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Verständliche Einführung in Passkeys als Schutz gegen Phishing und Passwortdiebstahl.
+
+## Welche Informationen sie liefert
+
+- Passkeys ersetzen Passwörter. Man bestätigt sich per Fingerabdruck, Gesichtserkennung oder PIN, die Anmeldung läuft über ein Schlüsselpaar im Hintergrund.
+- Der öffentliche Schlüssel beim Dienst ist allein wertlos, gestohlene Datenbanken geben Angreifern deshalb keinen Zugang. Der private Schlüssel verlässt das eigene Gerät nicht.
+- Einrichtung: einen Authenticator wählen (FIDO2-Stick, im Betriebssystem eingebaute Verwaltung oder Passwortmanager) und der Anleitung des Dienstes folgen.
+- Nachteile: Bindung an Geräte, aufwendige Wiederherstellung bei Verlust, Wechsel zwischen Betriebssystemen kann schwierig sein.
+- Empfehlungen: Backup-Codes getrennt aufbewahren, möglichst mehrere Geräte registrieren, verlorene Geräte deaktivieren.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L10 (KI-formuliertes Phishing und Kontoschutz).
+
+## Einschränkungen
+
+Stand April 2024. Das BSI empfiehlt Passkeys ebenfalls (laut mehreren Berichten, nicht hier geprüft).
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

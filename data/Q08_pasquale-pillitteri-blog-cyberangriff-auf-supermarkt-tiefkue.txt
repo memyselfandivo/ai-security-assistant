@@ -1,0 +1,30 @@
+# Cyberangriff auf Supermarkt-Tiefkühler in sieben europäischen Ländern
+
+**Herausgeber:** Pasquale Pillitteri (Blog)  
+**Link:** https://pasqualepillitteri.it/de/news/29563/cyberangriff-supermarkt-tiefkuehler-sieben-laender-europa  
+**Veröffentlicht:** 2026-11-02 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Ausführlichste gefundene Zusammenstellung zur Angriffswelle vom 1./2. November mit technischer Ursache. Zahlen sind frühe Angaben und können sich ändern.
+
+## Welche Informationen sie liefert
+
+- Die Angriffe fanden in der Nacht vom 1. auf den 2. November 2026 statt.
+- Betroffen waren vor allem elektronische Steuerungen von Danfoss, die über das Internet erreichbar waren, oft damit eine Wartungsfirma aus der Ferne eingreifen kann.
+- In den Niederlanden hingen die betroffenen Systeme laut Danfoss nicht in einem geschützten Netz und nutzten noch das Standard-Werkspasswort. Danfoss hatte Kunden am 13. Oktober geraten, die Geräte vom Internet zu trennen.
+- Die Angreifer stellten die Solltemperaturen hoch, teils auf +50 °C. Die französische Behörde CERT-FR warnte vor Kompromittierungen von Danfoss-Steuerungen (AK-SM, AK-SC) sowie Überwachungssystemen von Copeland und Dixell.
+- Frühe Zahlen: Schweden 8 ICA- und 7 Coop-Märkte sowie ein Axfood-Lager; Belgien rund 40 Delhaize-, etwa 15 Carrefour- und weitere Märkte; Irland 13 SuperValu-Märkte; Niederlande mindestens 17 meist kleine Betriebe; Estland ein Selver-Markt; Finnland einige K-Märkte.
+- KI wird im Beitrag weder als Angriffswerkzeug noch bei der Abwehr erwähnt.
+- Eine spätere Bekennung der Gruppen NoName057(16) und Z-Pentest ist laut Beitrag nicht unabhängig bestätigt. Lösegeld wurde nicht gefordert.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V03 (Kühlanlagen in Supermärkten in sieben Ländern manipuliert), V20 (Angriff auf Kühlräume der französischen Blutbank EFS).
+Stützt die Anleitungen: L07 (Smart Home und vernetzte Geräte absichern).
+
+## Einschränkungen
+
+Kein etabliertes Medium. Wichtige Aussagen (Werkspasswort, Danfoss-Empfehlung, CERT-FR-Warnung) sollten an den Originalquellen geprüft werden. Fälle in Deutschland (NRW, Niedersachsen, Bayern) stammen aus weiteren Berichten, die hier nicht geprüft wurden.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

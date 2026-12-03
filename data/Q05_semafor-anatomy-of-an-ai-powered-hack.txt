@@ -1,0 +1,31 @@
+# Anatomy of an AI-powered hack
+
+**Herausgeber:** Semafor  
+**Link:** https://www.semafor.com/article/09/16/2026/anatomy-of-an-ai-powered-hack  
+**Veröffentlicht:** 2026-09-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Detaillierter Ablauf eines realen Angriffs, bei dem ein menschlicher Angreifer KI-Agenten einsetzte. Gutes Beispiel dafür, dass fest im Code hinterlegte Zugangsdaten das eigentliche Einfallstor waren.
+
+## Welche Informationen sie liefert
+
+- Opfer war ein europäisches IT- und Softwareunternehmen, dessen Name nicht genannt wird. Der Angriff fand im Sommer 2026 statt.
+- Der Angriff dauerte unter 10 Stunden. Menschliche Angreifer hätten für dieselbe Arbeit etwa zwei Wochen gebraucht.
+- Ablauf: Ein KI-Agent suchte das Internet nach einem Einstieg ab und fand einen öffentlich erreichbaren API-Endpunkt.
+- Danach kartierte ein Agent das interne Netz und wählte die Build-Pipeline und die Code-Repositories als Ziel.
+- Unter-Agenten zogen fest im Code eingetragene Passwörter und Tokens der Entwickler heraus. Damit kamen die Angreifer ins Build- und Deployment-System und an die Schlüssel des Cloud-Kontos.
+- Die Angreifer nutzten auch die KI-Werkzeuge der Firma selbst.
+- Es gab eine Lösegeldforderung, der Angriff wurde aber vor dem vollen Erfolg gestoppt. Der Agent hinterließ einen 80-seitigen technischen Bericht über die Schwachstellen.
+- Quelle der Details ist das Team Unit 42 von Palo Alto Networks, das die Firma bei der Abwehr unterstützte.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V11 (Palo Alto Networks: Firma in unter 10 Stunden übernommen).
+Stützt die Anleitungen: L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots).
+
+## Einschränkungen
+
+Opfer anonym, Angaben stammen vom beteiligten Sicherheitsdienstleister.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

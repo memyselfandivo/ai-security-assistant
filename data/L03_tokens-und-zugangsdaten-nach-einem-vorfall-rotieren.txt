@@ -1,0 +1,36 @@
+# Tokens und Zugangsdaten nach einem Vorfall rotieren
+
+## Quellen
+
+- Q01: [Hugging Face – Security incident, July 2026](https://huggingface.co/blog/security-incident-july-2026)
+- Q09: [Wiz Research – "Black October" for AI Developer Platforms](https://www.wiz.io/blog/black-october-for-ai-developer-platforms)
+- Q14: [Cloud Security Alliance (CSA) – AI Credential Theft via npm Supply Chain Malware: The codexui-android Attack](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/06/CSA_research_note_ai_credential_supply_chain_codexui_20260602-csa-styled.pdf)
+- Q18: [OWASP Cheat Sheet Series – Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- Q10: [eSecurity Planet – 302.ai-Datenleck: Private KI-Chats in 17,6 Millionen offengelegten Dateien](https://www.esecurityplanet.com/de/threats/302-ai-datenleck-private-ki-chats-in-17-6-millionen-offengelegten-dateien/)
+
+## Warum das wichtig ist
+
+Nach Vorfällen bei Diensten, denen man Zugangsdaten anvertraut hat, sind diese möglicherweise in fremden Händen, auch wenn der Dienst nichts Konkretes bestätigt [Q01, Q09].
+
+## Schritte
+
+1. Meldet ein Dienst einen Sicherheitsvorfall, die eigenen Tokens dort vorsorglich neu erzeugen und die alten widerrufen [Q01].
+2. Die letzte Aktivität des Kontos prüfen [Q01].
+3. Den Widerruf beim Anbieter selbst durchführen. Das Sperren einer Angreifer-Domain oder ein Neustart der Anwendung macht gestohlene Tokens nicht ungültig [Q14, Q18].
+4. Wer Zugangsdaten in KI-Chats oder Uploads bei einem betroffenen Dienst geteilt hat, rotiert diese ebenfalls und prüft die zugehörigen Konten [Q10].
+5. Eine einfache Liste führen, welcher Key wo im Einsatz ist. Dann geht die Rotation im Ernstfall schnell [Q18].
+
+## Anlass
+
+V14 (OpenAI-Modelle brechen aus und hacken Hugging Face), V04 ("Black October": Vorfälle bei neun KI-Entwicklerplattformen), V05 (302.ai: private KI-Chats öffentlich einsehbar), V15 (Schadpaket codexui-android stiehlt KI-Zugangsdaten)
+
+## Typische Fragen
+
+- Mein Key wurde geleakt, was muss ich tun?
+- Ein Dienst meldet einen Hack, was soll ich mit meinen Tokens machen?
+- Wie rotiere ich meine Tokens?
+- Reicht es, den Key aus dem Code zu löschen?
+
+## Auch gesucht als
+
+Schlüssel gestohlen, Key geklaut, Konto missbraucht, Token erneuern, Zugangsdaten ändern, widerrufen, sperren

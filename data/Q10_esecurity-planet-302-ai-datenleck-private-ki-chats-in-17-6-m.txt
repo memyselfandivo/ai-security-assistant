@@ -1,0 +1,30 @@
+# 302.ai-Datenleck: Private KI-Chats in 17,6 Millionen offengelegten Dateien
+
+**Herausgeber:** eSecurity Planet  
+**Link:** https://www.esecurityplanet.com/de/threats/302-ai-datenleck-private-ki-chats-in-17-6-millionen-offengelegten-dateien/  
+**Veröffentlicht:** 2026-10-26 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht über offen zugängliche Chatverläufe einer KI-Aggregator-Plattform. Zeigt, dass KI-Chats auf fremden Servern liegen und dort durch einfache Fehler offenliegen können.
+
+## Welche Informationen sie liefert
+
+- 302.ai ist eine Aggregator-Plattform aus Hongkong, über die Nutzer mehrere Modelle (u. a. ChatGPT, Claude, Grok, DeepSeek, Gemini) an einer Stelle nutzen.
+- Offen lagen etwa 17,6 Mio. Dateien mit 22,72 TB: Bilder, Videos, Audio, über 144.000 Chatprotokolle und über 26.000 ZIP-Archive mit Gesprächen und hochgeladenen Dateien.
+- Einige Chats enthielten persönliche Angaben wie Geburtsdatum, Geschlecht, Wohnadresse und Kontaktdaten.
+- Ursache war ein öffentlich zugänglicher Microsoft-Azure-Speicher. Die genaue Fehlkonfiguration wird nicht beschrieben.
+- Forscher von Cybernews fanden den Speicher am 2.8.2026, meldeten ihn am 11.8., am 8.9. war der Zugang geschlossen. Missbrauch ist nicht belegt, aber auch nicht auszuschließen.
+- Empfehlung für Nutzer: KI-Chats nicht für privat halten, keine Adressen, Finanzdaten, private Korrespondenz oder andere identifizierende Angaben teilen, Datenschutzregeln des Anbieters prüfen.
+- Empfehlung für Organisationen: prüfen, was hochgeladen wurde, gefundene Zugangsdaten rotieren, KI-Aggregatoren in die Lieferantenprüfung aufnehmen.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V05 (302.ai: private KI-Chats öffentlich einsehbar).
+Stützt die Anleitungen: L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren), L04 (Was in einen KI-Chat gehört und was nicht).
+
+## Einschränkungen
+
+Gestützt auf die Recherche von Cybernews.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

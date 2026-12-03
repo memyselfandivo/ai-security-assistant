@@ -1,0 +1,54 @@
+from pathlib import Path
+
+from ragas.metrics import (
+    AnswerCorrectness,
+    ContextPrecision,
+    ContextRecall,
+    Faithfulness,
+)
+from ragas.metrics.base import Metric
+
+# --- LLM-Modell-Konfiguration (der "Judge", der die Antworten benotet) ---
+EVALUATION_LLM_MODEL: str = "claude-haiku-5-5"
+EVALUATION_LLM_MAX_NEW_TOKENS: int = 4096
+EVALUATION_LLM_EFFORT: str = "low"
+
+# --- Embedding-Modell-Konfiguration ---
+# Hinweis: Dieses Modell ist auf Englisch trainiert
+EVALUATION_EMBEDDING_MODEL_NAME: str = "BAAI/bge-large-en-v1.5"
+
+# --- Speicherorte für die Evaluation ---
+EVALUATION_ROOT_PATH: Path = Path(__file__).parent
+EVALUATION_RESULTS_PATH: Path = EVALUATION_ROOT_PATH / "evaluation_results/"
+EXPERIMENTAL_VECTOR_STORES_PATH: Path = (
+    EVALUATION_ROOT_PATH
+    / "evaluation_vector_stores/"
+)
+EVALUATION_EMBEDDING_CACHE_PATH: Path = (
+    EVALUATION_ROOT_PATH
+    / "evaluation_embedding_models/"
+)
+
+# --- Ragas-Metriken ---
+EVALUATION_METRICS: list[Metric] = [
+    Faithfulness(),
+    AnswerCorrectness(),
+    ContextPrecision(),
+    ContextRecall(),
+]
+
+# --- Pausen (in Sekunden) für API-Limits ---
+# Für die Anthropic-API reichen wenige Sekunden. Andere Anbieter,
+# vor allem kostenlose, brauchen eventuell eine Minute oder mehr.
+SLEEP_PER_EVALUATION: int = 5
+SLEEP_PER_QUESTION: int = 2
+
+# --- Chunk-Varianten für den Vergleich (Notebook 5) ---
+# Jede Variante bekommt einen eigenen Vector Store.
+# size = Chunk-Größe in Tokens, overlap = Überlappung in Tokens
+CHUNKING_STRATEGY_CONFIGS: list[dict[str, int]] = [
+    {'size': 256, 'overlap': 30},
+    {'size': 512, 'overlap': 50},
+    {'size': 768, 'overlap': 115},
+    {'size': 1024, 'overlap': 200},
+]

@@ -1,0 +1,29 @@
+# Schutz vor geklonten Stimmen und Schockanrufen
+
+## Quellen
+
+- Q27: [Polizeiliche Kriminalprävention (polizei-beratung.de) – Telefonbetrug durch Schockanrufe](https://www.polizei-beratung.de/aktuelles/detailansicht/telefonbetrug-durch-schockanrufe/)
+- Q28: [DFN-Verein (Deutsches Forschungsnetz) – Warum ein Codewort brauchen? Ein einfacher Schritt für mehr Schutz vor KI-Betrug](https://www.dfn.de/wp-content/uploads/2025/10/5_Warum-ein-Codewort-brauchen.pdf)
+
+## Warum das wichtig ist
+
+Schockanrufe gehören zu den häufigsten Betrugsmaschen. KI-Stimmen machen sie glaubwürdiger, die Abwehr bleibt aber dieselbe [Q27, Q28].
+
+## Schritte
+
+1. Warnzeichen kennen: Ein Angehöriger, Polizist oder Anwalt meldet einen Notfall und drängt zu schnellem Handeln [Q27].
+2. Auflegen, wenn man unsicher ist oder sich unter Druck gesetzt fühlt [Q27].
+3. Die Person unter der bekannten Nummer zurückrufen, nicht über die Rückruftaste. Im Zweifel die 110 wählen [Q27].
+4. Keine persönlichen oder finanziellen Angaben machen und nie Geld oder Wertsachen an Unbekannte übergeben [Q27].
+5. Mit der Familie ein Codewort vereinbaren, das niemand erraten kann. Nur persönlich oder verschlüsselt absprechen, nie per Mail oder Gruppenchat [Q28].
+6. Fehlt das Codewort oder ist es falsch, nicht handeln, sondern die Person über eine bekannte Nummer prüfen. Das Codewort allein ist kein absoluter Schutz [Q28].
+
+## Anlass
+
+V16 (Betrug mit geklonten Stimmen und Schockanrufen)
+
+## Typische Fragen
+
+- Wie schütze ich meine Familie vor Schockanrufen mit KI-Stimmen?
+- Was ist ein Familien-Codewort?
+- Was mache ich, wenn angeblich mein Kind anruft und Geld braucht?

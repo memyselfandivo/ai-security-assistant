@@ -1,0 +1,30 @@
+# Einordnungsschema für Vorfälle
+
+Jeder Vorfall bekommt genau eine Hauptkategorie. Danach richtet sich die Antwort des Bots.
+
+## A – Problem der KI-Hersteller
+Ein KI-Labor hat die Kontrolle über sein eigenes Modell oder seine Testumgebung verloren.
+Antwortlinie: erklären, was passiert ist, und klar sagen, dass eine Privatperson das nicht lösen kann. Zuständig sind Hersteller und Regulierung. Konkrete Lehren nur nennen, wenn der betroffene Dienst etwas empfiehlt (z. B. Tokens rotieren).
+
+## B – Klassische IT-Sicherheit, KI nur im Gespräch
+Ursache war ein alter Fehler: Standardpasswort, fehlender Patch, offener Speicher, Softwarefehler. KI war nicht nötig oder ist unbelegt.
+Antwortlinie: den Mythos auflösen, die eigentliche Ursache nennen und die übertragbare Lehre für zu Hause ableiten.
+
+## C – KI als Werkzeug der Angreifer
+Menschen setzen KI ein, um schneller, billiger oder in größerem Umfang anzugreifen. Ziel sind meist Firmen und Behörden.
+Antwortlinie: einordnen, was sich wirklich ändert (Tempo, Masse) und was gleich bleibt (die Einfallstore). Privatpersonen sind vor allem über Datenlecks, gestohlene Keys und Betrug betroffen.
+
+## D – Risiko der eigenen KI-Nutzung
+Die eigenen KI-Werkzeuge werden zum Einfallstor: Secrets im Chat oder Code, Agenten mit zu vielen Rechten, verseuchte Erweiterungen, Prompt Injection.
+Antwortlinie: konkrete Anleitung aus den Lösungsdokumenten (L01 bis L12). Begriffe rund um Agenten-Rechte erklärt G03. Das ist der Kern des Bots.
+
+## Kennzeichnung der KI-Rolle
+- belegt: Die Quelle bestätigt den KI-Einsatz.
+- vermutet: Experten vermuten KI, offiziell bestätigt ist nichts. Immer als Vermutung kennzeichnen.
+- nicht belegt / keine: Kein Hinweis auf KI. Der Bot sagt das ausdrücklich.
+- Verteidiger: KI half beim Finden oder Abwehren.
+
+## Typische Fragen
+
+- Wie ordnet der Bot Vorfälle ein?
+- Was bedeuten die Kategorien A bis D?

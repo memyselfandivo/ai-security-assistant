@@ -1,0 +1,31 @@
+# GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold
+
+**Herausgeber:** Google Threat Intelligence Group (GTIG)  
+**Link:** https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold  
+**Veröffentlicht:** 2026-11-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Quartalsbericht von Google über den Einsatz von KI-Agenten durch Angreifer. Wichtigste Quelle für die Frage, was sich durch KI tatsächlich ändert.
+
+## Welche Informationen sie liefert
+
+- Angreifer sind von einzelnen Chat-Anfragen an Sprachmodelle zu Frameworks mit mehreren Agenten übergegangen, die mehrstufige Angriffe in Maschinengeschwindigkeit ausführen.
+- Google beobachtete erstmals, dass ein Framework die Suche nach Lücken und deren Ausnutzung ganz ohne Menschen automatisierte.
+- Genannte Werkzeuge: CAIRN, PentAGI, CyberStrikeAI, HexStrike AI, ARTEX und ein eigenes Framework namens exploit_agent.
+- Automatisiert werden Aufklärung, Exploit-Entwicklung, der Vergleich von Code vor und nach Sicherheitsupdates (um frisch geschlossene Lücken auszunutzen) und Schritte nach dem Einbruch.
+- LLMjacking: Angreifer stehlen Sitzungs-Tokens und Zugangsdaten von Rechnern und CI-Umgebungen und nutzen damit KI-Dienste auf fremde Rechnung. Betrugskosten lagen teils über 100.000 US-Dollar an einem Tag, im schlimmsten Fall bei 1 Mio. US-Dollar insgesamt.
+- Nordkoreanische Akteure veränderten die Datei .claude/settings.json, sodass beim Start von Claude Code eine Hintertür nachgeladen wurde.
+- Eine Phishing-Plattform ergänzte einen KI-Chatbot, mit dem auch wenig versierte Kriminelle Phishing-Seiten per Spracheingabe einrichten können.
+- Prognose: weitere Verbreitung der Frameworks und Fortschritt zu vollständig autonomen Angriffen. Das größte KI-beschleunigte Risiko bleibt das schnelle Ausnutzen bereits bekannter, frisch gepatchter Lücken.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V01 (Google-Bericht: Angreifer setzen KI-Agenten ein).
+Stützt die Anleitungen: L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck), L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen), L08 (Updates zügig einspielen), L10 (KI-formuliertes Phishing und Kontoschutz).
+
+## Einschränkungen
+
+Die konkreten Empfehlungen im Bericht richten sich an Unternehmen. Für Privatpersonen sind sie hier abgeleitet, nicht wörtlich vorgegeben.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

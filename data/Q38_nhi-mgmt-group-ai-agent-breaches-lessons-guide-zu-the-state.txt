@@ -1,0 +1,29 @@
+# AI Agent Breaches: Lessons Guide (zu The State of NHI & AI Agent Breach Report 2026)
+
+**Herausgeber:** NHI Mgmt Group  
+**Link:** https://nhimg.org/ai-agent-breaches-lessons-guide  
+**Veröffentlicht:** 2026-10 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Auswertung von über 200 Vorfällen mit Non-Human Identities und KI-Agenten. Liefert Trendzahlen und Muster.
+
+## Welche Informationen sie liefert
+
+- Untersucht wurden über 200 Vorfälle mit Non-Human Identities und KI-Agenten von November 2017 bis Oktober 2026, davon 64 KI-bezogen.
+- Anteil KI-bezogener Vorfälle: 2024 waren es 7 von 38 (18 %), 2025 19 von 63 (30 %), 2026 bis zum 7. Oktober 33 von 53 (62 %).
+- Vier Muster: Agenten als Angreifer, Agenten, die durch gelesene Inhalte gekapert werden, Agenten, die mit zu vielen Rechten selbst Schaden anrichten, und die KI-Lieferkette mit gestohlenen KI-Keys (größte Gruppe).
+- In 26 von 33 KI-bezogenen Vorfällen 2026 (79 %) wurde ein Key, Token oder Zugang missbraucht. Dauerhafte und zu breite Berechtigungen ließen Agenten viel mehr erreichen, als ihre Aufgabe brauchte.
+- Anweisungen im Prompt haben als Schutz versagt, Zugriffe müssen technisch begrenzt werden.
+- Empfehlungen: für jeden Agenten und jeden KI-Key einen Verantwortlichen, minimale Rechte, kurzlebige Zugangsdaten, Freigabepflicht für zerstörende oder nach außen sendende Aktionen außerhalb des Modells, Ausgabelimits pro Key und ein geprobter Notschalter, der alle Zugänge eines Agenten sperrt.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V21 (JADEPUFFER: KI-Agent führt Erpressungsangriff selbst durch).
+Stützt die Anleitungen: L12 (Freigaben für Apps und Agenten prüfen und entziehen).
+
+## Einschränkungen
+
+Die Seite wurde laut Herausgeber mit KI-Unterstützung erstellt. Die Zählung umfasst nur öffentlich bekannte Fälle aus der eigenen Datenbank.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

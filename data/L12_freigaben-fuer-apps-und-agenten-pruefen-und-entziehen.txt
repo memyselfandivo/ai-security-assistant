@@ -1,0 +1,40 @@
+# Freigaben für Apps und Agenten prüfen und entziehen
+
+## Quellen
+
+- Q40: [Google Konto-Hilfe – Drittanbieter-Apps in gewissem Umfang Zugriff auf Ihre Google-Kontodaten gewähren](https://support.google.com/accounts/answer/14012355?hl=de)
+- Q39: [Notebookcheck – Mit Google anmelden: Die App ist weg, der Zugriff ist geblieben](https://www.notebookcheck.com/Mit-Google-anmelden-Die-App-ist-weg-der-Zugriff-ist-geblieben.1398527.0.html)
+- Q41: [GitHub Docs – Reviewing your authorized OAuth apps](https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps)
+- Q37: [Google Threat Intelligence Group (GTIG) – Widespread Data Theft Targets Salesforce Instances via Salesloft Drift](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift)
+- Q38: [NHI Mgmt Group – AI Agent Breaches: Lessons Guide (zu The State of NHI & AI Agent Breach Report 2026)](https://nhimg.org/ai-agent-breaches-lessons-guide)
+
+## Warum das wichtig ist
+
+Wer einer App oder einem KI-Agenten Zugriff auf ein Konto gibt, etwa mit "Mit Google anmelden", erzeugt einen digitalen Zweitschlüssel (ein Token). Beim Drift-Fall stahlen Angreifer solche Tokens eines KI-Chatagenten und lasen damit Daten bei vielen Firmen und einige E-Mail-Postfächer [Q37]. 2026 lief der Großteil der KI-bezogenen Vorfälle über missbrauchte Keys, Tokens oder dauerhafte Berechtigungen [Q38].
+
+## Schritte
+
+1. Vor dem Zustimmen lesen, was eine App oder ein Agent will: nur das Profil, Daten kopieren oder Daten verwalten (bearbeiten, löschen). Nur vertrauenswürdigen Anbietern zustimmen [Q40].
+2. Einem Agenten nur so viel erlauben, wie die Aufgabe braucht, zum Beispiel den Kalender lesen statt das ganze Postfach verwalten. Wo angeboten, den Zugriff auf 30 oder 180 Tage begrenzen [Q40, Q38].
+3. Das eigene Passwort nie an eine App oder einen Agenten weitergeben. Ein Passwort öffnet alles, eine Freigabe nur einen Teil [Q40].
+4. Regelmäßig die Liste der Freigaben durchgehen: bei Google unter myaccount.google.com/linkedapps, bei Apple unter account.apple.com im Bereich "Anmelden und Sicherheit", bei Microsoft unter account.microsoft.com/privacy/app-access, bei Facebook unter "Apps und Websites" [Q39].
+5. Wer KI-Coding-Tools mit GitHub verbindet: unter Settings, Applications, Authorized OAuth Apps prüfen, welche Apps Zugriff haben, besonders auf private Repositories [Q41].
+6. Alles entfernen, was man nicht wiedererkennt oder seit Monaten nicht genutzt hat [Q39].
+7. Wichtig: Das Löschen einer App entzieht den Zugriff nicht, das Token liegt beim Anbieter. Auch ein neues Google-Passwort entzieht nur Zugriffe auf Gmail, nicht auf Drive, Kalender oder Kontakte [Q39].
+8. Nach dem Widerruf bleiben bereits kopierte Daten beim Anbieter. Ihre Löschung muss man dort verlangen [Q40].
+9. Meldet ein verbundener Dienst einen Sicherheitsvorfall, die Freigabe sofort entziehen und alle damit verbundenen Tokens und Keys erneuern (siehe L03) [Q37].
+
+## Anlass
+
+V21 (JADEPUFFER: KI-Agent führt Erpressungsangriff selbst durch), V15 (Schadpaket codexui-android stiehlt KI-Zugangsdaten), V04 ("Black October": Vorfälle bei neun KI-Entwicklerplattformen)
+
+## Typische Fragen
+
+- Wie sehe ich, welche Apps Zugriff auf mein Google-Konto haben?
+- Wie entziehe ich einer App den Zugriff?
+- Reicht es, die App zu löschen?
+- Welche Rechte soll ich meinem KI-Agenten geben?
+
+## Auch gesucht als
+
+Mit Google anmelden, Mit Apple anmelden, verknüpfte Apps, Drittanbieter-Apps, App-Berechtigungen, OAuth, Freigabe, Zugriff entziehen, widerrufen, GitHub, Microsoft-Konto, Facebook

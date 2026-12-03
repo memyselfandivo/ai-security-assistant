@@ -1,0 +1,29 @@
+# World leaders warn of security flaws found in PHP programming language
+
+**Herausgeber:** Al Jazeera  
+**Link:** https://aljazeera.com/news/2026/10/22/world-leaders-warn-against-security-flaw-found-in-php-computer-programming  
+**Veröffentlicht:** 2026-10-22 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Überblick über die PHP2Shell-Lücken, die Abschaltung von Behördenseiten und die Rolle von KI beim Finden der Fehler.
+
+## Welche Informationen sie liefert
+
+- PHP2Shell sind zwei Lücken in PHP, der Sprache hinter mehr als 70 % aller Webseiten. Beide erlauben unbefugten Speicherzugriff und damit das Ausführen von Schadcode. Die Fehler steckten seit sehr langer Zeit im Code.
+- Gefunden wurden sie mit Hilfe von KI-Modellen: Forscher der Firma Calif meldeten in Zusammenarbeit mit OpenAI die erste Lücke am 11. August, Wiz die zweite am 24. August.
+- Laut Bericht konnten Forscher mit KI-Werkzeugen mehr Angriffsvarianten testen als Menschen allein.
+- Das Bundesministerium für Digitales und Staatsmodernisierung nahm vorsorglich einige Webseiten vom Netz. Auch Frankreich, Belgien, die Niederlande, Finnland und Tschechien schalteten Seiten ab.
+- Angreifer können über das Internet ohne Passwort Befehle auf Servern mit altem PHP-Code ausführen.
+- Die US-Behörde NSA riet, Seiten vom Netz zu nehmen, die nicht sofort aktualisiert werden können. Die PHP Foundation rief Betreiber auf, sofort zu aktualisieren.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V06 (PHP2Shell: Behördenseiten weltweit offline).
+Stützt die Anleitungen: L08 (Updates zügig einspielen).
+
+## Einschränkungen
+
+Zahl der tatsächlichen Einbrüche wird nicht genannt. Weitere Berichte sprechen von Millionen Angriffsversuchen (nicht hier geprüft).
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

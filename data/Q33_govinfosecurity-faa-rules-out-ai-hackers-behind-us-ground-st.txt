@@ -1,0 +1,28 @@
+# FAA Rules Out AI, Hackers Behind US Ground Stop
+
+**Herausgeber:** GovInfoSecurity  
+**Link:** https://www.govinfosecurity.com/faa-rules-out-ai-hackers-behind-us-ground-stop-a-33395  
+**Veröffentlicht:** 2026-11 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Bericht, der ausdrücklich erklärt, warum KI und Hacker als Ursache des FAA-Ausfalls ausgeschlossen wurden.
+
+## Welche Informationen sie liefert
+
+- Laut Bericht löste offenbar ein Router-Austausch an einer abgelegenen Funkstation in Arkansas den Startstopp aus, kein Cyberangriff und keine KI.
+- Die FAA führte zu der Zeit ein neues KI-Planungswerkzeug namens SMART ein. Das Heimatschutzministerium prüfte einen Zusammenhang, die Behörden schlossen ihn später aus. Laut Verkehrsminister Duffy ist SMART von den Systemen getrennt, mit denen Fluglotsen Flugzeuge verfolgen.
+- Altgeräte im FAA-Netz wurden von etwa 1.000 Verbindungsversuchen alle vier bis fünf Sekunden überlastet. Funk und Radardaten wurden in 17 von 22 Streckenkontrollzentralen instabil.
+- Ein Gerät in Amarillo, das etwa drei Wochen zuvor installiert worden war, begann laut Duffy das System zu fluten, kurz nachdem der neue Router in Betrieb ging.
+- Ob ein Installationsfehler oder ein defektes Gerät schuld war, wurde noch untersucht.
+- Einen ähnlichen Fall gab es im November 2009: Ein falsch konfigurierter Router der späteren L3Harris legte das System für Flugpläne etwa vier Stunden lahm.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V19 (FAA-Startstopp und Ausfälle bei US-Airlines).
+
+## Einschränkungen
+
+Vorläufiger Ermittlungsstand.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,26 @@
+# Microsoft 365: Ausfall könnte bis zu 7 Milliarden Dollar gekostet haben
+
+**Herausgeber:** Borncity  
+**Link:** https://borncity.com/news/microsoft-365-ausfall-koennte-bis-zu-7-milliarden-dollar-gekostet-haben/  
+**Veröffentlicht:** 2026-11 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Einzige gefundene Quelle für die Phishing-Welle nach dem Microsoft-Ausfall. Vor Nutzung im Bot prüfen.
+
+## Welche Informationen sie liefert
+
+- Laut Auszug waren auch Microsoft Defender for Office 365 und Purview beeinträchtigt.
+- Laut Auszug nutzten Kriminelle den Ausfall ab dem 13.11.2026 für Phishing-Wellen mit gefälschten Statusmeldungen über verschiedene Domains.
+- Laut Auszug breitete sich der Fehler in unter zwei Stunden weltweit aus, zeitweise waren über 80 % der betroffenen Server nicht erreichbar.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V02 (Microsoft 365: weltweiter Ausfall von Outlook, Teams und Copilot).
+Stützt die Anleitungen: L10 (KI-formuliertes Phishing und Kontoschutz).
+
+## Einschränkungen
+
+Seite nicht selbst gelesen. Die Phishing-Aussage vor Übernahme in Antworten an der Originalseite prüfen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,28 @@
+# LLM01:2025 Prompt Injection
+
+**Herausgeber:** OWASP GenAI Security Project  
+**Link:** https://genai.owasp.org/llmrisk/llm01-prompt-injection/  
+**Veröffentlicht:** 2025 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Standardbeschreibung des wichtigsten Risikos bei KI-Anwendungen. Grundlage für die Anleitung zu Agenten und Prompt Injection.
+
+## Welche Informationen sie liefert
+
+- Prompt Injection heißt: Eingaben verändern das Verhalten eines Sprachmodells auf ungewollte Weise. Die Eingaben können für Menschen unsichtbar sein, solange das Modell sie liest.
+- Direkte Injection kommt aus der eigenen Eingabe. Indirekte Injection steckt in fremden Inhalten, die das Modell verarbeitet, etwa Webseiten, Dateien oder Bildern.
+- Beispiele: Ein Zusammenfassungs-Werkzeug fügt wegen versteckter Anweisungen auf einer Webseite einen Link ein, der das Gespräch an Angreifer schickt. Ein manipuliertes Dokument in einer RAG-Datenbank verfälscht die Antworten.
+- Gegenmaßnahmen: Verhalten im Systemprompt eng begrenzen, Ausgabeformate prüfen, Eingaben und Ausgaben filtern, minimale Rechte, menschliche Freigabe für riskante Aktionen, fremde Inhalte klar trennen und kennzeichnen, regelmäßig gezielt testen.
+- OWASP hält fest, dass unklar ist, ob es eine absolut sichere Abwehr gibt. Die Maßnahmen verringern den Schaden, beseitigen das Risiko aber nicht.
+- RAG und Fine-Tuning lösen das Problem laut OWASP nicht vollständig.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L05 (KI-Agenten und Prompt Injection).
+
+## Einschränkungen
+
+Richtet sich an Entwickler von KI-Anwendungen. Für Nutzer ist vor allem das Grundverständnis relevant.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

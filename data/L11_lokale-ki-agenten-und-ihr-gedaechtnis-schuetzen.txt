@@ -1,0 +1,39 @@
+# Lokale KI-Agenten und ihr Gedächtnis schützen
+
+## Quellen
+
+- Q29: [The Hacker News – Infostealer Steals OpenClaw AI Agent Configuration Files and Gateway Tokens](https://thehackernews.com/2026/02/infostealer-steals-openclaw-ai-agent.html)
+- Q22: [Model Context Protocol Projekt – Security Best Practices (Model Context Protocol)](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+- Q18: [OWASP Cheat Sheet Series – Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- Q25: [BSI – Software Updates – A Pillar of IT Security](https://bsi.bund.de/dok/6599164)
+- Q36: [Sysdig Threat Research Team – JADEPUFFER: Agentic ransomware for automated database extortion](https://sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion)
+
+## Warum das wichtig ist
+
+Ein lokaler KI-Agent speichert Tokens, Schlüssel und sein Wissen über den Nutzer als Dateien auf dem Rechner. Ein gewöhnlicher Infostealer hat genau diese Dateien schon gestohlen [Q29].
+
+## Schritte
+
+1. Wissen, was auf dem Rechner liegt: Lokale Agenten wie OpenClaw speichern Zugangs-Tokens, kryptografische Schlüssel und Gedächtnisdateien mit privatem Kontext als normale Dateien [Q29].
+2. Den Rechner selbst schützen, denn der Diebstahl lief über eine ganz gewöhnliche Schadsoftware: Updates einspielen und keine Programme aus unsicheren Quellen installieren [Q29, Q25].
+3. Den Agenten nicht offen ins Internet stellen. Mit einem gestohlenen Gateway-Token kann sich ein Angreifer verbinden, wenn der Port erreichbar ist. Forscher fanden Hunderttausende offen erreichbare Instanzen [Q29].
+4. Das gilt auch für selbst betriebene KI-Werkzeuge wie Langflow: nicht offen ins Internet stellen, zügig patchen, Standard-Passwörter ändern und keine API-Keys oder Cloud-Zugangsdaten auf solchen Servern ablegen. Beim Erpressungsangriff JADEPUFFER war genau das der Einstieg [Q36].
+5. Lokale Server und Agenten möglichst in einer abgeschotteten Umgebung (Sandbox) mit minimalen Rechten laufen lassen [Q22].
+6. Nur die Dienste verbinden, die der Agent wirklich braucht, und für ihn eigene Keys mit Ausgabelimit anlegen. Dann richtet ein gestohlener Token wenig Schaden an [Q18].
+7. Das Gedächtnis des Agenten nicht als Tresor nutzen: keine Passwörter oder hochsensiblen Daten hineinschreiben lassen und es ab und zu durchsehen. Das ist eine Ableitung aus dem OpenClaw-Fall, keine ausdrückliche Herstellerempfehlung [Q29].
+8. Bei Verdacht auf Schadsoftware alle Tokens und Keys, die der Agent kennt, erneuern und die alten widerrufen. Eine Bereinigung des Rechners allein macht gestohlene Tokens nicht ungültig [Q18].
+
+## Anlass
+
+V17 (Infostealer stiehlt Einrichtung und Gedächtnis des KI-Agenten OpenClaw), V18 (Verseuchte Skills im Agenten-Marktplatz ClawHub), V21 (JADEPUFFER: KI-Agent führt Erpressungsangriff selbst durch)
+
+## Typische Fragen
+
+- Wie schütze ich meinen lokalen KI-Agenten?
+- Ist es gefährlich, OpenClaw auf meinem Rechner laufen zu lassen?
+- Was speichert ein KI-Agent über mich?
+- Was mache ich, wenn mein Rechner mit einem Infostealer infiziert ist?
+
+## Auch gesucht als
+
+OpenClaw, Clawdbot, Moltbot, lokaler Agent, persönlicher Assistent, Memory, Gedächtnis, Infostealer, Datendieb, Trojaner, Token, Schlüsselbund, Selfhosting

@@ -1,0 +1,29 @@
+# Exploring the Threat Landscape of Agent Skills (ToxicSkills)
+
+**Herausgeber:** Snyk Security Research  
+**Link:** https://research.snyk.io/blog/agent-skills-threat-landscape/  
+**Veröffentlicht:** 2026-02-05 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Erste große Untersuchung von Skill-Marktplätzen für KI-Agenten. Liefert Zahlen und Nutzer-Empfehlungen.
+
+## Welche Informationen sie liefert
+
+- Skills sind Pakete aus Anweisungen und Code, die die Fähigkeiten eines KI-Agenten erweitern. Sie werden in Marktplätzen wie ClawHub und skills.sh angeboten.
+- Snyk untersuchte 3.984 Skills von clawhub.ai und skills.sh und bestätigte 76 Schadfunktionen.
+- 534 Skills (13,4 %) hatten mindestens ein kritisches Sicherheitsproblem, weitere 1.467 (36,82 %) hatten Probleme geringerer Stufe.
+- Mindestens acht bestätigt schädliche Skills waren bei Veröffentlichung noch auf clawhub.ai installierbar.
+- Angriffsarten: Diebstahl von Zugangsdaten, Hintertüren, Datenabfluss, Links zu Schadsoftware und Anweisungen an den Agenten, Sicherheitsfunktionen abzuschalten. 91 % der schädlichen Skills nutzten zusätzlich Prompt Injection.
+- Empfehlungen: Skills vor der Installation prüfen, die Herkunft kontrollieren, enthaltenen Code ansehen, vorsichtig sein bei Skills, die erhöhte Rechte verlangen oder externe Programme laden. Hohe Downloadzahlen sind kein Sicherheitsbeweis, sie lassen sich fälschen.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V18 (Verseuchte Skills im Agenten-Marktplatz ClawHub).
+Stützt die Anleitungen: L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen).
+
+## Einschränkungen
+
+Snyk verkauft eigene Prüfwerkzeuge. Datenstand Anfang Februar 2026.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

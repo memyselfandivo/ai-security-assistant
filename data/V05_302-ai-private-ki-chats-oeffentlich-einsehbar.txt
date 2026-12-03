@@ -1,0 +1,39 @@
+# 302.ai: private KI-Chats öffentlich einsehbar
+
+**Datum:** 2026-08-02 bis 2026-09-08 (Bericht 2026-10-26) · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** keine · **Status:** gesichert  
+**Betroffen:** Nutzer der KI-Aggregator-Plattform 302.ai
+
+## Quellen
+
+- Q10: [eSecurity Planet – 302.ai-Datenleck: Private KI-Chats in 17,6 Millionen offengelegten Dateien](https://www.esecurityplanet.com/de/threats/302-ai-datenleck-private-ki-chats-in-17-6-millionen-offengelegten-dateien/)
+
+## Was passiert ist
+
+Ein Cloud-Speicher der Plattform 302.ai war öffentlich lesbar. Darin lagen rund 17,6 Mio. Dateien, darunter über 144.000 Chatprotokolle und hochgeladene Dateien, teils mit Adressen und Kontaktdaten [Q10].
+
+## Eigentliche Ursache
+
+Ein falsch konfigurierter Microsoft-Azure-Speicher. Forscher fanden ihn am 2.8., am 8.9. war er geschlossen [Q10].
+
+## Einordnung
+
+Ein Konfigurationsfehler und kein KI-Problem. Die Lehre betrifft trotzdem jeden KI-Nutzer: Chats liegen auf fremden Servern und können dort durch einfache Fehler offenliegen [Q10].
+
+## Was Privatpersonen tun können
+
+Keine sensiblen Daten in KI-Chats eingeben (L04). Wer Zugangsdaten in Chats geteilt hat, rotiert sie (L03).
+
+## Offene Punkte
+
+Ob Unbefugte die Daten vorher abgerufen haben, ist unbekannt.
+
+## Passende Anleitungen
+
+L04 (Was in einen KI-Chat gehört und was nicht), L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren)
+
+## Typische Fragen
+
+- Wurden private KI-Chats geleakt?
+- Was ist bei 302.ai passiert?
+- Können andere meine Chats mit der KI lesen?

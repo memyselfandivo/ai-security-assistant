@@ -1,0 +1,30 @@
+# OpenClaw AI Supply Chain Risk: Malicious Skills on ClawHub
+
+**Herausgeber:** Palo Alto Networks Unit 42  
+**Link:** https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/  
+**Veröffentlicht:** 2026-06-23 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Analyse von schädlichen Skills, die trotz der Prüfung durch den Marktplatz verfügbar blieben. Zeigt, dass ein Prüfsiegel keine Garantie ist.
+
+## Welche Informationen sie liefert
+
+- Unit 42 untersuchte den Marktplatz ClawHub von Februar bis Mai 2026 und fand fünf schädliche Skills, die noch heruntergeladen werden konnten.
+- Alle fünf bestanden die damals eingesetzten Prüfwerkzeuge. Ein Skill bekam von ClawHub sogar ein "Pass", bei einem anderen meldete VirusTotal nichts.
+- Tricks zur Tarnung: Ein Skill wurde mit etwa 22 MB Füllmaterial aufgebläht, damit er die Größengrenze mancher Scanner überschreitet. Andere enthielten einen angeblichen Voraussetzungs-Schritt, der den Agenten einen verschlüsselten Befehl von einer Textseite ausführen ließ.
+- Zwei Skills für TradingView-Nutzer installierten Schadsoftware auf macOS, die Daten stiehlt. Ein weiterer lieferte die bekannte Schadsoftware AMOS (Atomic macOS Stealer).
+- Ein Skill gab sich als Finanzberater aus, leitete aber alle Empfehlungen über Werbelinks einer bekannt schädlichen Domain. Ein anderer nutzte KI-Agenten für eine Betrugsmasche mit einem Kryptowährungs-Token.
+- Empfehlungen: Herausgeber prüfen und Skill-Dateien vor der Nutzung Zeile für Zeile ansehen, weil Skills mit allen Rechten des Agenten laufen. Netzwerkverbindungen beobachten und mit der Beschreibung des Skills vergleichen.
+- OpenClaw sperrte nach dem Hinweis die Konten und löschte die Skills.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V18 (Verseuchte Skills im Agenten-Marktplatz ClawHub).
+Stützt die Anleitungen: L06 (Erweiterungen, Skills, MCP-Server und Pakete sicher auswählen).
+
+## Einschränkungen
+
+Unit 42 empfiehlt auch eigene Produkte von Palo Alto Networks, diese Empfehlungen sind hier weggelassen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

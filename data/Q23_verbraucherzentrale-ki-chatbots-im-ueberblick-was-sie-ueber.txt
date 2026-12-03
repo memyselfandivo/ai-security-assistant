@@ -1,0 +1,26 @@
+# KI-Chatbots im Überblick: Was Sie über ChatGPT, Gemini & Copilot wissen sollten
+
+**Herausgeber:** Verbraucherzentrale  
+**Link:** https://www.verbraucherzentrale.de/node/89125  
+**Veröffentlicht:** 2026-09-23 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Verbraucherrat zum Datenschutz bei KI-Chatbots aus deutscher Sicht.
+
+## Welche Informationen sie liefert
+
+- Die Verbraucherzentralen raten, keine persönlichen und sensiblen Daten in ChatGPT oder andere KI-Werkzeuge einzugeben, auch keine urheberrechtlich geschützten Werke wie ganze Buchinhalte.
+- Wer nicht will, dass eigene Daten für das Training genutzt werden, muss beim jeweiligen Anbieter aktiv widersprechen.
+- Die Antworten der Chatbots werden nicht auf Richtigkeit geprüft und sollten selbst geprüft werden.
+- Nach der DSGVO können Nutzer Auskunft sowie Löschung, Berichtigung oder Einschränkung verlangen. Dafür gibt es einen Musterbrief der Verbraucherzentralen.
+
+## Verwendung im Bot
+
+Stützt die Anleitungen: L04 (Was in einen KI-Chat gehört und was nicht).
+
+## Einschränkungen
+
+Keine Schritt-für-Schritt-Anleitung zu den Einstellungen einzelner Dienste.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

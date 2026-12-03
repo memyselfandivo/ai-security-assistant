@@ -1,0 +1,39 @@
+# Google-Bericht: Angreifer setzen KI-Agenten ein
+
+**Datum:** 2026-11-16 · **Kategorie:** C – KI als Werkzeug der Angreifer  
+**KI-Rolle:** belegt (Bericht über viele Fälle) · **Status:** gesichert  
+**Betroffen:** Organisationen weltweit, keine einzelne Firma
+
+## Quellen
+
+- Q13: [Google Threat Intelligence Group (GTIG) – GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+
+## Was passiert ist
+
+Google veröffentlichte seinen Quartalsbericht zu KI-Bedrohungen. Angreifer nutzen inzwischen Frameworks mit mehreren KI-Agenten, die Aufklärung, Exploit-Entwicklung und Schritte nach dem Einbruch automatisieren. Erstmals sah Google ein System, das Lücken ganz ohne Menschen fand und ausnutzte [Q13].
+
+## Eigentliche Ursache
+
+Kein einzelner Vorfall. Die Angriffe zielen weiterhin auf bekannte, oft frisch gepatchte Lücken und auf gestohlene Zugangsdaten. Neu ist das Tempo [Q13].
+
+## Einordnung
+
+Der Bericht bestätigt, dass KI Angriffe schneller und billiger macht. Ziel sind vor allem Firmen und Behörden. Für Privatpersonen bedeutet das: Updates werden noch wichtiger, und gestohlene KI-Zugangsdaten sind bares Geld für Kriminelle (LLMjacking) [Q13].
+
+## Was Privatpersonen tun können
+
+Updates zügig einspielen (L08). API-Keys und Tokens von KI-Diensten mit Limits schützen (L02). Damit rechnen, dass Phishing sprachlich fehlerfrei ist (L10).
+
+## Offene Punkte
+
+Die Empfehlungen im Bericht richten sich an Firmen. Die Ableitung für Privatpersonen ist eine Einordnung, keine Vorgabe von Google.
+
+## Passende Anleitungen
+
+L08 (Updates zügig einspielen), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck), L10 (KI-formuliertes Phishing und Kontoschutz)
+
+## Typische Fragen
+
+- Hacken KIs jetzt ganz alleine?
+- Was steht im neuen Google-Bericht über KI-Angriffe?
+- Werden Cyberangriffe durch KI schneller?

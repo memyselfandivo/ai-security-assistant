@@ -1,0 +1,28 @@
+# Microsoft blames monster email outage on software defect introduced in July fix
+
+**Herausgeber:** The Register  
+**Link:** https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026  
+**Veröffentlicht:** 2026-11-16 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Ausführlichste geprüfte Darstellung des Microsoft-365-Ausfalls vom 12. bis 14. November mit Zeitleiste und Ursachen. Belegt, dass es kein Angriff war.
+
+## Welche Informationen sie liefert
+
+- Im Juli 2026 wurde eine Änderung an den Netzwerk-Gateway-Servern von Microsoft 365 verteilt. Sie bestand die Lasttests, enthielt aber einen versteckten Fehler.
+- Der Fehler führte zu einer Lock Contention in einem internen Windows-Prozess: Viele Aufgaben warteten auf dieselbe Ressource, bis CPU und Arbeitsspeicher erschöpft waren. Auf neuerer Hardware mit mehr Prozessorkernen war das Problem stärker, die Tests liefen aber vor allem auf schwächeren Rechnern.
+- Am 12.11. um 01:07 UTC wurde Teams auf das Gateway von Exchange Online umgeschaltet, was die Last erhöhte. Gleichzeitig fehlten rund 14 % der Gateway-Kapazität.
+- Ab 16:03 UTC meldete die Überwachung Probleme. Innerhalb von zwei Stunden breitete sich der Fehler aus, im Tiefpunkt reagierten über 80 % der Server nicht mehr. Die automatische Umleitung von Verkehr verbreitete den Ausfall weiter.
+- Am 13.11. um 07:20 UTC begann die Behebung, um 16:10 UTC waren die Dienste wieder stabil. Ein einfaches Zurücksetzen war nicht möglich, weil der Fehler Monate alt war.
+- Der vorläufige Bericht erschien am 15.11., der Abschlussbericht war für den 20.11. angekündigt.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V02 (Microsoft 365: weltweiter Ausfall von Outlook, Teams und Copilot).
+
+## Einschränkungen
+
+Ob der Abschlussbericht vom 20.11. erschienen ist und abweicht, wurde nicht geprüft.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

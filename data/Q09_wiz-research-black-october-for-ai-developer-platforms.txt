@@ -1,0 +1,30 @@
+# "Black October" for AI Developer Platforms
+
+**Herausgeber:** Wiz Research  
+**Link:** https://www.wiz.io/blog/black-october-for-ai-developer-platforms  
+**Veröffentlicht:** 2026-10-30 · **Abgerufen:** 2026-11-29
+
+## Wofür die Quelle steht
+
+Analyse einer Welle von Vorfällen bei KI-Entwicklerplattformen, bei denen gespeicherte API-Keys gestohlen und missbraucht wurden. Wichtigste Quelle für das Thema API-Keys.
+
+## Welche Informationen sie liefert
+
+- Im Oktober meldeten mindestens neun KI-Entwicklerplattformen Vorfälle: Fireworks AI (6.10.), Andromeda (9.10.), Zeabur (14.10.), Lightning AI (15.10.), OpenCode (16.–17.10.), Railway (20.10.), Warp (23.10.), CommandCode (28.10.) und Northflank (30.10.).
+- Später ergänzt wurden weitere Fälle, etwa Brev (NVIDIA), Chainstack, kernel.sh, Trigger.dev, RunPod, Blacksmith, Tensorlake und NEAR AI.
+- Alle öffentlichen Berichte beschreiben gezielte Angriffe, die nach gespeicherten Umgebungsvariablen suchen, besonders nach Zugangsdaten für KI-Dienste.
+- Ursachen laut Plattformen: Zugriff über Zugangsdaten (Fireworks, Zeabur, Lightning), Rechteausweitung in der Build-Infrastruktur (Railway), ein Drittanbieter (Warp), ein Altsystem (OpenCode). Eine gemeinsame Lücke für alle Fälle gibt es nicht.
+- Gestohlene Firmen-Keys wurden innerhalb von 30 Minuten nach dem Datendiebstahl erstmals getestet.
+- Fall A: Rund 800.000 Aufrufe bei Amazon Bedrock in etwa 30 Stunden, davon etwa 90 % erfolgreich. Fall B: Der Key tauchte sieben Tage nach dem Test in einem Wiederverkaufs-Pool auf, danach folgten rund 1,7 Mio. Aufrufe in 13 Stunden.
+- Wiz schätzt, dass allein diese beiden Fälle Kosten von über 100.000 US-Dollar zu Listenpreisen verursacht haben.
+
+## Verwendung im Bot
+
+Belegt die Vorfälle: V04 ("Black October": Vorfälle bei neun KI-Entwicklerplattformen).
+Stützt die Anleitungen: L01 (API-Keys und Secrets nie in Chat, Code oder Screenshots), L02 (API-Keys mit Ablaufdatum, Ausgabelimit und eigenem Key pro Zweck), L03 (Tokens und Zugangsdaten nach einem Vorfall rotieren).
+
+## Einschränkungen
+
+Der Beitrag enthält keinen eigenen Empfehlungsteil. Viele Fälle waren zum Zeitpunkt noch in Analyse.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,45 @@
+# Angriff auf Kühlräume der französischen Blutbank EFS
+
+**Datum:** 2026-11-02 · **Kategorie:** B – Klassische IT-Sicherheit / kein KI-Problem  
+**KI-Rolle:** nicht belegt · **Status:** gesichert, Ermittlungen laufen  
+**Betroffen:** Drei Standorte des französischen Blutspendedienstes EFS
+
+## Quellen
+
+- Q35: [AP (via KPTV) – Cyberattack on blood bank freezers thwarted, follows supermarket fridge hacks](https://www.kptv.com/2026/11/05/cyberattack-blood-bank-freezers-thwarted-follows-supermarket-fridge-hacks/?outputType=amp)
+- Q08: [Pasquale Pillitteri (Blog) – Cyberangriff auf Supermarkt-Tiefkühler in sieben europäischen Ländern](https://pasqualepillitteri.it/de/news/29563/cyberangriff-supermarkt-tiefkuehler-sieben-laender-europa)
+- Q24: [BSI – Smart home: connecting your home securely](https://bsi.bund.de/dok/10072756)
+
+## Was passiert ist
+
+Am 2. November griffen Unbekannte die Kühlanlagen an drei Standorten des französischen Blutspendedienstes EFS an. Dort lagert Blutplasma für Transfusionen und Medikamente. Die Angreifer versuchten laut einem Zeitungsbericht, die Temperatur von etwa minus 30 Grad auf bis zu 110 Grad hochzustellen [Q35].
+
+## Eigentliche Ursache
+
+Der Zugang lief über einen Lieferanten von Kühltechnik, der Fehler steckte in einem Bauteil eines weiteren Zulieferers [Q35]. Der Angriff fiel in dieselbe Nacht wie die Welle gegen Supermarkt-Kühlanlagen in sieben Ländern (V03), bei der ferngesteuerte Kühlsteuerungen offen im Internet hingen [Q08].
+
+## Einordnung
+
+Ein klassischer Angriff auf schlecht geschützte Fernzugänge, kein belegter KI-Angriff. Der Fall wirkt bedrohlicher als die Supermärkte, ging aber glimpflich aus: Die Alarme schlugen sofort an, kein Blutprodukt ging verloren, Blutspende und Versorgung liefen normal weiter [Q35]. Täter sind unbekannt [Q35].
+
+## Was Privatpersonen tun können
+
+Kein Handlungsbedarf für Blutspender oder Patienten. Die Lehre für zu Hause ist dieselbe wie bei den Supermärkten: Fernzugänge zu vernetzten Geräten absichern, Werkspasswörter ändern, nur nötige Verbindungen ins Internet zulassen (L07) [Q24].
+
+## Offene Punkte
+
+Genaue Gerätetypen und der Zusammenhang mit der Supermarkt-Welle sind nicht offiziell bestätigt.
+
+## Passende Anleitungen
+
+L07 (Smart Home und vernetzte Geräte absichern)
+
+## Typische Fragen
+
+- Wurden Blutbanken gehackt?
+- Ist die Blutversorgung in Gefahr?
+- Was war mit den Blutkonserven in Frankreich?
+
+## Auch gesucht als
+
+Blutbank, Blutspende, Blutkonserven, Plasma, EFS, Krankenhaus, Gesundheitswesen, Kühlraum, Frankreich
