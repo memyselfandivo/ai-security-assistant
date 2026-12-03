@@ -1,8 +1,11 @@
 import pandas as pd
 from datasets import Dataset
+from llama_index.core.base.base_retriever import BaseRetriever
 from llama_index.core.indices import VectorStoreIndex
+from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.query_engine import (
     BaseQueryEngine,
+    RetrieverQueryEngine,
 )
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.anthropic import Anthropic
@@ -11,6 +14,8 @@ from ragas.llms.base import LlamaIndexLLMWrapper
 
 from evaluation.evaluation_config import (
     CHUNKING_STRATEGY_CONFIGS,
+    RERANKER_CONFIGS,
+    RERANKER_MODEL_NAME,
 )
 from evaluation.evaluation_helper_functions import (
     evaluate_without_rate_limit,
@@ -157,3 +162,118 @@ def evaluate_chunking_strategies() -> None:
     save_results(final_df, "chunking_evaluation")
 
     print("--- ✅ Chunking Strategy Evaluation Complete ---")
+
+
+def evaluate_reranker_strategies() -> None:
+    """
+    Bewertet verschiedene Reranker-Einstellungen auf Basis der
+    Chunk-Einstellungen aus src/config.py.
+    """
+
+    print("\n--- 🚀 Stage 3: Evaluating Reranker Strategies ---")
+
+    # Modelle nur einmal laden, nicht pro Variante (spart Zeit)
+    llm_to_test: Anthropic = initialise_llm()
+
+    embed_model_to_test: HuggingFaceEmbedding = get_embedding_model()
+
+    questions: list[str]
+    ground_truths: list[str]
+    questions, ground_truths = get_evaluation_data()
+
+    ragas_llm: LlamaIndexLLMWrapper
+    ragas_embeddings: HuggingFaceEmbeddings
+    ragas_llm, ragas_embeddings = load_ragas_models()
+
+    # Ein Index für alle Varianten: Nur die Suche danach ändert sich
+    index: VectorStoreIndex = get_or_build_index(
+        chunk_size=CHUNK_SIZE,
+        chunk_overlap=CHUNK_OVERLAP,
+        embed_model=embed_model_to_test,
+    )
+
+    all_results: list[pd.DataFrame] = []
+
+    for config in RERANKER_CONFIGS:
+
+        retriever_k, reranker_n = config['retriever_k'], config['reranker_n']
+
+        # Ohne diese Prüfung hätte der Reranker nichts auszusortieren,
+        # und das Ergebnis wäre ein stiller Doppel-Test ohne Reranking.
+        # reranker_n = 0 ist erlaubt: Das ist der Kontrolllauf ohne Reranker.
+        if reranker_n < 0 or (reranker_n > 0 and retriever_k <= reranker_n):
+            raise ValueError(
+                f"Ungültige Variante retriever_k={retriever_k}, "
+                f"reranker_n={reranker_n}: reranker_n muss 0 (kein Reranker) "
+                "oder kleiner als retriever_k sein. Prüfe RERANKER_CONFIGS.",
+            )
+
+        print(f"--- Testing Reranker Config: retrieve_k={retriever_k}, "
+              f"rerank_n={reranker_n} ---")
+
+        # Stufe 1: Grobe Suche holt viele Kandidaten
+        retriever: BaseRetriever = index.as_retriever(
+            similarity_top_k=retriever_k,
+        )
+
+        # Stufe 2 (nur wenn reranker_n > 0): Der Cross-Encoder sortiert
+        # die Kandidaten neu und behält nur die besten reranker_n.
+        # trust_remote_code=False: Das Modell darf beim Laden keinen
+        # fremden Python-Code ausführen (Standard wäre True).
+        node_postprocessors: list[SentenceTransformerRerank] = []
+        if reranker_n > 0:
+            node_postprocessors.append(
+                SentenceTransformerRerank(
+                    top_n=reranker_n,
+                    model=RERANKER_MODEL_NAME,
+                    trust_remote_code=False,
+                )
+            )
+        else:
+            print("--- Kontrolllauf: ohne Reranker ---")
+
+        # Engine aus beiden Stufen zusammensetzen. Der Reranker ist ein
+        # "node_postprocessor": Er läuft nach der Suche, vor der Antwort.
+        query_engine: BaseQueryEngine = RetrieverQueryEngine.from_args(
+            retriever=retriever,
+            node_postprocessors=node_postprocessors,
+            llm=llm_to_test,
+        )
+
+        qa_dataset: Dataset = generate_qa_dataset(
+            query_engine,
+            questions,
+            ground_truths,
+        )
+
+        print("--- Running Ragas evaluation for reranker... ---")
+
+        # --- Ohne Limit für Anfragen pro Minute ---
+        # results_df: pd.DataFrame = evaluate_without_rate_limit(
+        #     qa_dataset,
+        #     ragas_llm,
+        #     ragas_embeddings,
+        # )
+
+        # --- Mit Limit für Anfragen pro Minute (sicherer) ---
+        results_df: pd.DataFrame = evaluate_with_rate_limit(
+            qa_dataset,
+            ragas_llm,
+            ragas_embeddings,
+        )
+
+        # Alle Einstellungen als Spalten ergänzen, damit man die Varianten
+        # in der Tabelle auseinanderhalten kann
+        results_df['chunk_size'] = CHUNK_SIZE
+        results_df['chunk_overlap'] = CHUNK_OVERLAP
+        results_df['retriever_k'] = retriever_k
+        results_df['reranker_n'] = reranker_n
+
+        all_results.append(results_df)
+
+    # Ergebnisse aller Varianten untereinander zu einer Tabelle zusammenfügen
+    final_df: pd.DataFrame = pd.concat(all_results, ignore_index=True)
+
+    save_results(final_df, "reranker_evaluation")
+
+    print("--- ✅ Reranker Strategy Evaluation Complete ---")

@@ -52,3 +52,24 @@ CHUNKING_STRATEGY_CONFIGS: list[dict[str, int]] = [
     {'size': 768, 'overlap': 115},
     {'size': 1024, 'overlap': 200},
 ]
+
+# --- Reranker (Cross-Encoder) für die zweite Suchstufe (Notebook 6) ---
+# Mehrsprachig (inkl. Deutsch), ca. 0,47 GB.
+# Ersetzt das Kurs-Modell "cross-encoder/ms-marco-MiniLM-L-6-v2" (nur Englisch).
+# Wird beim ersten Lauf nach ~/.cache/huggingface/ heruntergeladen.
+RERANKER_MODEL_NAME: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+
+# --- Reranker-Varianten für den Vergleich ---
+# retriever_k = so viele Chunks holt die grobe Suche
+# reranker_n  = so viele davon gehen nach dem Umsortieren an das LLM
+# retriever_k muss größer sein als reranker_n, sonst gibt es nichts auszuwählen
+# reranker_n = 0 bedeutet: Kontrolllauf OHNE Reranker, das LLM bekommt
+# einfach die retriever_k besten Chunks der Embedding-Suche
+RERANKER_CONFIGS: list[dict[str, int]] = [
+    # Schon gemessen (Ergebnis: reranker_evaluation_*_2026-12-03_21-28-38):
+    # {'retriever_k': 10, 'reranker_n': 2},
+    # {'retriever_k': 10, 'reranker_n': 5},
+    # {'retriever_k': 20, 'reranker_n': 5},
+    # Kontrolllauf: Liegt der Gewinn bei 10→5 am Reranker oder nur an 5 Chunks?
+    {'retriever_k': 5, 'reranker_n': 0},
+]
