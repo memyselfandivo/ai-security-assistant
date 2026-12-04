@@ -1,0 +1,26 @@
+# Post-Quanten-Verschlüsselung weltweit
+
+**Herausgeber:** Cloudflare Radar  
+**Link:** https://radar.cloudflare.com/de-de/post-quantum  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Öffentliches Prüfwerkzeug, mit dem auch Laien testen können, ob ihr Browser oder eine bestimmte Webseite Post-Quanten-Verschlüsselung nutzt.
+
+## Welche Informationen sie liefert
+
+- Ein Browser-Check zeigt, ob der eigene Browser beim Aufruf der Seite einen Post-Quanten-Schlüsselaustausch aushandelt.
+- Ein Host-Check baut eine Verbindung zu einer eingegebenen Webadresse auf und prüft, ob der Server einen Post-Quanten-Schlüsselaustausch wie X25519MLKEM768 unterstützt.
+- X25519MLKEM768 ist ein hybrides Verfahren: Es kombiniert das klassische X25519 mit dem Post-Quanten-Verfahren ML-KEM.
+- Diagramme zeigen, wie verbreitet Post-Quanten-Verschlüsselung im Netz ist.
+
+## Verwendung im Bot
+
+Stützt L13 (Quantensicherheit: Was ich selbst prüfen und tun kann) und G04 (Quantensichere Verschlüsselung einfach erklärt).
+
+## Einschränkungen
+
+Der Host-Check prüft nur den Schlüsselaustausch zum angegebenen Server, keine Zertifikate und keine Apps.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

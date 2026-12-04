@@ -1,0 +1,25 @@
+# NCSC statement on recent post-quantum cryptography research
+
+**Herausgeber:** NCSC (National Cyber Security Centre, Großbritannien)  
+**Link:** https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research  
+**Veröffentlicht:** 2026-12-01 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Offizielle Einschätzung der britischen Cybersicherheitsbehörde zu den Anthropic-Ergebnissen.
+
+## Welche Informationen sie liefert
+
+- Die Anthropic-Arbeiten sind bedeutende theoretische Forschung, aber keine Bedrohung für die eingesetzten Standards ML-KEM und ML-DSA.
+- Der nötige Aufwand für einen praktischen Angriff liegt weit jenseits jedes realistischen künftigen Computers.
+- Der Rat an Organisationen bleibt unverändert: weiter umstellen, wichtige Systeme mit Blick auf 2031.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung).
+
+## Einschränkungen
+
+Erschien einen Tag vor der NSA-Warnung und bezieht sich nur auf die Gitter-Ergebnisse.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

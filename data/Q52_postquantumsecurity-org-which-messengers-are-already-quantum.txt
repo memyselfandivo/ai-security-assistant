@@ -1,0 +1,28 @@
+# Which Messengers Are Already Quantum-Safe? Signal, WhatsApp, iMessage and More
+
+**Herausgeber:** postquantumsecurity.org  
+**Link:** https://www.postquantumsecurity.org/publications/pqc_messengers.html  
+**Veröffentlicht:** Juli 2026 (Angaben auf der Seite uneinheitlich) · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Vergleich, welche Messenger öffentlich dokumentierte Post-Quanten-Verschlüsselung einsetzen.
+
+## Welche Informationen sie liefert
+
+- Signal: Post-Quanten-Verbindungsaufbau (PQXDH) im Einsatz, laufende Post-Quanten-Erneuerung (SPQR) angekündigt.
+- iMessage: Apples Protokoll PQ3 im Einsatz, mit regelmäßig erneuerten Post-Quanten-Schlüsseln.
+- WhatsApp: Post-Quanten-Status der Chats nicht durch eine Primärquelle belegt. Meta hat 2024 über Post-Quanten-Schutz für Backups berichtet, das ist etwas anderes.
+- Google Messages (RCS): kein bestätigter Post-Quanten-Schlüsselaustausch. SMS sind gar nicht Ende-zu-Ende-verschlüsselt.
+- Telegram: nicht post-quanten-sicher. Normale Chats und Gruppen sind nicht Ende-zu-Ende-verschlüsselt, nur geheime Chats.
+- Threema: heute klassisch, Post-Quanten-Fahrplan angekündigt. Wire und Matrix/Element: nichts bestätigt im Einsatz.
+
+## Verwendung im Bot
+
+Stützt L13 (Quantensicherheit: Was ich selbst prüfen und tun kann).
+
+## Einschränkungen
+
+Stand vor der NSA-Warnung. Für WhatsApp ist die neuere Aussage der EFF zu beachten (Q47). Backups und Metadaten werden kaum behandelt.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

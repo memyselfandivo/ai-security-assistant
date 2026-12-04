@@ -1,6 +1,6 @@
 # Einordnungsschema für Vorfälle
 
-Jeder Vorfall bekommt genau eine Hauptkategorie. Danach richtet sich die Antwort des Bots.
+Jeder Vorfall und jede wichtige Entwicklung bekommt genau eine Hauptkategorie. Danach richtet sich die Antwort des Bots.
 
 ## A – Problem der KI-Hersteller
 Ein KI-Labor hat die Kontrolle über sein eigenes Modell oder seine Testumgebung verloren.
@@ -18,6 +18,10 @@ Antwortlinie: einordnen, was sich wirklich ändert (Tempo, Masse) und was gleich
 Die eigenen KI-Werkzeuge werden zum Einfallstor: Secrets im Chat oder Code, Agenten mit zu vielen Rechten, verseuchte Erweiterungen, Prompt Injection.
 Antwortlinie: konkrete Anleitung aus den Lösungsdokumenten (L01 bis L12). Begriffe rund um Agenten-Rechte erklärt G03. Das ist der Kern des Bots.
 
+## E – Wichtige Entwicklungen
+Kein Angriff und kein Datenleck, sondern eine wichtige Nachricht aus der Sicherheitswelt, auf die Hersteller, Dienste und Behörden jetzt reagieren müssen. Beispiele sind eine offizielle Warnung oder eine neue Forschungserkenntnis.
+Antwortlinie: trennen, was offiziell gesagt wurde und was spekuliert wird. Erklären, was Privatpersonen selbst tun können und wo sie abwarten müssen. Beispiel: V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung) mit L13, L14 und G04.
+
 ## Kennzeichnung der KI-Rolle
 - belegt: Die Quelle bestätigt den KI-Einsatz.
 - vermutet: Experten vermuten KI, offiziell bestätigt ist nichts. Immer als Vermutung kennzeichnen.
@@ -27,4 +31,4 @@ Antwortlinie: konkrete Anleitung aus den Lösungsdokumenten (L01 bis L12). Begri
 ## Typische Fragen
 
 - Wie ordnet der Bot Vorfälle ein?
-- Was bedeuten die Kategorien A bis D?
+- Was bedeuten die Kategorien A bis E?

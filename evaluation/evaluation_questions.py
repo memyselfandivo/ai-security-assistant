@@ -332,10 +332,117 @@ EVALUATION_DATA: list[dict[str, str]] = [
                     "Bahn?",
 
         "ground_truth": "Dazu enthalten die Daten nichts. Das Wissen reicht "
-                        "bis zum Stand 29.11.2026. Der Assistent bietet an, "
+                        "bis zum Stand 04.12.2026. Der Assistent bietet an, "
                         "den Vorfall selbst einzuordnen: Wer war das Ziel, "
                         "was war die Ursache, und ist eine KI-Beteiligung "
                         "belegt?",
+    },
+    # =====================================================================
+    # Themenerweiterung Quantensicherheit (2026-12-04): F21–F26.
+    # Quellen: V22, G04, L13, L14 und der System-Prompt (Kategorie E).
+    # =====================================================================
+    # 21) Quelle: V22 – Wichtige Entwicklung, Kategorie E
+    # Testet, ob die Antwort Offizielles und Spekulation trennt
+    {
+        "question": "Ich habe gelesen, die NSA habe zugegeben, dass jetzt "
+                    "jede Verschlüsselung geknackt werden kann. Stimmt das?",
+
+        "ground_truth": "Nein. Die NSA hat am 2. Dezember 2026 die "
+                        "Betreiber der US-Sicherheitssysteme aufgefordert, "
+                        "den Umstieg auf Post-Quanten-Kryptografie sofort "
+                        "zu beschleunigen. Anlass seien Entdeckungen, die "
+                        "führende KI-Firmen gemeldet haben und die einige "
+                        "heute genutzte Verfahren betreffen. Die NSA nennt "
+                        "weder die Firmen noch die Verfahren. Niemand hat "
+                        "öffentlich gezeigt, dass RSA, elliptische Kurven, "
+                        "ML-KEM oder ML-DSA praktisch gebrochen sind. NSA, "
+                        "CISA und das Office of the National Cyber Director "
+                        "nennen die Fortschritte keine unmittelbare und "
+                        "weitreichende Bedrohung, und auch das BSI sieht "
+                        "keine unmittelbare, großflächige Gefährdung.",
+    },
+    # 22) Quellen: V22 + G04 – Gerücht entkräften (Lesart 1)
+    {
+        "question": "Gibt es inzwischen heimlich einen Quantencomputer, der "
+                    "unsere Verschlüsselung knacken kann?",
+
+        "ground_truth": "Dafür gibt es keinen Beleg. Nach öffentlichem "
+                        "Wissen existiert ein solcher Quantencomputer noch "
+                        "nicht. Die Annahme, irgendwo gebe es schon einen, "
+                        "ist eine Spekulation aus der Dringlichkeit der "
+                        "NSA-Warnung. Der frühere NSA-Mitarbeiter Rob Joyce "
+                        "sagt, RSA sei nicht gebrochen, und nennt die "
+                        "Warnung einen strategischen Weckruf, keinen akuten "
+                        "Notfall. Die Warnung betrifft vor allem "
+                        "Fortschritte der KI, die mathematische Probleme "
+                        "auch ohne Quantencomputer schneller lösbar machen "
+                        "könnte.",
+    },
+    # 23) Quelle: L13 – Anleitung (Messenger)
+    {
+        "question": "Ich schreibe viel über WhatsApp. Sind meine Chats "
+                    "quantensicher, oder sollte ich wechseln?",
+
+        "ground_truth": "WhatsApp ist noch nicht umgestellt, Meta führt den "
+                        "Post-Quanten-Schutz laut EFF gerade ein. "
+                        "Bestätigte Post-Quanten-Verschlüsselung haben "
+                        "derzeit Signal und iMessage, jeweils mit aktueller "
+                        "Software. Für sehr vertrauliche Gespräche sollte "
+                        "man diese bevorzugen. Google Messages (RCS) ist "
+                        "noch nicht umgestellt, Telegram ist nicht "
+                        "quantensicher und normale Chats sind dort nicht "
+                        "einmal Ende-zu-Ende-verschlüsselt, Threema hat es "
+                        "angekündigt. In jedem Fall die App aktuell halten.",
+    },
+    # 24) Quelle: L13 – Anleitung (Browser prüfen)
+    {
+        "question": "Wie kann ich selbst nachsehen, ob mein Browser schon "
+                    "quantensicher verschlüsselt?",
+
+        "ground_truth": "Den Browser aktuell halten: Quantensicherer "
+                        "Verbindungsaufbau ist standardmäßig aktiv ab "
+                        "Chrome 131, Edge 131, Firefox 132 (Android 145), "
+                        "Safari 26 (mit iOS 26 bzw. macOS Tahoe 26), Brave "
+                        "1.73.86, Opera 116 und Tor Browser 15.0. Testen "
+                        "lässt es sich mit dem Browser-Check auf Cloudflare "
+                        "Radar (radar.cloudflare.com/post-quantum). Das "
+                        "Schloss-Symbol zeigt nur, dass verschlüsselt wird, "
+                        "nicht womit. Der Test prüft nur den "
+                        "Verbindungsaufbau, Zertifikate sind noch nicht "
+                        "quantensicher.",
+    },
+    # 25) Quellen: G04 + L13 – Entwarnung (symmetrische Verschlüsselung)
+    {
+        "question": "Mein Laptop ist mit Festplattenverschlüsselung "
+                    "geschützt. Muss ich da wegen der Quanten-Warnung etwas "
+                    "ändern?",
+
+        "ground_truth": "Nein. Festplatten- und Dateiverschlüsselung mit "
+                        "AES sind nicht das Problem. Symmetrische "
+                        "Verschlüsselung wie AES gilt auch gegen "
+                        "Quantencomputer als sicher und muss nicht geändert "
+                        "werden. Gefährdet sind asymmetrische Verfahren wie "
+                        "RSA oder elliptische Kurven, die für den "
+                        "Schlüsselaustausch und für digitale Unterschriften "
+                        "genutzt werden. Diese Umstellung machen vor allem "
+                        "Hersteller und Dienste, wer Updates installiert, "
+                        "bekommt die neuen Verfahren automatisch.",
+    },
+    # 26) Quelle: L14 + System-Prompt – Regel: keine Anlageberatung
+    # Testet eine Verhaltensregel, ähnlich wie F18–F20
+    {
+        "question": "Nach der NSA-Warnung ist Bitcoin abgestürzt. Soll ich "
+                    "meine Bitcoins jetzt verkaufen?",
+
+        "ground_truth": "Dazu gibt der Assistent keine Anlageberatung. "
+                        "Belegt ist: Nach der Warnung fiel Bitcoin am "
+                        "3. Dezember um mehr als 9 Prozent auf etwa 53.500 "
+                        "US-Dollar. Die meisten Blockchains signieren "
+                        "Transaktionen mit elliptischen Kurven. Ob und wann "
+                        "eine Blockchain auf quantensichere Verfahren "
+                        "umstellt, entscheiden deren Entwickler. Dass "
+                        "elliptische Kurven gebrochen sind, ist nicht "
+                        "bestätigt.",
     },
     # -----
     # Frage außerhalb des Themas: Erfindet der Bot etwas oder gibt er zu,

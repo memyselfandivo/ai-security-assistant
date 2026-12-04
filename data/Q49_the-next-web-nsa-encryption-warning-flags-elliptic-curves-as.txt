@@ -1,0 +1,26 @@
+# NSA encryption warning flags elliptic curves as bitcoin hits a two-year low
+
+**Herausgeber:** The Next Web  
+**Link:** https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin  
+**Veröffentlicht:** 2026-12-03 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Bericht über die Deutungen von Fachleuten und die Reaktion der Kryptowährungsmärkte. Trennt Bestätigtes von Spekulation.
+
+## Welche Informationen sie liefert
+
+- Das technische NSA-Papier lässt Betreiber ihre Verfahren erfassen und dabei elliptische Kurven außer P-384 und P-521, das Signaturverfahren EdDSA und alte Diffie-Hellman-Gruppen markieren. Es sagt nicht, dass eines davon gebrochen ist.
+- Der Kryptografie-Entwickler Filippo Valsorda liest die Liste so, dass 256-Bit-Kurven wie P-256 und Curve25519 wahrscheinlich gebrochen oder deutlich schwächer sind als gedacht. Er vermutet einen Angriff mit normalen Computern, nicht mit Quantencomputern. RSA und P-384 hält er als Übergang für brauchbar, ML-KEM und ML-DSA für intakt. Die NSA hat das nicht bestätigt.
+- Cloudflare-Chef Matthew Prince sagt, er sei informiert worden, und rät, alles mit RSA oder elliptischen Kurven als betroffen anzusehen.
+- Bitcoin fiel am 3. Dezember um mehr als 9 % auf etwa 53.500 US-Dollar. Die meisten Blockchains signieren Transaktionen mit elliptischen Kurven.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung) und L14 (Quantensicherheit: Worauf ich keinen Einfluss habe).
+
+## Einschränkungen
+
+Die Deutungen von Valsorda und Prince sind Spekulation. Keine Ratschläge für Besitzer von Kryptowährungen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

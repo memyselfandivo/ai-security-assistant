@@ -1,0 +1,43 @@
+# Quantensicherheit: Was ich selbst prüfen und tun kann
+
+## Quellen
+
+- Q47: [EFF – What This Week's Cryptography News Means for You](https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you)
+- Q50: [Cloudflare Developers – Post-quantum cryptography support](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)
+- Q51: [Cloudflare Radar – Post-Quanten-Verschlüsselung weltweit](https://radar.cloudflare.com/de-de/post-quantum)
+- Q52: [postquantumsecurity.org – Which Messengers Are Already Quantum-Safe? Signal, WhatsApp, iMessage and More](https://www.postquantumsecurity.org/publications/pqc_messengers.html)
+- Q54: [Filippo Valsorda – A Cryptography Engineer's Perspective on Quantum Computing Timelines](https://words.filippo.io/crqc-timeline)
+
+## Warum das wichtig ist
+
+Nach der NSA-Warnung vom 2. Dezember 2026 fragen sich viele, ob ihre Verbindungen und Chats sicher sind. Die gute Nachricht: Viele Browser und einige Messenger nutzen bereits quantensichere Verfahren, wenn die Software aktuell ist [Q47].
+
+## Schritte
+
+1. Browser, Betriebssystem und Apps aktuell halten und Updates zügig installieren. So kommen neue Verfahren automatisch auf das Gerät [Q47].
+2. Browser-Version prüfen. Quantensicherer Verbindungsaufbau ist standardmäßig aktiv ab Chrome 131, Edge 131, Firefox 132 (Android 145), Safari 26 (mit iOS 26 bzw. macOS Tahoe 26), Brave 1.73.86, Opera 116 und Tor Browser 15.0 [Q50].
+3. Den eigenen Browser testen: Auf der Seite von Cloudflare Radar (radar.cloudflare.com/post-quantum) zeigt ein Browser-Check, ob die Verbindung post-quanten-verschlüsselt ist [Q51].
+4. Eine bestimmte Webseite testen: Der Host-Check auf derselben Seite prüft, ob ein Server den quantensicheren Schlüsselaustausch X25519MLKEM768 unterstützt [Q51].
+5. Für sehr vertrauliche Gespräche Messenger mit bestätigter Post-Quanten-Verschlüsselung bevorzugen. Das sind derzeit Signal und iMessage [Q47, Q52].
+6. Für jeden Dienst ein eigenes Passwort und Zwei-Faktor-Anmeldung nutzen. Dann öffnet ein geschwächter Dienst nicht gleich die anderen Konten [Q47].
+7. Auf Update-Ankündigungen der genutzten Dienste achten [Q47].
+
+## Woran ich erkenne, ob etwas quantensicher ist
+
+- **Webseiten:** Das Schloss-Symbol im Browser zeigt nur, dass verschlüsselt wird, nicht womit. Erst der Test bei Cloudflare Radar zeigt den Schlüsselaustausch. Steht dort X25519MLKEM768, ist der Verbindungsaufbau hybrid und quantensicher [Q51].
+- **Messenger:**
+  - Signal: ja, mit aktueller App [Q52].
+  - iMessage: ja, mit aktueller Software [Q52].
+  - WhatsApp: noch nicht. Meta führt den Schutz laut EFF gerade ein [Q47].
+  - Google Messages (RCS): noch nicht [Q47].
+  - Telegram: nein. Normale Chats sind nicht einmal Ende-zu-Ende-verschlüsselt [Q52].
+  - Threema: angekündigt, noch nicht umgesetzt [Q52].
+- **Gespeicherte Daten:** Festplatten- und Dateiverschlüsselung mit AES sind nicht das Problem. Symmetrische Verschlüsselung muss nicht geändert werden [Q54].
+
+## Grenzen
+
+Der Test prüft nur den Verbindungsaufbau. Zertifikate, mit denen sich Webseiten ausweisen, sind noch nicht quantensicher. Das kann man als Privatperson nicht ändern (L14) [Q47].
+
+## Anlass
+
+V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung). Grundlagen erklärt G04. Siehe auch L08 (Updates zügig einspielen).

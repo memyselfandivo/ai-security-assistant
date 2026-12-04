@@ -1,0 +1,29 @@
+# What This Week's Cryptography News Means for You
+
+**Herausgeber:** EFF (Electronic Frontier Foundation), Jacob Hoffman-Andrews und Erica Portnoy  
+**Link:** https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you  
+**Veröffentlicht:** 2026-12-03 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Einordnung einer Bürgerrechtsorganisation, die sich direkt an normale Nutzerinnen und Nutzer richtet. Wichtigste Quelle für Ratschläge an Privatpersonen.
+
+## Welche Informationen sie liefert
+
+- Die Gitter-Ergebnisse sind theoretisch und keine kurzfristige Gefahr für normale Nutzer.
+- Die EFF vermutet, dass die NSA-Warnung heutige klassische Verfahren betrifft, möglicherweise bestimmte elliptische Kurven oder RSA. Details sind nicht öffentlich.
+- Was man tun kann: Software aktuell halten und Updates zügig installieren, für jeden Dienst ein eigenes Passwort und Zwei-Faktor-Anmeldung nutzen, auf Update-Ankündigungen der genutzten Dienste achten und in der Übergangszeit Apps mit bestätigter Post-Quanten-Unterstützung bevorzugen.
+- Signal und iMessage nutzen mit aktueller Software bereits Post-Quanten-Kryptografie. WhatsApp und RCS sind noch nicht umgestellt. Meta hat der EFF bestätigt, dass Post-Quanten-Schutz für WhatsApp gerade eingeführt wird.
+- Viele Webserver unterstützen bereits Post-Quanten-Verbindungen, das braucht einen aktuellen Browser. Post-Quanten-Zertifikate sind noch nicht verbreitet.
+- Zu "Harvest now, decrypt later": Schon gesammelte Daten könnten wegen der Neuigkeiten früher entschlüsselbar werden, wenn sie mit betroffenen Verfahren geschützt sind. Gefälschte Zertifikate für Abhörangriffe könnten laut EFF schon heute ein Risiko sein.
+- Gesamturteil: eine große Sache, aber nicht das Ende der Welt. Kein Grund zur Panik.
+
+## Verwendung im Bot
+
+Stützt L13 (Quantensicherheit: Was ich selbst prüfen und tun kann), L14 (Quantensicherheit: Worauf ich keinen Einfluss habe) und V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung).
+
+## Einschränkungen
+
+Behandelt Festplattenverschlüsselung, Passkeys, VPN und Krypto-Wallets nicht. Die Vermutung zu den betroffenen Verfahren ist eine Einschätzung der EFF, keine Bestätigung.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

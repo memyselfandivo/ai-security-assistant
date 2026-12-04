@@ -1,0 +1,27 @@
+# NSA urges 'immediate' shift to post-quantum encryption for National Security Systems
+
+**Herausgeber:** Breaking Defense, Sydney J. Freedberg Jr.  
+**Link:** https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/  
+**Veröffentlicht:** 2026-12-02 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+US-Fachbericht über die NSA-Warnung mit Zitaten aus der gemeinsamen Erklärung und Stimmen von Fachleuten.
+
+## Welche Informationen sie liefert
+
+- NSA, CISA und das Office of the National Cyber Director erklären gemeinsam, die jüngsten Fortschritte seien keine unmittelbare und weitreichende Bedrohung. Industrie und Staat müssten die digitale Infrastruktur aber zügig erneuern.
+- Ein kryptografisch relevanter Quantencomputer existiert nach öffentlichem Wissen noch nicht.
+- Spekulationen verbanden die Nachricht mit Anthropic und mit RSA. Anthropic sagte, es habe nur theoretische Angriffe auf Post-Quanten-Verfahren erforscht.
+- Rob Joyce, langjähriger NSA-Mitarbeiter: "There is no break of RSA." Die Warnungen würden überinterpretiert. Er nennt sie einen strategischen Weckruf, keinen akuten Notfall.
+- Die NSA hatte für alte Systeme bisher bis 2030 Zeit gegeben, neue Anschaffungen müssen ab 2027 die Vorgaben erfüllen.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung) und G04 (Quantensichere Verschlüsselung einfach erklärt).
+
+## Einschränkungen
+
+Englischer Fachbericht mit Fokus auf Militär und Behörden.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,26 @@
+# A Cryptography Engineer's Perspective on Quantum Computing Timelines
+
+**Herausgeber:** Filippo Valsorda (Blog)  
+**Link:** https://words.filippo.io/crqc-timeline  
+**Veröffentlicht:** 2026-04-06 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Hintergrund zum Stand der Quantencomputer-Forschung vor der NSA-Warnung, von einem bekannten Kryptografie-Entwickler.
+
+## Welche Informationen sie liefert
+
+- Ein Google-Paper hat die geschätzten Anforderungen zum Brechen von 256-Bit-Kurven stark gesenkt. Ein Paper von Oratomic schätzt, dass dafür bei bestimmter Hardware etwa 10.000 physische Qubits reichen könnten.
+- Google-Fachleute nennen 2029 als eigene Frist für die Umstellung.
+- Die entscheidende Frage ist nicht, ob ein solcher Quantencomputer sicher kommt, sondern ob man sicher sein kann, dass er bis 2030 nicht kommt.
+- Symmetrische Verschlüsselung wie AES muss nicht geändert werden. Umgestellt werden müssen Schlüsselaustausch (auf ML-KEM) und Signaturen (auf ML-DSA).
+
+## Verwendung im Bot
+
+Stützt G04 (Quantensichere Verschlüsselung einfach erklärt) und L13 (Quantensicherheit: Was ich selbst prüfen und tun kann).
+
+## Einschränkungen
+
+Persönliche Einschätzung eines Fachmanns aus dem April 2026, nicht zur NSA-Warnung.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

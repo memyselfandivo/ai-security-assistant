@@ -1,0 +1,28 @@
+# Alarm um digitale Verschlüsselung: Mit Abstand dringlichste Warnung von NSA und KI-Giganten
+
+**Herausgeber:** Spektrum der Wissenschaft, Manon Bischoff  
+**Link:** https://www.spektrum.de/news/mit-abstand-dringendste-warnung-von-nsa-und-ki-giganten/2357279  
+**Veröffentlicht:** 2026-12-03 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Deutschsprachiger Bericht mit Einschätzungen deutscher Fachleute. Zeigt, wie die Nachricht in Deutschland aufgenommen wurde.
+
+## Welche Informationen sie liefert
+
+- Die NSA hat erstmals eine so dringende Warnung zur Umstellung auf quantensichere Verschlüsselung veröffentlicht.
+- Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI und Oracle unterstützen die Empfehlung in einer gemeinsamen Erklärung.
+- Die Empfehlung selbst ist nicht neu, ungewöhnlich ist die Dringlichkeit. HPI-Professorin Anja Lehmann kritisiert die vage Kommunikation, nimmt den Aufruf aber ernst: KI könne mathematische Probleme schneller lösbar machen, auch ohne Quantencomputer.
+- Leistungsfähige Quantencomputer gibt es laut Artikel noch nicht. Die Warnung betrifft die Fortschritte der KI.
+- Große Anbieter wie Apple oder Google nutzen bereits quantensichere Protokolle, ein Großteil der Infrastruktur noch nicht. Bestätigt sich der Verdacht, wären etwa Messenger und Online-Banking betroffen.
+- Einige Fachleute vermuten, dass elliptische Kurven durch KI bedroht sein könnten. Bestätigt ist das nicht.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung) und G04 (Quantensichere Verschlüsselung einfach erklärt).
+
+## Einschränkungen
+
+Nachrichtentext vom Tag nach der Warnung, ohne konkrete Handlungsempfehlungen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

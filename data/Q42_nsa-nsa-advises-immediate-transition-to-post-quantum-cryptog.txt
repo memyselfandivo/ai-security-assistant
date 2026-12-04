@@ -1,0 +1,28 @@
+# NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems
+
+**Herausgeber:** NSA (National Security Agency, USA)  
+**Link:** https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/  
+**Veröffentlicht:** 2026-12-02 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Die offizielle Pressemitteilung, die die weltweite Diskussion ausgelöst hat. Primärquelle für alles, was die NSA tatsächlich gesagt hat.
+
+## Welche Informationen sie liefert
+
+- Die NSA fordert Betreiber, Nutzer und Hersteller der US-amerikanischen National Security Systems (besonders geschützte Systeme von Regierung und Militär) auf, den Umstieg auf Post-Quanten-Kryptografie sofort zu beschleunigen.
+- Als Anlass nennt sie Entdeckungen, die führende KI-Firmen der US-Regierung gemeldet haben (im Text "Frontier SI companies"). Diese betreffen die Sicherheit einiger heute genutzter Verschlüsselungsverfahren.
+- Angreifer sammeln laut NSA schon jetzt verschlüsselte Daten, um sie später zu entschlüsseln, sobald sie die Fähigkeit dazu haben.
+- Firmware-Signaturen und Hardware-Vertrauensanker lassen sich während der Lebensdauer eines Geräts nur schwer ändern. Wer beim Kauf nicht auf quantensichere Verfahren achtet, muss später teure Hardware tauschen.
+- Empfohlene Schritte für die Betreiber: das Verfahrenspaket CNSA 2.0 umsetzen, alle Stellen mit Verschlüsselung und Signaturen erfassen, Systeme so bauen, dass Verfahren später austauschbar sind, und den Austausch alter Geräte planen.
+- Dazu gibt es ein technisches Papier mit dem Titel "Immediate Actions to Push Toward Post-Quantum" (PDF).
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung), G04 (Quantensichere Verschlüsselung einfach erklärt) und L14 (Quantensicherheit: Worauf ich keinen Einfluss habe).
+
+## Einschränkungen
+
+Gilt direkt nur für US-Sicherheitssysteme. Die NSA nennt weder die KI-Firmen noch die betroffenen Verfahren und sagt nicht, dass ein Verfahren gebrochen wurde.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

@@ -1,0 +1,27 @@
+# Post-quantum cryptography is still safe
+
+**Herausgeber:** Cloudflare Blog  
+**Link:** https://blog.cloudflare.com/pq-is-still-safe/  
+**Veröffentlicht:** 2026-12-01 (aktualisiert 2026-12-03) · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Einordnung eines der größten Internet-Dienstleister, der einen großen Teil des Webverkehrs vermittelt.
+
+## Welche Informationen sie liefert
+
+- Die Anthropic-Ergebnisse sind rein theoretisch und betreffen die Sicherheit eingesetzter Verfahren nicht.
+- Der Angriff bräuchte Milliarden logischer Qubits. Heutige Quantencomputer haben Tausende.
+- Cloudflare bietet Post-Quanten-Verschlüsselung seit 2022 für alle Webseiten und Schnittstellen an. 73 % des menschlichen Datenverkehrs zu Cloudflare sind bereits post-quanten-verschlüsselt.
+- Für Gerüchte, RSA oder elliptische Kurven seien praktisch gebrochen, sieht Cloudflare keinen Hinweis. Quantencomputer würden eher RSA und elliptische Kurven brechen als Gitter-Verfahren.
+- Nachtrag vom 3. Dezember: Cloudflare will nun schon 2027 statt 2029 vollständig post-quanten-sicher sein.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung), G04 (Quantensichere Verschlüsselung einfach erklärt) und L14 (Quantensicherheit: Worauf ich keinen Einfluss habe).
+
+## Einschränkungen
+
+Sicht eines Unternehmens, das selbst Post-Quanten-Dienste anbietet. Keine Anleitung für Privatpersonen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

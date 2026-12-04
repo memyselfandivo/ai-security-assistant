@@ -1,0 +1,27 @@
+# BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie
+
+**Herausgeber:** BSI (Bundesamt für Sicherheit in der Informationstechnik)  
+**Link:** https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html  
+**Veröffentlicht:** 2026-12-03 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Offizielle deutsche Einschätzung nach der NSA-Warnung.
+
+## Welche Informationen sie liefert
+
+- Nach aktueller Einschätzung des BSI besteht keine unmittelbare, großflächige Gefährdung der heute standardmäßig eingesetzten Verschlüsselungsverfahren.
+- Die schnelle Entwicklung der mathematischen Fähigkeiten von KI-Modellen erschwert aber die Bewertung. Es ist nicht auszuschließen, dass öffentliche oder geheime Ergebnisse entstehen, die solche Verfahren gefährden.
+- BSI-Präsidentin Claudia Plattner: Eine Gefährdung sei in absehbarer Zeit nicht zuverlässig auszuschließen, Zeitpunkt und Risiko ließen sich kaum bestimmen. Deshalb solle man zügig umstellen.
+- Wenn KI weitere große Fortschritte macht, könnten die bisherigen Zeitpläne für die Quantenbedrohung deutlich kürzer werden.
+- Drei Schritte für Unternehmen, Behörden und Organisationen: Verschlüsselung erfassen, Risiko abschätzen, priorisieren und anfangen. Anwendungen mit hohem Risiko sollen zuerst umgestellt werden.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung), G04 (Quantensichere Verschlüsselung einfach erklärt) und L14 (Quantensicherheit: Worauf ich keinen Einfluss habe).
+
+## Einschränkungen
+
+Enthält keine eigenen Hinweise für Verbraucherinnen und Verbraucher und nennt keinen festen Termin.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

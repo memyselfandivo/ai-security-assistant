@@ -1,0 +1,39 @@
+# Quantensichere Verschlüsselung einfach erklärt
+
+Wenn in Nachrichten von "Post-Quanten-Kryptografie", "quantensicher" oder "Q-Day" die Rede ist, geht es um eine Frage: Bleiben unsere heutigen Verschlüsselungen sicher, wenn es leistungsfähige Quantencomputer gibt oder wenn KI neue mathematische Abkürzungen findet?
+
+## Quellen
+
+- Q54: [Filippo Valsorda – A Cryptography Engineer's Perspective on Quantum Computing Timelines](https://words.filippo.io/crqc-timeline)
+- Q44: [Cloudflare Blog – Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/)
+- Q43: [Cryptography Incident Review Group – Initial Assessment of Anthropic's Findings on Lattice Cryptography](https://cirg.org/statements/1/)
+- Q42: [NSA – NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+- Q46: [BSI – BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie](https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html)
+- Q48: [Spektrum der Wissenschaft – Alarm um digitale Verschlüsselung: Mit Abstand dringlichste Warnung von NSA und KI-Giganten](https://www.spektrum.de/news/mit-abstand-dringendste-warnung-von-nsa-und-ki-giganten/2357279)
+- Q51: [Cloudflare Radar – Post-Quanten-Verschlüsselung weltweit](https://radar.cloudflare.com/de-de/post-quantum)
+- Q55: [Breaking Defense – NSA urges 'immediate' shift to post-quantum encryption for National Security Systems](https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/)
+
+## Die Grundidee
+Verschlüsselung im Internet besteht aus zwei Teilen:
+
+- **Symmetrische Verschlüsselung** (zum Beispiel AES): Beide Seiten nutzen denselben Schlüssel, um die eigentlichen Daten zu verschlüsseln. Sie gilt auch gegen Quantencomputer als sicher und muss nicht geändert werden [Q54].
+- **Asymmetrische Verschlüsselung** (Public-Key-Verfahren wie RSA oder elliptische Kurven): Sie wird für den Schlüsselaustausch und für digitale Unterschriften (Signaturen) genutzt. Genau diese Verfahren könnte ein ausreichend großer Quantencomputer brechen [Q54, Q44].
+
+Vergleich: Der Tresor (AES) ist stabil. Gefährdet ist die Übergabe des Tresorschlüssels (Schlüsselaustausch) und der Ausweis, mit dem sich jemand als Besitzer ausgibt (Signatur).
+
+## Die wichtigsten Begriffe
+- **Post-Quanten-Kryptografie (PQC)** oder **quantensicher**: neue Verfahren, die auch gegen Quantencomputer halten sollen.
+- **ML-KEM**: das neue Standardverfahren für den Schlüsselaustausch. **ML-DSA**: das neue Standardverfahren für Signaturen. Beide beruhen auf sogenannten Gittern (Lattices) [Q43].
+- **Hybrid**: Ein klassisches und ein quantensicheres Verfahren werden kombiniert. Fachleute empfehlen das für die Übergangszeit [Q43]. Ein Beispiel ist X25519MLKEM768, das klassische X25519 zusammen mit ML-KEM [Q51].
+- **Harvest now, decrypt later** (jetzt sammeln, später entschlüsseln): Angreifer speichern heute verschlüsselte Daten, um sie zu entschlüsseln, sobald sie es können [Q42].
+- **CRQC** (cryptographically relevant quantum computer): ein Quantencomputer, der groß genug ist, um heutige Verschlüsselung zu brechen. Nach öffentlichem Wissen gibt es ihn noch nicht [Q55].
+- **Q-Day**: der Tag, an dem es einen solchen Quantencomputer gibt.
+- **Krypto-Agilität**: Systeme so bauen, dass sich Verfahren schnell austauschen lassen [Q42].
+
+## Warum das gerade wichtig ist
+Die Schätzungen, wie groß ein Quantencomputer sein muss, um heutige Verfahren zu brechen, sind 2026 stark gesunken. Google-Fachleute nennen 2029 als Frist für die eigene Umstellung [Q54].
+
+Neu ist die Rolle der KI: KI-Modelle können mathematische Probleme schneller lösen. Damit könnten heutige Verfahren auch ohne Quantencomputer angreifbar werden [Q48]. Das BSI sagt, dass dies die Bewertung von Verschlüsselungsverfahren deutlich erschwert [Q46].
+
+## Was das für Privatpersonen heißt
+Die Umstellung machen vor allem Hersteller und Dienste. Wer Updates installiert, bekommt die neuen Verfahren automatisch. Was man selbst prüfen kann, steht in L13, worauf man keinen Einfluss hat, in L14. Den Anlass beschreibt V22.

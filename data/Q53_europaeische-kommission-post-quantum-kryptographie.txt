@@ -1,0 +1,24 @@
+# Post-Quantum-Kryptographie
+
+**Herausgeber:** Europäische Kommission (Gestaltung der digitalen Zukunft Europas)  
+**Link:** https://digital-strategy.ec.europa.eu/de/policies/post-quantum-cryptography  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Offizieller EU-Zeitplan für die Umstellung auf Post-Quanten-Kryptografie.
+
+## Welche Informationen sie liefert
+
+- Alle Mitgliedstaaten sollen bis Ende 2026 mit dem Übergang beginnen.
+- Anwendungsfälle mit hohem Risiko sollen so bald wie möglich, spätestens bis Ende 2030 umgestellt sein.
+
+## Verwendung im Bot
+
+Stützt L14 (Quantensicherheit: Worauf ich keinen Einfluss habe).
+
+## Einschränkungen
+
+Richtet sich an Mitgliedstaaten und Organisationen, nicht an Privatpersonen. Die deutsche Seite ist maschinell übersetzt.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

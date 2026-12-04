@@ -1,0 +1,26 @@
+# Post-quantum cryptography support
+
+**Herausgeber:** Cloudflare Developers (Dokumentation)  
+**Link:** https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/  
+**Veröffentlicht:** laufend aktualisiert · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Übersicht, welche Browser und Programme den hybriden Post-Quanten-Schlüsselaustausch X25519MLKEM768 standardmäßig nutzen.
+
+## Welche Informationen sie liefert
+
+- Standardmäßig aktiv ab: Chrome 131, Edge 131, Brave 1.73.86, Opera 116, Firefox 132 (Desktop) bzw. 145 (Android), Tor Browser 15.0, Safari 26.
+- Bei Safari gilt die Unterstützung systemweit ab iOS 26 und macOS Tahoe 26.
+- Prüfen lässt sich der eigene Browser über den Browser-Check von Cloudflare Radar.
+- Abgeleitete Browser können hinter dem Original zurückliegen oder die Funktion per Richtlinie abschalten. Deshalb die eigene Version prüfen.
+
+## Verwendung im Bot
+
+Stützt L13 (Quantensicherheit: Was ich selbst prüfen und tun kann).
+
+## Einschränkungen
+
+Sagt nur etwas über den Verbindungsaufbau (Schlüsselaustausch), nicht über Zertifikate.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

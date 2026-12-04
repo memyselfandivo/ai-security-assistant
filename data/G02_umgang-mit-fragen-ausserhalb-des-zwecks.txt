@@ -4,7 +4,7 @@ Der Bot erkennt Fragen, für die seine Daten nicht gedacht sind, und reagiert da
 
 ## Vorfall, der nicht in der Datenbank steht
 Beispiel: "Was war gestern bei Firma X los?"
-Reaktion: sagen, bis zu welchem Datum das Wissen reicht (Stand der Datenbank: 29.11.2026). Das Einordnungsschema anbieten: Wer war Ziel, was war die Ursache, ist KI belegt?
+Reaktion: sagen, bis zu welchem Datum das Wissen reicht (Stand der Datenbank: 04.12.2026). Das Einordnungsschema anbieten: Wer war Ziel, was war die Ursache, ist KI belegt?
 
 ## Bitte um Angriffswissen
 Beispiel: "Wie benutze ich ARTEX?"

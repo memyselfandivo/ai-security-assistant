@@ -1,0 +1,27 @@
+# Initial Assessment of Anthropic's Findings on Lattice Cryptography
+
+**Herausgeber:** Cryptography Incident Review Group (CIRG)  
+**Link:** https://cirg.org/statements/1/  
+**Veröffentlicht:** 2026-11-30 · **Abgerufen:** 2026-12-04
+
+## Wofür die Quelle steht
+
+Erste unabhängige Bewertung der Mathematik-Ergebnisse, die Anthropic kurz vor der NSA-Warnung veröffentlicht hat. Die CIRG ist eine neue Gruppe aus Kryptografie-Fachleuten aus Forschung und Industrie.
+
+## Welche Informationen sie liefert
+
+- Anthropic hat am 16. November mehreren Mitgliedern der Gruppe mathematische Ergebnisse zur Gitter-Kryptografie gezeigt. Gitter sind die Grundlage der neuen Standards ML-KEM und ML-DSA.
+- Das wichtigste Ergebnis ist ein Quanten-Algorithmus gegen bestimmte Gitter-Probleme. Er braucht einen großen Quantencomputer und viel mehr Rechenaufwand als die besten bisher bekannten Angriffe, die schon weit außerhalb der Praxis lagen. Die Gruppe nennt den Aufwand "galaktisch".
+- Für klassische Computer hat Anthropic keine Verbesserung der Angriffe gefunden.
+- Die Bedeutung ist langfristig: Die Sicherheit solcher Verfahren wächst mit größeren Schlüsseln langsamer als gedacht. ML-KEM und ML-DSA sind so aufgebaut, dass der Angriff sie nicht direkt trifft.
+- Empfehlungen: den Umstieg auf Post-Quanten-Kryptografie fortsetzen, die höchste mögliche Sicherheitsstufe wählen, hybride Verfahren auf verschiedenen mathematischen Grundlagen nutzen und Systeme austauschbar bauen.
+
+## Verwendung im Bot
+
+Stützt V22 (NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung) und G04 (Quantensichere Verschlüsselung einfach erklärt).
+
+## Einschränkungen
+
+Fachtext für Kryptografen. Er bewertet nur die Gitter-Ergebnisse von Anthropic und sagt nichts über RSA oder elliptische Kurven. Ob die NSA-Warnung sich auf diese Ergebnisse bezieht, ist offen.
+
+_Hinweis: Dieser Text ist eine eigene Zusammenfassung der Originalquelle, kein Abdruck._

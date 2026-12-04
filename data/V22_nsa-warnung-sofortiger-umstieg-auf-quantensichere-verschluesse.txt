@@ -1,0 +1,61 @@
+# NSA-Warnung: Sofortiger Umstieg auf quantensichere Verschlüsselung
+
+**Datum:** 2026-12-02 (Vorgeschichte ab 2026-11-16) · **Kategorie:** E – Wichtige Entwicklung  
+**KI-Rolle:** belegt laut NSA (KI-Firmen haben Entdeckungen gemeldet, deren Inhalt ist unbekannt) · **Status:** offizielle Warnung, Details nicht öffentlich  
+**Betroffen:** direkt US-Sicherheitssysteme; indirekt alle Dienste, die RSA oder elliptische Kurven nutzen
+
+## Quellen
+
+- Q42: [NSA – NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+- Q55: [Breaking Defense – NSA urges 'immediate' shift to post-quantum encryption for National Security Systems](https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/)
+- Q43: [Cryptography Incident Review Group – Initial Assessment of Anthropic's Findings on Lattice Cryptography](https://cirg.org/statements/1/)
+- Q44: [Cloudflare Blog – Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/)
+- Q45: [NCSC – NCSC statement on recent post-quantum cryptography research](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
+- Q46: [BSI – BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie](https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html)
+- Q47: [EFF – What This Week's Cryptography News Means for You](https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you)
+- Q48: [Spektrum der Wissenschaft – Alarm um digitale Verschlüsselung: Mit Abstand dringlichste Warnung von NSA und KI-Giganten](https://www.spektrum.de/news/mit-abstand-dringendste-warnung-von-nsa-und-ki-giganten/2357279)
+- Q49: [The Next Web – NSA encryption warning flags elliptic curves as bitcoin hits a two-year low](https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin)
+
+## Was passiert ist
+
+- 16. November: Anthropic zeigt Kryptografie-Fachleuten mathematische Ergebnisse zur Gitter-Kryptografie, der Grundlage der neuen quantensicheren Standards ML-KEM und ML-DSA [Q43].
+- 30. November: Anthropic veröffentlicht vier theoretische Arbeiten. Eine unabhängige Fachgruppe bewertet den gefundenen Quanten-Angriff als praktisch unerreichbar ("galaktischer" Aufwand) [Q43].
+- 1. Dezember: Die britische Behörde NCSC und Cloudflare bestätigen, dass die eingesetzten Standards nicht bedroht sind [Q45, Q44].
+- 2. Dezember: Die NSA fordert die Betreiber der US-Sicherheitssysteme auf, den Umstieg auf Post-Quanten-Kryptografie sofort zu beschleunigen. Anlass seien Entdeckungen, die führende KI-Firmen gemeldet haben und die einige heute genutzte Verfahren betreffen [Q42]. Am selben Tag erklären NSA, CISA und das Office of the National Cyber Director, diese Fortschritte seien keine unmittelbare und weitreichende Bedrohung [Q55].
+- Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI und Oracle unterstützen die Empfehlung in einer gemeinsamen Erklärung [Q48].
+- 3. Dezember: Das BSI wiederholt seine Empfehlung zum zügigen Umstieg und sieht keine unmittelbare, großflächige Gefährdung [Q46]. Bitcoin fällt um mehr als 9 % [Q49].
+
+## Was offiziell gesagt wurde und was nicht
+
+- Die NSA nennt weder die KI-Firmen noch die betroffenen Verfahren [Q42].
+- Niemand hat öffentlich gezeigt, dass RSA, elliptische Kurven, ML-KEM oder ML-DSA praktisch gebrochen sind [Q49, Q55].
+- Das technische NSA-Papier lässt Betreiber unter anderem elliptische Kurven außer P-384 und P-521 erfassen. Das ist eine Inventurliste, keine Aussage, dass diese Verfahren gebrochen sind [Q49].
+- Ob die NSA-Warnung sich auf die Anthropic-Arbeiten bezieht, ist offen [Q43].
+
+## Lesarten in der Öffentlichkeit (Spekulation, nicht bestätigt)
+
+**Lesart 1: Es gibt bereits einen brauchbaren Quantencomputer.** Viele schließen aus der Dringlichkeit, dass irgendwo ein Quantencomputer existiert, der klassische Verschlüsselung knacken kann. Dafür gibt es keinen Beleg. Nach öffentlichem Wissen existiert ein solcher Quantencomputer noch nicht [Q55, Q48]. Der frühere NSA-Mitarbeiter Rob Joyce sagt, RSA sei nicht gebrochen, und nennt die Warnung einen strategischen Weckruf, keinen akuten Notfall [Q55].
+
+**Lesart 2: KI hat mathematische Abkürzungen gegen heutige Verfahren gefunden.** Mehrere Fachleute vermuten, dass KI eine Schwäche in klassischen Verfahren gefunden hat, etwa bei elliptischen Kurven [Q48, Q47]. Der Kryptografie-Entwickler Filippo Valsorda vermutet, dass 256-Bit-Kurven betroffen sind und der Angriff auf normalen Computern läuft, nicht auf Quantencomputern [Q49]. Cloudflare-Chef Matthew Prince rät, alles mit RSA oder elliptischen Kurven als betroffen anzusehen [Q49]. Keine dieser Deutungen ist offiziell bestätigt.
+
+**Warum man die Warnung trotzdem ernst nimmt:** Das BSI hält eine Gefährdung heutiger Verfahren in absehbarer Zeit für nicht zuverlässig ausschließbar [Q46].
+
+## Eigentliche Ursache
+
+Kein Angriff und kein Datenleck. Auslöser sind neue mathematische Fähigkeiten von KI-Modellen, die die Bewertung von Verschlüsselungsverfahren erschweren [Q46]. Dazu kommt die bekannte Sorge vor künftigen Quantencomputern und davor, dass Angreifer verschlüsselte Daten heute sammeln, um sie später zu entschlüsseln [Q42].
+
+## Einordnung
+
+Kategorie E: eine wichtige Entwicklung, auf die Betreiber jetzt reagieren müssen. Für Privatpersonen gilt: Die Umstellung liegt vor allem bei Herstellern und Diensten. Ein großer Teil des Webverkehrs ist schon hybrid geschützt, also mit einem klassischen und einem quantensicheren Verfahren gleichzeitig. Bei Cloudflare sind es 73 % des menschlichen Datenverkehrs [Q44]. Das quantensichere Verfahren ML-KEM gilt bei allen Stellen weiter als intakt [Q45, Q49].
+
+## Was Privatpersonen tun können
+
+Ruhe bewahren, Software aktuell halten, für sehr vertrauliche Gespräche Messenger mit bestätigter Post-Quanten-Verschlüsselung bevorzugen und auf Ankündigungen der eigenen Dienste achten [Q47]. Details in L13 und L14.
+
+## Offene Punkte
+
+Was die KI-Firmen genau gemeldet haben, welche Verfahren betroffen sind, ob ein Angriff einen Quantencomputer braucht und wann Details veröffentlicht werden.
+
+## Passende Anleitungen
+
+L13 (Quantensicherheit: Was ich selbst prüfen und tun kann), L14 (Quantensicherheit: Worauf ich keinen Einfluss habe), G04 (Quantensichere Verschlüsselung einfach erklärt), L08 (Updates zügig einspielen)
