@@ -12,6 +12,8 @@ from llama_index.core import (
     VectorStoreIndex,
     load_index_from_storage,
 )
+from llama_index.core.chat_engine import CondensePlusContextChatEngine
+from llama_index.core.chat_engine.types import AgentChatResponse
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.query_engine import BaseQueryEngine
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -22,6 +24,7 @@ from ragas.executor import Executor
 from ragas.llms.base import LlamaIndexLLMWrapper
 
 from evaluation.evaluation_config import (
+    EVALUATION_MAX_RETRIES,
     EVALUATION_METRICS,
     EVALUATION_RESULTS_PATH,
     EXPERIMENTAL_VECTOR_STORES_PATH,
@@ -143,6 +146,57 @@ def generate_qa_dataset(
     return Dataset.from_dict(response_data)
 
 
+def generate_qa_dataset_from_chat_engine(
+    chat_engine: CondensePlusContextChatEngine,
+    questions: list[str],
+    ground_truths: list[str]
+) -> Dataset:
+    """
+    Wie generate_qa_dataset, aber mit der echten Chat-Engine des Chatbots
+    (inkl. System-Prompt). Jede Frage wird als neues Gespräch gestellt.
+    """
+
+    responses: list[str] = []
+    contexts: list[list[str]] = []
+    for question_index, question in enumerate(questions):
+        print(
+            "Asking the chatbot question "
+            f"{question_index + 1}/{len(questions)}: '{question[:30]}...'",
+        )
+
+        # Gedächtnis leeren: Sonst schleppt Frage 5 den Verlauf von
+        # Frage 1–4 mit, und die Fragen wären nicht mehr unabhängig
+        chat_engine.reset()
+
+        # Bei einem Fehler (Netzwerk, API-Limit) abbrechen und sagen, bei
+        # welcher Frage: Ein Lauf mit Lücken wäre nicht vergleichbar
+        try:
+            response_object: AgentChatResponse = chat_engine.chat(question)
+        except Exception as error:
+            raise RuntimeError(
+                f"Frage {question_index + 1} ist fehlgeschlagen: {error}"
+            ) from error
+
+        responses.append(str(response_object))
+        question_contexts: list[str] = [
+            node.get_content() for node in response_object.source_nodes
+        ]
+
+        # Ohne gefundene Chunks sind context_precision/-recall bedeutungslos
+        if not question_contexts:
+            print(f"⚠️ Frage {question_index + 1}: keine Chunks gefunden")
+        contexts.append(question_contexts)
+
+    response_data: dict[str, list[Any]] = {
+        "question": questions,
+        "answer": responses,
+        "contexts": contexts,
+        "ground_truth": ground_truths,
+    }
+
+    return Dataset.from_dict(response_data)
+
+
 def evaluate_without_rate_limit(
     qa_dataset: Dataset,
     ragas_llm: LlamaIndexLLMWrapper,
@@ -200,14 +254,34 @@ def evaluate_with_rate_limit(
         )
 
         # Nur diese eine Zeile bewerten.
-        # raise_exceptions=True: Bei einem Fehler abbrechen statt NaN eintragen
-        result: EvaluationResult | Executor = evaluate(
-            dataset=single_row_dataset,
-            metrics=EVALUATION_METRICS,
-            llm=ragas_llm,
-            embeddings=ragas_embeddings,
-            raise_exceptions=True,
-        )
+        # raise_exceptions=True: Bei einem Fehler abbrechen statt NaN eintragen.
+        # Vorher bis zu EVALUATION_MAX_RETRIES neue Versuche, denn Fehler wie
+        # "Feld fehlt im JSON des Judges" sind meist Zufall.
+        total_attempts: int = EVALUATION_MAX_RETRIES + 1
+        for attempt in range(1, total_attempts + 1):
+            try:
+                result: EvaluationResult | Executor = evaluate(
+                    dataset=single_row_dataset,
+                    metrics=EVALUATION_METRICS,
+                    llm=ragas_llm,
+                    embeddings=ragas_embeddings,
+                    raise_exceptions=True,
+                )
+                break  # geklappt: Schleife verlassen
+            except Exception as error:
+                # Letzter Versuch auch fehlgeschlagen: Lauf mit klarer
+                # Meldung abbrechen, statt eine Lücke zu speichern
+                if attempt == total_attempts:
+                    raise RuntimeError(
+                        f"Bewertung von Frage {i + 1} ist nach "
+                        f"{total_attempts} Versuchen fehlgeschlagen: {error}"
+                    ) from error
+                print(
+                    f"⚠️ Frage {i + 1}, Versuch {attempt}/{total_attempts} "
+                    f"fehlgeschlagen ({type(error).__name__}). "
+                    f"Neuer Versuch in {SLEEP_PER_EVALUATION} Sekunden..."
+                )
+                time.sleep(SLEEP_PER_EVALUATION)
 
         # Ergebnis als Tabelle sammeln
         partial_results_list.append(result.to_pandas())
@@ -229,6 +303,25 @@ def evaluate_with_rate_limit(
     print("--- ✅ Evaluation complete! ---")
 
     return results_df
+
+
+def save_answers(qa_dataset: Dataset, filename_prefix: str) -> Path:
+    """
+    Speichert Fragen, Antworten und gefundene Chunks VOR der Bewertung.
+    Bricht die Bewertung ab, sind die (bezahlten) Antworten nicht verloren.
+    """
+
+    results_dir: Path = EVALUATION_RESULTS_PATH
+    results_dir.mkdir(exist_ok=True, parents=True)
+    timestamp: str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+    answers_path: Path = (
+        results_dir
+        / f"{filename_prefix}_answers_{timestamp}.csv"
+    )
+    qa_dataset.to_pandas().to_csv(answers_path, index=False)
+    print(f"--- 💾 Answers saved to {answers_path} ---")
+    return answers_path
 
 
 def save_results(results_df: pd.DataFrame, filename_prefix: str) -> None:

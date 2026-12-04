@@ -1,5 +1,6 @@
 from evaluation.evaluation_engine import (
-    evaluate_baseline,
+    # evaluate_baseline,
+    evaluate_chatbot_baseline,
     # evaluate_chunking_strategies,
     # evaluate_reranker_strategies,
 )
@@ -7,9 +8,12 @@ from evaluation.evaluation_engine import (
 # Läuft nur, wenn die Datei direkt gestartet wird (python evaluate.py)
 if __name__ == "__main__":
 
-    # Stufe 1: Ausgangswert (Baseline) mit den Einstellungen aus src/config.py
-    # (Granite, Chunks 512/50, k=2). Neu gemessen mit 20 statt 6 Testfragen.
-    evaluate_baseline()
+    # Stufe 1: Ausgangswert (Baseline) mit Query-Engine, OHNE System-Prompt
+    # – erledigt (26 Fragen, 2026-12-04_11-18-24)
+    # evaluate_baseline()
+
+    # Stufe 1b: Der echte Chatbot (dieselbe Engine wie main.py, MIT System-Prompt)
+    evaluate_chatbot_baseline()
 
     # Stufe 2: Verschiedene Chunk-Größen vergleichen – erledigt (6 Fragen)
     # evaluate_chunking_strategies()

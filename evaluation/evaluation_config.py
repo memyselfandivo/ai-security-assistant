@@ -43,6 +43,11 @@ EVALUATION_METRICS: list[Metric] = [
 SLEEP_PER_EVALUATION: int = 5
 SLEEP_PER_QUESTION: int = 2
 
+# --- Wiederholungen, wenn der Judge ungültiges JSON liefert ---
+# Bei langen Antworten vergisst der Judge manchmal ein Feld. Das ist Zufall,
+# ein neuer Versuch klappt meist. Erst danach bricht der Lauf ab.
+EVALUATION_MAX_RETRIES: int = 2
+
 # --- Chunk-Varianten für den Vergleich (Notebook 5) ---
 # Jede Variante bekommt einen eigenen Vector Store.
 # size = Chunk-Größe in Tokens, overlap = Überlappung in Tokens

@@ -4,9 +4,12 @@ from llama_index.core import (
     VectorStoreIndex,
     load_index_from_storage,
 )
-from llama_index.core.chat_engine.types import AgentChatResponse, BaseChatEngine
+from llama_index.core.base.base_retriever import BaseRetriever
+from llama_index.core.chat_engine import CondensePlusContextChatEngine
+from llama_index.core.chat_engine.types import AgentChatResponse
 from llama_index.core.memory import ChatMemoryBuffer
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.postprocessor.types import BaseNodePostprocessor
 from llama_index.core.schema import Document
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.anthropic import Anthropic
@@ -117,27 +120,58 @@ def _build_context_prompt(system_prompt: str) -> str:
 
 
 # --- Schritt 3: RAG-Chat-Engine zusammenbauen ---
-def get_chat_engine(
+def build_chat_engine(
+        vector_index: VectorStoreIndex,
         llm: Anthropic,
-        embed_model: HuggingFaceEmbedding
-) -> BaseChatEngine:
-    """Erstellt die RAG-Chat-Engine und gibt sie zurück."""
+        similarity_top_k: int = SIMILARITY_TOP_K,
+        node_postprocessors: list[BaseNodePostprocessor] | None = None,
+) -> CondensePlusContextChatEngine:
+    """
+    Baut die Chat-Engine aus einem fertigen Index.
 
-    vector_index: VectorStoreIndex = get_vector_store(embed_model)
+    Chatbot UND Evaluation nutzen diese Funktion. So testet die
+    Evaluation garantiert denselben Bot, den die Nutzer bekommen.
+    """
+
+    # Die Suche: holt die similarity_top_k passendsten Chunks
+    retriever: BaseRetriever = vector_index.as_retriever(
+        similarity_top_k=similarity_top_k,
+    )
+
+    # Gedächtnis für den Gesprächsverlauf
     memory: ChatMemoryBuffer = ChatMemoryBuffer.from_defaults(
         token_limit=CHAT_MEMORY_TOKEN_LIMIT,
     )
 
-    # RAG-Chat-Engine direkt aus dem Index bauen.
-    # context_prompt ersetzt LlamaIndex' englischen Standardtext komplett
-    # durch unseren System-Prompt (inkl. Platzhalter für die Dokumente).
-    chat_engine: BaseChatEngine = vector_index.as_chat_engine(
-        memory=memory,
-        llm=llm,
-        context_prompt=_build_context_prompt(LLM_SYSTEM_PROMPT),
-        similarity_top_k=SIMILARITY_TOP_K,
+    # CondensePlusContextChatEngine: Ab der zweiten Nachricht formuliert das
+    # LLM die Frage mit dem Verlauf zu einer eigenständigen Frage um
+    # ("condensing"), dann wird gesucht. Bei der ersten Nachricht wird
+    # direkt mit der Frage gesucht.
+    # Das ist dieselbe Engine, die as_chat_engine() vorher automatisch
+    # gewählt hat – jetzt nur sichtbar statt versteckt.
+    chat_engine: CondensePlusContextChatEngine = (
+        CondensePlusContextChatEngine.from_defaults(
+            retriever=retriever,
+            llm=llm,
+            memory=memory,
+            # context_prompt ersetzt LlamaIndex' englischen Standardtext
+            # komplett durch unseren System-Prompt (inkl. Platzhalter)
+            context_prompt=_build_context_prompt(LLM_SYSTEM_PROMPT),
+            # Optionale Zwischenschritte nach der Suche, z. B. ein Reranker
+            node_postprocessors=node_postprocessors,
+        )
     )
     return chat_engine
+
+
+def get_chat_engine(
+        llm: Anthropic,
+        embed_model: HuggingFaceEmbedding
+) -> CondensePlusContextChatEngine:
+    """Erstellt die RAG-Chat-Engine des Chatbots und gibt sie zurück."""
+
+    vector_index: VectorStoreIndex = get_vector_store(embed_model)
+    return build_chat_engine(vector_index, llm)
 
 
 # --- Schritt 4: Hauptschleife ---
@@ -148,7 +182,7 @@ def main_chat_loop() -> None:
     llm: Anthropic = initialise_llm()
     embed_model: HuggingFaceEmbedding = get_embedding_model()
 
-    chat_engine: BaseChatEngine = get_chat_engine(
+    chat_engine: CondensePlusContextChatEngine = get_chat_engine(
         llm=llm,
         embed_model=embed_model,
     )

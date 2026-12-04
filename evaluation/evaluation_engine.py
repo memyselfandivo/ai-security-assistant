@@ -1,6 +1,7 @@
 import pandas as pd
 from datasets import Dataset
 from llama_index.core.base.base_retriever import BaseRetriever
+from llama_index.core.chat_engine import CondensePlusContextChatEngine
 from llama_index.core.indices import VectorStoreIndex
 from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.query_engine import (
@@ -21,8 +22,10 @@ from evaluation.evaluation_helper_functions import (
     evaluate_without_rate_limit,
     evaluate_with_rate_limit,
     generate_qa_dataset,
+    generate_qa_dataset_from_chat_engine,
     get_evaluation_data,
     get_or_build_index,
+    save_answers,
     save_results,
 )
 from evaluation.evaluation_model_loader import load_ragas_models
@@ -31,7 +34,72 @@ from src.config import (
     CHUNK_SIZE,
     SIMILARITY_TOP_K,
 )
+from src.engine import build_chat_engine
 from src.model_loader import get_embedding_model, initialise_llm
+
+
+def evaluate_chatbot_baseline() -> None:
+    """
+    Bewertet den echten Chatbot: dieselbe Chat-Engine wie in main.py,
+    inklusive System-Prompt. Einstellungen aus src/config.py.
+    """
+
+    print("--- 🚀 Stage 1b: Evaluating the Real Chatbot (with System Prompt) ---")
+
+    # Phase 1: Den Chatbot aufbauen und Fragen beantworten lassen
+    llm_to_test: Anthropic = initialise_llm()
+
+    embed_model_to_test: HuggingFaceEmbedding = get_embedding_model()
+
+    questions: list[str]
+    ground_truths: list[str]
+    questions, ground_truths = get_evaluation_data()
+
+    # Eigener Evaluations-Index (nicht local_storage/), damit Chatbot und
+    # Experimente sich nicht gegenseitig die Indizes überschreiben
+    index: VectorStoreIndex = get_or_build_index(
+        chunk_size=CHUNK_SIZE,
+        chunk_overlap=CHUNK_OVERLAP,
+        embed_model=embed_model_to_test,
+    )
+
+    # Dieselbe Funktion, mit der auch main.py den Chatbot baut
+    chat_engine: CondensePlusContextChatEngine = build_chat_engine(
+        index,
+        llm_to_test,
+        similarity_top_k=SIMILARITY_TOP_K,
+    )
+
+    qa_dataset: Dataset = generate_qa_dataset_from_chat_engine(
+        chat_engine,
+        questions,
+        ground_truths,
+    )
+
+    # Antworten sofort sichern: Bricht die Bewertung ab, sind sie nicht weg
+    save_answers(qa_dataset, "chatbot_baseline_evaluation")
+
+    # Phase 2: Der Judge benotet die Antworten
+    print("--- Running Ragas evaluation for the chatbot... ---")
+
+    ragas_llm: LlamaIndexLLMWrapper
+    ragas_embeddings: HuggingFaceEmbeddings
+    ragas_llm, ragas_embeddings = load_ragas_models()
+
+    results_df: pd.DataFrame = evaluate_with_rate_limit(
+        qa_dataset,
+        ragas_llm,
+        ragas_embeddings,
+    )
+
+    # Phase 3: Einstellungen notieren und Ergebnisse speichern
+    results_df['chunk_size'] = CHUNK_SIZE
+    results_df['chunk_overlap'] = CHUNK_OVERLAP
+    results_df['retriever_k'] = SIMILARITY_TOP_K
+
+    save_results(results_df, "chatbot_baseline_evaluation")
+
+    print("--- ✅ Chatbot Baseline Evaluation Complete ---")
 
 
 def evaluate_baseline() -> None:
