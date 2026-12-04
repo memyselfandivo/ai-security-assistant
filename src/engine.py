@@ -1,5 +1,4 @@
 from llama_index.core import (
-    SimpleDirectoryReader,
     StorageContext,
     VectorStoreIndex,
     load_index_from_storage,
@@ -18,12 +17,12 @@ from src.config import (
     CHAT_MEMORY_TOKEN_LIMIT,
     CHUNK_OVERLAP,
     CHUNK_SIZE,
-    DATA_PATH,
     LLM_SYSTEM_PROMPT,
     SIMILARITY_TOP_K,
     SYSTEM_PROMPT_CONTEXT_PLACEHOLDER,
     VECTOR_STORE_PATH,
 )
+from src.document_loader import load_documents
 from src.model_loader import (
     get_embedding_model,
     initialise_llm,
@@ -40,15 +39,9 @@ def _create_new_vector_store(
         "Creating new vector store from all files in the 'data' directory...",
     )
 
-    # Liest alle Textdateien im data-Ordner ein
-    documents: list[Document] = SimpleDirectoryReader(
-        input_dir=DATA_PATH,
-    ).load_data()
-
-    if not documents:
-        raise ValueError(
-            f"No documents found in {DATA_PATH}. Cannot create vector store.",
-        )
+    # Liest alle Dateien im data-Ordner ein (gemeinsamer Loader für
+    # Chatbot und Evaluation; meldet selbst, wenn nichts gefunden wird)
+    documents: list[Document] = load_documents()
 
     # Zerlegt lange Dokumente in kleinere Abschnitte (Chunks)
     text_splitter: SentenceSplitter = SentenceSplitter(

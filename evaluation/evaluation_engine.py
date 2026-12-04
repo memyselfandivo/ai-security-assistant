@@ -32,6 +32,7 @@ from evaluation.evaluation_model_loader import load_ragas_models
 from src.config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
+    DOCUMENT_LOADER_VERSION,
     SIMILARITY_TOP_K,
 )
 from src.engine import build_chat_engine
@@ -96,6 +97,8 @@ def evaluate_chatbot_baseline() -> None:
     results_df['chunk_size'] = CHUNK_SIZE
     results_df['chunk_overlap'] = CHUNK_OVERLAP
     results_df['retriever_k'] = SIMILARITY_TOP_K
+    # Damit Läufe mit altem und neuem Loader unterscheidbar bleiben
+    results_df['loader_version'] = DOCUMENT_LOADER_VERSION
 
     save_results(results_df, "chatbot_baseline_evaluation")
 

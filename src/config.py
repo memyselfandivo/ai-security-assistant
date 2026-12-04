@@ -26,6 +26,24 @@ CHUNK_SIZE: int = 512
 CHUNK_OVERLAP: int = 50
 
 
+# --- Dokument-Loader (siehe src/document_loader.py) ---
+# 1 = jede Datei 1:1 als Text (altes Verhalten)
+# 2 = Hilfsabschnitte als Metadaten bzw. entfernt, kein lokaler Pfad
+DOCUMENT_LOADER_VERSION: int = 2
+
+if DOCUMENT_LOADER_VERSION not in (1, 2):
+    raise ValueError(
+        f"DOCUMENT_LOADER_VERSION muss 1 oder 2 sein, ist aber {DOCUMENT_LOADER_VERSION}.",
+    )
+
+# Die Version gehört in die Namen der Index-Ordner: Ein Index passt nur zu
+# dem Loader, mit dem er gebaut wurde. Version 1 behält die alten Namen,
+# damit die vorhandenen Indizes weiter gefunden werden.
+INDEX_NAME_SUFFIX: str = (
+    "" if DOCUMENT_LOADER_VERSION == 1 else f"_loader_v{DOCUMENT_LOADER_VERSION}"
+)
+
+
 # --- Chat-Gedächtnis ---
 # Maximale Token-Menge des Gesprächsverlaufs, die mitgeschickt wird
 CHAT_MEMORY_TOKEN_LIMIT: int = 3900
@@ -35,7 +53,7 @@ CHAT_MEMORY_TOKEN_LIMIT: int = 3900
 ROOT_PATH: Path = Path(__file__).parent.parent
 DATA_PATH: Path = ROOT_PATH / "data/"
 EMBEDDING_CACHE_PATH: Path = ROOT_PATH / "local_storage/embedding_model/"
-VECTOR_STORE_PATH: Path = ROOT_PATH / "local_storage/vector_store/"
+VECTOR_STORE_PATH: Path = ROOT_PATH / f"local_storage/vector_store{INDEX_NAME_SUFFIX}/"
 
 
 # --- System-Prompt ---

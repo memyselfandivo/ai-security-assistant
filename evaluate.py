@@ -13,6 +13,8 @@ if __name__ == "__main__":
     # evaluate_baseline()
 
     # Stufe 1b: Der echte Chatbot (dieselbe Engine wie main.py, MIT System-Prompt)
+    # – Loader v1 erledigt (2026-12-04_12-53-09, Commit b35655c)
+    # – jetzt mit Loader v2 (DOCUMENT_LOADER_VERSION in src/config.py)
     evaluate_chatbot_baseline()
 
     # Stufe 2: Verschiedene Chunk-Größen vergleichen – erledigt (6 Fragen)

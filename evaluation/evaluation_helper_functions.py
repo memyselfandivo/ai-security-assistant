@@ -7,7 +7,6 @@ import pandas as pd
 from datasets import Dataset
 from llama_index.core import (
     Document,
-    SimpleDirectoryReader,
     StorageContext,
     VectorStoreIndex,
     load_index_from_storage,
@@ -32,7 +31,8 @@ from evaluation.evaluation_config import (
     SLEEP_PER_QUESTION,
 )
 from evaluation.evaluation_questions import EVALUATION_DATA
-from src.config import DATA_PATH
+from src.config import INDEX_NAME_SUFFIX
+from src.document_loader import load_documents
 
 
 def get_evaluation_data() -> tuple[list[str], list[str]]:
@@ -62,8 +62,10 @@ def get_or_build_index(
     # Embedding-Modell, mit dem er gebaut wurde.
     # "ibm-granite/granite-..." -> "granite-..." (nur der Teil nach dem /)
     model_slug: str = embed_model.model_name.split("/")[-1]
+    # INDEX_NAME_SUFFIX = Loader-Version (bei Version 1 leer, alte Namen)
     vector_store_id: str = (
         f"vs_{model_slug}_chunk_{chunk_size}_overlap_{chunk_overlap}"
+        f"{INDEX_NAME_SUFFIX}"
     )
     specific_vector_store_path: Path = (
         EXPERIMENTAL_VECTOR_STORES_PATH
@@ -81,11 +83,9 @@ def get_or_build_index(
         )
     else:
         print(f"--- Creating new index for: {vector_store_id} ---")
-        # SimpleDirectoryReader bricht selbst mit einer klaren Meldung ab,
-        # wenn der Ordner fehlt oder leer ist
-        documents: list[Document] = SimpleDirectoryReader(
-            input_dir=DATA_PATH,
-        ).load_data()
+        # Derselbe Loader wie im Chatbot; bricht selbst mit einer klaren
+        # Meldung ab, wenn der Ordner fehlt oder leer ist
+        documents: list[Document] = load_documents()
 
         text_splitter: SentenceSplitter = SentenceSplitter(
             chunk_size=chunk_size, chunk_overlap=chunk_overlap,
