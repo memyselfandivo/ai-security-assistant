@@ -73,7 +73,15 @@ def evaluate_baseline() -> None:
     ragas_embeddings: HuggingFaceEmbeddings
     ragas_llm, ragas_embeddings = load_ragas_models()
 
-    results_df: pd.DataFrame = evaluate_without_rate_limit(
+    # --- Ohne Limit für Anfragen pro Minute (bei 6 Fragen ging das gut) ---
+    # results_df: pd.DataFrame = evaluate_without_rate_limit(
+    #     qa_dataset,
+    #     ragas_llm,
+    #     ragas_embeddings,
+    # )
+
+    # --- Mit Limit für Anfragen pro Minute (sicherer ab 20 Fragen) ---
+    results_df: pd.DataFrame = evaluate_with_rate_limit(
         qa_dataset,
         ragas_llm,
         ragas_embeddings,
