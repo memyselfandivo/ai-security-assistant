@@ -25,6 +25,10 @@ if __name__ == "__main__":
     # – Loader v1 erledigt (2026-12-04_12-53-09, Commit b35655c)
     # – Loader v2 erledigt (2026-12-04_17-13-22, Commit 2d1c8b7)
     # Nutzt automatisch die Einstellungen aus src/config.py (jetzt 10→5).
+    # – Datenpflege L04/L07 erledigt (2026-12-07_14-40-00, Commit 6bbd1c9):
+    #   neue Referenz 0,63/0,84/0,92 (Faithfulness/Precision/Recall),
+    #   Correctness 0,54 unverändert. Vergleichsläufe 10→5 ohne Datenpflege:
+    #   2026-12-04_22-49-13 und 2026-12-07_11-13-35.
     # evaluate_chatbot_baseline()
 
     # Stufe 2: Verschiedene Chunk-Größen vergleichen – erledigt (6 Fragen)
@@ -55,4 +59,5 @@ if __name__ == "__main__":
     #         "chatbot_query_rewrite_evaluation_teilweise_detailed_2026-12-07_10-37-21.csv"
     #     ),
     # )
+    # Wenn eine Stufe aktiv ist, diese Zeile auskommentieren:
     print("Keine Evaluations-Stufe aktiv. Siehe evaluate.py.")

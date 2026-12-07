@@ -1,0 +1,2 @@
+chunk_size,chunk_overlap,retriever_k,reranker_n,faithfulness,answer_correctness,context_precision,context_recall,loader_version,response_seconds
+512,50,10,5,0.6282121356178558,0.5405913747313171,0.8394764956951651,0.9172161172161173,2.0,6.4157692307692304
