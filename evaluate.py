@@ -2,6 +2,7 @@
 # passende Funktion hier UND den Aufruf unten einkommentieren.
 # (Ein Import ganz ohne Namen in den Klammern wäre ein Syntaxfehler.)
 # from evaluation.evaluation_engine import (
+#     evaluate_answer_quality,
 #     evaluate_baseline,
 #     evaluate_chatbot_baseline,
 #     evaluate_chatbot_query_rewriting,
@@ -59,5 +60,42 @@ if __name__ == "__main__":
     #         "chatbot_query_rewrite_evaluation_teilweise_detailed_2026-12-07_10-37-21.csv"
     #     ),
     # )
+    # Stufe 6: Antwortqualität gespeicherter Antworten (kein neuer Chatbot-
+    # Lauf, nur Judge-Aufrufe): Kernaussagen abgedeckt + Verhaltensregeln
+    # – Teil 1 erledigt (2026-12-07_16-45-35): nur die aktuelle Referenz.
+    #   Kernaussagen 0,70 (Correctness 0,54); Stichprobe zeigt aber zu
+    #   niedrige Noten bei F4, F13, F25 -> Metrik erst prüfen
+    # – Diagnose erledigt (2026-12-07_17-03-13): F4, F9, F13, F19, F25, F26
+    #   mit gespeicherten Aussagen und Urteilen. Befund: Die automatische
+    #   Zerlegung zählt ein fehlendes Detail mehrfach, und die Noten
+    #   schwanken bei gleicher Antwort um bis zu 0,24. Regeln F19/F26 erfüllt.
+    #   -> Kernaussagen jetzt von Hand (KERNAUSSAGEN in evaluation_questions.py)
+    # – Kontroll-Lauf erledigt (2026-12-07_20-09-49): dieselben 6 Fragen mit
+    #   festen Kernaussagen. Mittel 0,74; Fehler durch Zerlegung weg. Von 7
+    #   "nicht belegt" fehlen 2 wirklich (F13, F25), 4 lagen an zu engen
+    #   Formulierungen der Aussagen (F4, F9, F26 x2), 1 am Judge (F19 "oder").
+    # evaluate_answer_quality(
+    #     ["chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv"],
+    #     only_questions=[4, 9, 13, 19, 25, 26],
+    # )
+    #   -> Aussagen F2, F4, F7, F8, F9, F19, F21, F26 nachgebessert
+    # – Referenz mit allen 26 Fragen erledigt (2026-12-07_20-25-34):
+    #   Kernaussagen 0,80, alle 4 Regeln erfüllt. Von 24 "nicht belegt"
+    #   fehlen ~13 wirklich; 5 entstehen, weil der Judge "oder"/"etwa" wie
+    #   "und" liest (F7, F11, F17, F19, F21), 4 ist er zu streng bzw.
+    #   schwankt (F6, F7, F13, F26), 2 sind zu allgemein formuliert (F1, F2).
+    #   -> Prüf-Anweisung ergänzt (EXTRA_NLI_RULES), F1/F2 nachgebessert
+    # – Wiederholung mit Zusatzregeln. Vorab festgelegt:
+    #   a) Die 5 Fälle F7, F11, F17, F19, F21 ("oder"/"etwa") gelten als belegt
+    #   b) Die 13 echten Lücken bleiben "nicht belegt". Kippen mehr als 2
+    #      davon, ist der Judge zu großzügig -> Zusatzregeln zurücknehmen
+    #   Erledigt (2026-12-07_20-51-22): Kernaussagen 0,85, Regeln 4/4.
+    #   a) 4 von 5 belegt (F11 nicht), b) 0 von 13 gekippt -> Regeln bleiben.
+    #   Rauschen: 2 unveränderte Aussagen kippten auf 0 (F10, F21).
+    # evaluate_answer_quality(
+    #     ["chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv"],
+    # )
+    # – Teil 2 (später): die sechs älteren Läufe dazunehmen
+
     # Wenn eine Stufe aktiv ist, diese Zeile auskommentieren:
     print("Keine Evaluations-Stufe aktiv. Siehe evaluate.py.")

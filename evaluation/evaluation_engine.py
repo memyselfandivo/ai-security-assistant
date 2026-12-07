@@ -1,3 +1,5 @@
+import json
+
 import pandas as pd
 from datasets import Dataset
 from llama_index.core.base.base_retriever import BaseRetriever
@@ -14,6 +16,8 @@ from ragas.embeddings import HuggingFaceEmbeddings
 from ragas.llms.base import LlamaIndexLLMWrapper
 
 from evaluation.evaluation_config import (
+    ANSWER_COVERAGE_METRIC,
+    BEHAVIOUR_RULES,
     CHUNKING_STRATEGY_CONFIGS,
     EVALUATION_RESULTS_PATH,
     RERANKER_CONFIGS,
@@ -30,6 +34,7 @@ from evaluation.evaluation_helper_functions import (
     save_results,
 )
 from evaluation.evaluation_model_loader import load_ragas_models
+from evaluation.evaluation_questions import KERNAUSSAGEN
 from src.config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
@@ -308,6 +313,177 @@ def evaluate_saved_answers(
     save_results(results_df, f"{result_prefix}_evaluation")
 
     print("--- ✅ Bewertung gespeicherter Antworten abgeschlossen ---")
+
+
+def _load_answers_for_quality_check(answers_filename: str) -> Dataset:
+    """
+    Lädt eine Antwortdatei und prüft, ob sie genau zu den aktuellen
+    Testfragen passt. Nur dann stimmen die Fragenummern der
+    Verhaltensregeln (BEHAVIOUR_RULES).
+
+    Die Musterantworten werden durch die aktuellen ersetzt: So messen
+    alle Läufe am selben Maßstab, auch wenn eine Musterantwort seit dem
+    Lauf verbessert wurde.
+    """
+
+    qa_dataset: Dataset = load_answers(answers_filename)
+
+    questions: list[str]
+    ground_truths: list[str]
+    questions, ground_truths = get_evaluation_data()
+
+    if qa_dataset['question'] != questions:
+        raise ValueError(
+            f"{answers_filename}: Die Fragen passen nicht zu "
+            "evaluation_questions.py (Anzahl, Reihenfolge oder Wortlaut).",
+        )
+
+    changed: int = sum(
+        old != new for old, new in zip(qa_dataset['ground_truth'], ground_truths)
+    )
+    if changed:
+        print(f"ℹ️ {answers_filename}: {changed} Musterantwort(en) durch die aktuelle ersetzt.")
+
+    # Spalte austauschen: Dataset-Objekte sind unveränderlich, daher
+    # alte Spalte entfernen und neue hinzufügen
+    return qa_dataset.remove_columns('ground_truth').add_column('ground_truth', ground_truths)
+
+
+def evaluate_answer_quality(
+        answers_filenames: list[str],
+        only_questions: list[int] | None = None,
+) -> None:
+    """
+    Schritt 6: Bewertet die Antwortqualität schon gespeicherter Antworten,
+    ohne den Chatbot erneut zu fragen.
+
+    - kernaussagen_abgedeckt (alle Fragen): Anteil der Kernaussagen
+      (KERNAUSSAGEN in evaluation_questions.py), die in der Antwort stehen
+    - kernaussagen_quelle: "von Hand" oder "automatisch" (Judge hat die
+      Musterantwort selbst zerlegt, weil die Frage keine Kernaussagen hat)
+    - kernaussagen_details: die Aussagen, die Urteile und die Begründungen
+      des Judges (JSON), damit man jede Note nachprüfen kann
+    - verhaltensregel_erfuellt (nur F18, F19, F20, F26): 1 = Regel erfüllt
+
+    only_questions: optional nur diese Fragenummern bewerten (z. B. für
+                    einen kleinen, günstigen Diagnose-Lauf)
+
+    Mehrere Antwortdateien werden in eine gemeinsame Ergebnisdatei
+    geschrieben (Spalte answers_file), damit man Läufe vergleichen kann.
+    """
+
+    print(f"\n--- 🚀 Stage 6: Antwortqualität für {len(answers_filenames)} Lauf/Läufe ---")
+
+    if not answers_filenames:
+        raise ValueError("Keine Antwortdatei angegeben.")
+
+    # Alle Dateien VOR dem ersten bezahlten Aufruf laden und prüfen
+    loaded: list[tuple[str, Dataset]] = [
+        (filename, _load_answers_for_quality_check(filename))
+        for filename in answers_filenames
+    ]
+    number_of_questions: int = len(loaded[0][1])
+
+    for number in BEHAVIOUR_RULES:
+        if not 1 <= number <= number_of_questions:
+            raise ValueError(f"BEHAVIOUR_RULES: Frage {number} gibt es nicht.")
+
+    # Welche Fragen bewertet werden (Nummern ab 1, wie in evaluation_questions.py)
+    selected: list[int] = (
+        list(range(1, number_of_questions + 1)) if only_questions is None
+        else sorted(set(only_questions))
+    )
+    if not selected or not all(1 <= number <= number_of_questions for number in selected):
+        raise ValueError(
+            f"only_questions muss Nummern von 1 bis {number_of_questions} enthalten: {only_questions}",
+        )
+    print(f"--- Fragen: {selected} ---")
+
+    # Kein Abbruch, aber deutlich sichtbar: Ohne feste Kernaussagen ist die
+    # Note dieser Fragen weniger stabil (siehe evaluation_metrics.py)
+    without_claims: list[int] = [number for number in selected if number not in KERNAUSSAGEN]
+    if without_claims:
+        print(f"⚠️ Ohne feste Kernaussagen, Judge zerlegt selbst: {without_claims}")
+
+    ragas_llm: LlamaIndexLLMWrapper
+    ragas_embeddings: HuggingFaceEmbeddings
+    ragas_llm, ragas_embeddings = load_ragas_models()
+
+    all_results: list[pd.DataFrame] = []
+
+    try:
+        for filename, full_dataset in loaded:
+            print(f"--- Lauf: {filename} ---")
+
+            # Nur die ausgewählten Fragen (select zählt ab 0)
+            qa_dataset: Dataset = full_dataset.select([number - 1 for number in selected])
+
+            # 1. Kernaussagen für alle ausgewählten Fragen
+            results_df: pd.DataFrame = evaluate_with_rate_limit(
+                qa_dataset,
+                ragas_llm,
+                ragas_embeddings,
+                metrics=[ANSWER_COVERAGE_METRIC],
+            )
+            # Ragas hängt an Metriken mit einem "mode" (unsere erbt ihn von
+            # FactualCorrectness) "(mode=f1)" an den Spaltennamen. Der Modus
+            # spielt bei unserer Metrik keine Rolle, also wieder entfernen.
+            coverage_name: str = ANSWER_COVERAGE_METRIC.name
+            results_df = results_df.rename(
+                columns=lambda column: coverage_name if column.startswith(coverage_name) else column,
+            )
+
+            results_df['kernaussagen_quelle'] = [
+                "von Hand" if number in KERNAUSSAGEN else "automatisch"
+                for number in selected
+            ]
+
+            # Zwischenschritte des Judges als JSON-Text in eine Spalte.
+            # ensure_ascii=False: Umlaute bleiben lesbar
+            results_df['kernaussagen_details'] = [
+                json.dumps(
+                    ANSWER_COVERAGE_METRIC.details_for(reference, response),
+                    ensure_ascii=False,
+                )
+                for reference, response in zip(results_df['reference'], results_df['response'])
+            ]
+
+            # 2. Jede Verhaltensregel nur für ihre eigene Frage (falls ausgewählt)
+            results_df['verhaltensregel'] = None
+            results_df['verhaltensregel_erfuellt'] = float('nan')
+            for number, rule in BEHAVIOUR_RULES.items():
+                if number not in selected:
+                    continue
+                row_index: int = selected.index(number)
+                rule_df: pd.DataFrame = evaluate_with_rate_limit(
+                    qa_dataset.select([row_index]),
+                    ragas_llm,
+                    ragas_embeddings,
+                    metrics=[rule],
+                )
+                results_df.loc[row_index, 'verhaltensregel'] = rule.name
+                results_df.loc[row_index, 'verhaltensregel_erfuellt'] = rule_df[rule.name].iloc[0]
+
+            # Fragenummer vorne, Dateiname hinten: So lassen sich Läufe
+            # Frage für Frage nebeneinanderlegen
+            results_df.insert(0, 'frage_nr', selected)
+            results_df['answers_file'] = filename
+
+            all_results.append(results_df)
+
+    except Exception:
+        # Schon bezahlte Bewertungen früherer Läufe nicht verlieren
+        if all_results:
+            print("⚠️ Abbruch: Speichere die bereits fertigen Läufe...")
+            save_results(
+                pd.concat(all_results, ignore_index=True),
+                "answer_quality_evaluation_teilweise",
+            )
+        raise
+
+    save_results(pd.concat(all_results, ignore_index=True), "answer_quality_evaluation")
+
+    print("--- ✅ Antwortqualität bewertet ---")
 
 
 def evaluate_chatbot_query_rewriting() -> None:

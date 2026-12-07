@@ -24,6 +24,7 @@ from ragas.dataset_schema import EvaluationResult
 from ragas.embeddings import HuggingFaceEmbeddings
 from ragas.executor import Executor
 from ragas.llms.base import LlamaIndexLLMWrapper
+from ragas.metrics.base import Metric
 
 from evaluation.evaluation_config import (
     EVALUATION_MAX_RETRIES,
@@ -267,11 +268,18 @@ def evaluate_with_rate_limit(
     qa_dataset: Dataset,
     ragas_llm: LlamaIndexLLMWrapper,
     ragas_embeddings: HuggingFaceEmbeddings,
+    metrics: list[Metric] | None = None,
 ) -> pd.DataFrame:
     """
     Bewertet das Dataset Zeile für Zeile und pausiert dazwischen,
     damit das API-Limit (Anfragen pro Minute) nicht überschritten wird.
+
+    metrics: ohne Angabe die vier Standard-Metriken (EVALUATION_METRICS)
     """
+
+    # None statt Liste als Standardwert: Eine Liste als Standardwert
+    # würde in Python von allen Aufrufen geteilt
+    metrics_to_use: list[Metric] = EVALUATION_METRICS if metrics is None else metrics
 
     print("--- 🐢 Running evaluation with rate limiting... ---")
     number_of_questions: int = len(qa_dataset)
@@ -301,7 +309,7 @@ def evaluate_with_rate_limit(
             try:
                 result: EvaluationResult | Executor = evaluate(
                     dataset=single_row_dataset,
-                    metrics=EVALUATION_METRICS,
+                    metrics=metrics_to_use,
                     llm=ragas_llm,
                     embeddings=ragas_embeddings,
                     raise_exceptions=True,
@@ -463,7 +471,9 @@ def save_results(results_df: pd.DataFrame, filename_prefix: str) -> None:
             'chunk_overlap',
             'retriever_k',
             'reranker_n',
-            'use_hyde']
+            'use_hyde',
+            # Bei evaluate_answer_quality: ein Durchschnitt pro Antwortdatei
+            'answers_file']
         if col in results_df.columns
     ]
 
