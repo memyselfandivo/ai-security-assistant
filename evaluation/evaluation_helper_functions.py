@@ -40,6 +40,12 @@ from evaluation.evaluation_questions import EVALUATION_DATA
 RAGAS_INPUT_COLUMNS: tuple[str, ...] = ("question", "answer", "contexts", "ground_truth")
 from src.config import INDEX_NAME_SUFFIX
 from src.document_loader import load_documents
+from src.index_fingerprint import (
+    compute_fingerprint,
+    fingerprint_matches,
+    index_settings,
+    save_fingerprint,
+)
 
 
 def get_evaluation_data() -> tuple[list[str], list[str]]:
@@ -61,8 +67,8 @@ def get_or_build_index(
     chunk_size: int, chunk_overlap: int, embed_model: HuggingFaceEmbedding
 ) -> VectorStoreIndex:
     """
-    Lädt den Vector Store für dieses Experiment, falls vorhanden;
-    sonst wird er erstellt und gespeichert.
+    Lädt den Vector Store für dieses Experiment, falls vorhanden und
+    aktuell; sonst wird er erstellt und gespeichert.
     """
 
     # Modellname gehört in den Ordnernamen: Ein Index passt nur zu dem
@@ -79,7 +85,21 @@ def get_or_build_index(
         / vector_store_id
     )
 
-    if specific_vector_store_path.exists():
+    # Passt der gespeicherte Index noch zu data/ und den Einstellungen?
+    # Sonst würde die Evaluation unbemerkt alte Daten testen.
+    settings: dict[str, object] = index_settings(
+        embed_model.model_name, chunk_size, chunk_overlap,
+    )
+    fingerprint: str = compute_fingerprint(settings)
+    is_current: bool = (
+        specific_vector_store_path.exists()
+        and fingerprint_matches(specific_vector_store_path, fingerprint)
+    )
+    if specific_vector_store_path.exists() and not is_current:
+        # Der Neubau unten überschreibt die alten Index-Dateien
+        print(f"--- Daten oder Einstellungen geändert: {vector_store_id} wird neu gebaut ---")
+
+    if is_current:
         print(f"--- Loading existing index from: {vector_store_id} ---")
         storage_context: StorageContext = StorageContext.from_defaults(
             persist_dir=str(specific_vector_store_path),
@@ -105,6 +125,8 @@ def get_or_build_index(
         index.storage_context.persist(
             persist_dir=str(specific_vector_store_path),
         )
+        # Erst nach dem erfolgreichen Speichern: Fingerabdruck dazulegen
+        save_fingerprint(specific_vector_store_path, fingerprint, settings)
         print(f"--- Saved new index to: {vector_store_id} ---")
     return index
 

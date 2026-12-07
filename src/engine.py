@@ -31,6 +31,12 @@ from src.config import (
     VECTOR_STORE_PATH,
 )
 from src.document_loader import load_documents
+from src.index_fingerprint import (
+    compute_fingerprint,
+    fingerprint_matches,
+    index_settings,
+    save_fingerprint,
+)
 from src.model_loader import (
     get_embedding_model,
     initialise_llm,
@@ -39,7 +45,9 @@ from src.model_loader import (
 
 # --- Schritt 1: Vector Store neu erstellen ---
 def _create_new_vector_store(
-        embed_model: HuggingFaceEmbedding
+        embed_model: HuggingFaceEmbedding,
+        fingerprint: str,
+        settings: dict[str, object],
 ) -> VectorStoreIndex:
     """Erstellt einen neuen Vector Store aus den Dokumenten, speichert ihn und gibt ihn zurück."""
 
@@ -68,6 +76,8 @@ def _create_new_vector_store(
     # Index auf der Festplatte speichern, damit er beim nächsten Start
     # nur geladen statt neu berechnet werden muss
     index.storage_context.persist(persist_dir=VECTOR_STORE_PATH.as_posix())
+    # Erst jetzt, wenn alles gespeichert ist: Fingerabdruck dazulegen
+    save_fingerprint(VECTOR_STORE_PATH, fingerprint, settings)
     print("Vector store created and saved.")
     return index
 
@@ -75,15 +85,28 @@ def _create_new_vector_store(
 # --- Schritt 2: Vector Store laden (oder neu erstellen) ---
 def get_vector_store(embed_model: HuggingFaceEmbedding) -> VectorStoreIndex:
     """
-    Lädt den Vector Store von der Festplatte, falls vorhanden;
+    Lädt den Vector Store von der Festplatte, falls vorhanden und aktuell;
     sonst wird ein neuer erstellt.
     """
 
     # Ordner anlegen, falls er noch nicht existiert
     VECTOR_STORE_PATH.mkdir(parents=True, exist_ok=True)
 
-    # Prüfen, ob der Ordner schon Dateien enthält
-    if any(VECTOR_STORE_PATH.iterdir()):
+    # Fingerabdruck der aktuellen Daten und Einstellungen
+    settings: dict[str, object] = index_settings(
+        embed_model.model_name, CHUNK_SIZE, CHUNK_OVERLAP,
+    )
+    fingerprint: str = compute_fingerprint(settings)
+
+    # Ordner mit Dateien, aber anderem Fingerabdruck: Daten oder
+    # Einstellungen haben sich geändert -> neu bauen statt veraltet laden.
+    # Der Neubau überschreibt die alten Index-Dateien im selben Ordner.
+    has_files: bool = any(VECTOR_STORE_PATH.iterdir())
+    if has_files and not fingerprint_matches(VECTOR_STORE_PATH, fingerprint):
+        print("Daten oder Einstellungen haben sich geändert: Index wird neu gebaut...")
+        return _create_new_vector_store(embed_model, fingerprint, settings)
+
+    if has_files:
         print("Loading existing vector store from disk...")
         storage_context: StorageContext = StorageContext.from_defaults(
             persist_dir=VECTOR_STORE_PATH.as_posix()
@@ -96,7 +119,7 @@ def get_vector_store(embed_model: HuggingFaceEmbedding) -> VectorStoreIndex:
         )
     else:
         # Ordner ist leer: Index neu aufbauen
-        return _create_new_vector_store(embed_model)
+        return _create_new_vector_store(embed_model, fingerprint, settings)
 
 
 # --- Hilfsfunktion: System-Prompt als Vorlage für die Dokumente ---
