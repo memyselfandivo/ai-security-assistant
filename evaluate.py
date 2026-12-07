@@ -1,6 +1,7 @@
 # Zum Starten einer Stufe: die Zeilen "from ... (" und ")" sowie die
 # passende Funktion hier UND den Aufruf unten einkommentieren.
 # (Ein Import ganz ohne Namen in den Klammern wäre ein Syntaxfehler.)
+# from evaluation.evaluation_config import EVALUATION_RESULTS_PATH
 # from evaluation.evaluation_engine import (
 #     evaluate_answer_quality,
 #     evaluate_baseline,
@@ -119,6 +120,33 @@ if __name__ == "__main__":
     #     "chatbot_query_rewrite_k10_n5_hyde_answers_2026-12-07_10-30-07.csv",
     #     # Aktuelle Referenz: 10→5 + Datenpflege L04/L07 (Commit 6bbd1c9)
     #     "chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv",
+    # ])
+
+    # Stufe 7: System-Prompt nachgebessert (F18 Begründung, F22 worauf sich
+    # eine Warnung bezieht, F13 Vorbeugung nach einem Vorfall).
+    # Vorab festgelegt: Eine Änderung zählt nur, wenn die Kernaussagen
+    # deutlich über dem Rauschen (~0,04) liegen; die Regeln müssen 4/4
+    # bleiben; keine andere Frage darf um mehr als 0,25 fallen, ohne dass
+    # es sich am Judge erklären lässt.
+    # – Erledigt: Antworten 2026-12-07_21-49-21, Ragas 22-03-39 (0,64/0,55/
+    #   0,85/0,92, unverändert), Antwortqualität 22-12-28: neu 0,80 gegen
+    #   Referenz 0,83 im selben Lauf (im Rauschen), Regeln 4/4.
+    #   F18 0,67 -> 1,0 (nennt jetzt einen Grund). F22 und F13 unverändert.
+    #   F4 1,0 -> 0,5 bei gleichen Chunks: Antwort verdrängt Token-Schritte
+    #   durch allgemeine Vorbeugung -> mögliche Nebenwirkung des F13-Satzes.
+    #   Entscheidung: F18-Satz bleibt, F22- und F13-Satz wieder entfernt.
+    #   Besserer Hebel für F22/F13 vermutlich Datenpflege (V22/G04, L11).
+    # Schritt 1: neue Antworten + die vier Ragas-Metriken (wie Stufe 1b)
+    # evaluate_chatbot_baseline()
+    # Schritt 2: Antwortqualität der neuen Antworten, zusammen mit der
+    # Referenz im selben Lauf (gleicher Judge, direkt vergleichbar).
+    # Der Zeitstempel im Namen sortiert richtig: letzte Datei = neueste.
+    # newest_answers: str = sorted(
+    #     EVALUATION_RESULTS_PATH.glob("chatbot_baseline_evaluation_answers_*.csv")
+    # )[-1].name
+    # evaluate_answer_quality([
+    #     "chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv",
+    #     newest_answers,
     # ])
 
     # Wenn eine Stufe aktiv ist, diese Zeile auskommentieren:
