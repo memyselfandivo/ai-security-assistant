@@ -8,6 +8,7 @@ from llama_index.core.chat_engine import CondensePlusContextChatEngine
 from llama_index.core.chat_engine.types import AgentChatResponse
 from llama_index.core.memory import ChatMemoryBuffer
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.postprocessor.types import BaseNodePostprocessor
 from llama_index.core.schema import Document
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -18,6 +19,8 @@ from src.config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
     LLM_SYSTEM_PROMPT,
+    RERANKER_MODEL_NAME,
+    RERANKER_TOP_N,
     SIMILARITY_TOP_K,
     SYSTEM_PROMPT_CONTEXT_PLACEHOLDER,
     VECTOR_STORE_PATH,
@@ -112,23 +115,74 @@ def _build_context_prompt(system_prompt: str) -> str:
     )
 
 
+# --- Hilfsfunktionen: Reranker ---
+def validate_reranker_config(retriever_k: int, reranker_n: int) -> None:
+    """Bricht mit klarer Meldung ab, wenn eine Reranker-Einstellung ungültig ist."""
+
+    # Ohne diese Prüfung hätte der Reranker nichts auszusortieren,
+    # und man würde unbemerkt ohne echtes Reranking arbeiten.
+    # reranker_n = 0 ist erlaubt: Das heißt "ohne Reranker".
+    if retriever_k < 1 or reranker_n < 0 or (
+        reranker_n > 0 and retriever_k <= reranker_n
+    ):
+        raise ValueError(
+            f"Ungültige Einstellung retriever_k={retriever_k}, "
+            f"reranker_n={reranker_n}: retriever_k muss mindestens 1 sein, "
+            "reranker_n muss 0 (kein Reranker) oder kleiner als retriever_k sein.",
+        )
+
+
+def build_node_postprocessors(
+        retriever_k: int,
+        reranker_n: int,
+) -> list[BaseNodePostprocessor]:
+    """
+    Baut die Zwischenschritte nach der Suche.
+    reranker_n = 0 ergibt eine leere Liste (kein Reranker).
+    """
+
+    validate_reranker_config(retriever_k, reranker_n)
+
+    if reranker_n == 0:
+        return []
+
+    # Der Cross-Encoder sortiert die Kandidaten neu und behält nur die
+    # besten reranker_n.
+    # trust_remote_code=False: Das Modell darf beim Laden keinen
+    # fremden Python-Code ausführen (Standard wäre True).
+    return [
+        SentenceTransformerRerank(
+            top_n=reranker_n,
+            model=RERANKER_MODEL_NAME,
+            trust_remote_code=False,
+        )
+    ]
+
+
 # --- Schritt 3: RAG-Chat-Engine zusammenbauen ---
 def build_chat_engine(
         vector_index: VectorStoreIndex,
         llm: Anthropic,
-        similarity_top_k: int = SIMILARITY_TOP_K,
-        node_postprocessors: list[BaseNodePostprocessor] | None = None,
+        retriever_k: int = SIMILARITY_TOP_K,
+        reranker_n: int = RERANKER_TOP_N,
 ) -> CondensePlusContextChatEngine:
     """
     Baut die Chat-Engine aus einem fertigen Index.
 
     Chatbot UND Evaluation nutzen diese Funktion. So testet die
     Evaluation garantiert denselben Bot, den die Nutzer bekommen.
+    Ohne Angaben gelten die Einstellungen aus src/config.py.
     """
 
-    # Die Suche: holt die similarity_top_k passendsten Chunks
+    # Zuerst prüfen und den Reranker laden: Ein Fehler soll vor der
+    # ersten Frage auffallen, nicht mitten im Gespräch
+    node_postprocessors: list[BaseNodePostprocessor] = (
+        build_node_postprocessors(retriever_k, reranker_n)
+    )
+
+    # Stufe 1 der Suche: holt die retriever_k passendsten Chunks
     retriever: BaseRetriever = vector_index.as_retriever(
-        similarity_top_k=similarity_top_k,
+        similarity_top_k=retriever_k,
     )
 
     # Gedächtnis für den Gesprächsverlauf
@@ -150,7 +204,7 @@ def build_chat_engine(
             # context_prompt ersetzt LlamaIndex' englischen Standardtext
             # komplett durch unseren System-Prompt (inkl. Platzhalter)
             context_prompt=_build_context_prompt(LLM_SYSTEM_PROMPT),
-            # Optionale Zwischenschritte nach der Suche, z. B. ein Reranker
+            # Stufe 2 der Suche: der Reranker (leere Liste = ohne)
             node_postprocessors=node_postprocessors,
         )
     )

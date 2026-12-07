@@ -58,13 +58,10 @@ CHUNKING_STRATEGY_CONFIGS: list[dict[str, int]] = [
     {'size': 1024, 'overlap': 200},
 ]
 
-# --- Reranker (Cross-Encoder) für die zweite Suchstufe (Notebook 6) ---
-# Mehrsprachig (inkl. Deutsch), ca. 0,47 GB.
-# Ersetzt das Kurs-Modell "cross-encoder/ms-marco-MiniLM-L-6-v2" (nur Englisch).
-# Wird beim ersten Lauf nach ~/.cache/huggingface/ heruntergeladen.
-RERANKER_MODEL_NAME: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
-
 # --- Reranker-Varianten für den Vergleich ---
+# Das Reranker-Modell selbst steht in src/config.py (RERANKER_MODEL_NAME),
+# weil auch der Chatbot es nutzt. Es ersetzt das Kurs-Modell
+# "cross-encoder/ms-marco-MiniLM-L-6-v2" (nur Englisch).
 # retriever_k = so viele Chunks holt die grobe Suche
 # reranker_n  = so viele davon gehen nach dem Umsortieren an das LLM
 # retriever_k muss größer sein als reranker_n, sonst gibt es nichts auszuwählen
@@ -75,9 +72,11 @@ RERANKER_CONFIGS: list[dict[str, int]] = [
     # (reranker_evaluation_*_2026-12-03_21-28-38 und _21-54-00):
     # {'retriever_k': 10, 'reranker_n': 2},
     # {'retriever_k': 20, 'reranker_n': 5},
-    # Jetzt mit dem echten Chatbot und 26 Fragen (Schritt 3):
+    # Mit dem echten Chatbot und 26 Fragen (Schritt 3, Commit a0e57ff):
     # A – Kontrolllauf: Was bringen 5 Chunks allein?
     {'retriever_k': 5, 'reranker_n': 0},
-    # B – Was bringt der Reranker zusätzlich?
+    # B – Was bringt der Reranker zusätzlich? -> Gewinner, jetzt im Chatbot
     {'retriever_k': 10, 'reranker_n': 5},
+    # 15→5, 15→6, 20→5, 20→6 nur kostenlos geprüft (reine Suche):
+    # Keine Variante fand mehr erwartete Dokumente als 10→5.
 ]

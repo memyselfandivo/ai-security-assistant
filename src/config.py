@@ -18,8 +18,17 @@ EMBEDDING_MODEL_NAME: str = "ibm-granite/granite-embedding-278m-multilingual"
 
 
 # --- RAG/VectorStore-Konfiguration ---
-# Wie viele der passendsten Textabschnitte pro Frage geholt werden
-SIMILARITY_TOP_K: int = 2
+# Suche in zwei Stufen (gemessen in Schritt 3, Commit a0e57ff):
+# 1. Die Embedding-Suche holt SIMILARITY_TOP_K Kandidaten.
+# 2. Der Reranker liest Frage und Kandidat zusammen und gibt die besten
+#    RERANKER_TOP_N an Claude weiter.
+# RERANKER_TOP_N = 0 schaltet den Reranker ab: Dann bekommt Claude
+# alle SIMILARITY_TOP_K Kandidaten direkt.
+SIMILARITY_TOP_K: int = 10
+RERANKER_TOP_N: int = 5
+# Mehrsprachiger Cross-Encoder (inkl. Deutsch), ca. 0,47 GB.
+# Wird beim ersten Start nach ~/.cache/huggingface/ heruntergeladen.
+RERANKER_MODEL_NAME: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 # Größe eines Textabschnitts (Chunk) in Tokens
 CHUNK_SIZE: int = 512
 # Überlappung zwischen benachbarten Chunks in Tokens

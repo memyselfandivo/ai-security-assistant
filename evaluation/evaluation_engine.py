@@ -3,7 +3,7 @@ from datasets import Dataset
 from llama_index.core.base.base_retriever import BaseRetriever
 from llama_index.core.chat_engine import CondensePlusContextChatEngine
 from llama_index.core.indices import VectorStoreIndex
-from llama_index.core.postprocessor import SentenceTransformerRerank
+from llama_index.core.postprocessor.types import BaseNodePostprocessor
 from llama_index.core.query_engine import (
     BaseQueryEngine,
     RetrieverQueryEngine,
@@ -16,7 +16,6 @@ from ragas.llms.base import LlamaIndexLLMWrapper
 from evaluation.evaluation_config import (
     CHUNKING_STRATEGY_CONFIGS,
     RERANKER_CONFIGS,
-    RERANKER_MODEL_NAME,
 )
 from evaluation.evaluation_helper_functions import (
     evaluate_without_rate_limit,
@@ -33,9 +32,14 @@ from src.config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
     DOCUMENT_LOADER_VERSION,
+    RERANKER_TOP_N,
     SIMILARITY_TOP_K,
 )
-from src.engine import build_chat_engine
+from src.engine import (
+    build_chat_engine,
+    build_node_postprocessors,
+    validate_reranker_config,
+)
 from src.model_loader import get_embedding_model, initialise_llm
 
 
@@ -65,10 +69,10 @@ def evaluate_chatbot_baseline() -> None:
     )
 
     # Dieselbe Funktion, mit der auch main.py den Chatbot baut
+    # Ohne weitere Angaben: Einstellungen aus src/config.py (inkl. Reranker)
     chat_engine: CondensePlusContextChatEngine = build_chat_engine(
         index,
         llm_to_test,
-        similarity_top_k=SIMILARITY_TOP_K,
     )
 
     qa_dataset: Dataset = generate_qa_dataset_from_chat_engine(
@@ -97,54 +101,13 @@ def evaluate_chatbot_baseline() -> None:
     results_df['chunk_size'] = CHUNK_SIZE
     results_df['chunk_overlap'] = CHUNK_OVERLAP
     results_df['retriever_k'] = SIMILARITY_TOP_K
+    results_df['reranker_n'] = RERANKER_TOP_N
     # Damit Läufe mit altem und neuem Loader unterscheidbar bleiben
     results_df['loader_version'] = DOCUMENT_LOADER_VERSION
 
     save_results(results_df, "chatbot_baseline_evaluation")
 
     print("--- ✅ Chatbot Baseline Evaluation Complete ---")
-
-
-def _validate_reranker_config(retriever_k: int, reranker_n: int) -> None:
-    """Bricht mit klarer Meldung ab, wenn eine Reranker-Variante ungültig ist."""
-
-    # Ohne diese Prüfung hätte der Reranker nichts auszusortieren,
-    # und das Ergebnis wäre ein stiller Doppel-Test ohne Reranking.
-    # reranker_n = 0 ist erlaubt: Das ist der Kontrolllauf ohne Reranker.
-    if reranker_n < 0 or (reranker_n > 0 and retriever_k <= reranker_n):
-        raise ValueError(
-            f"Ungültige Variante retriever_k={retriever_k}, "
-            f"reranker_n={reranker_n}: reranker_n muss 0 (kein Reranker) "
-            "oder kleiner als retriever_k sein. Prüfe RERANKER_CONFIGS.",
-        )
-
-
-def _build_node_postprocessors(
-        retriever_k: int,
-        reranker_n: int,
-) -> list[SentenceTransformerRerank]:
-    """
-    Prüft eine Reranker-Variante und baut die Liste der Zwischenschritte
-    nach der Suche. reranker_n = 0 ergibt eine leere Liste (Kontrolllauf).
-    """
-
-    _validate_reranker_config(retriever_k, reranker_n)
-
-    if reranker_n == 0:
-        print("--- Kontrolllauf: ohne Reranker ---")
-        return []
-
-    # Der Cross-Encoder sortiert die Kandidaten neu und behält nur die
-    # besten reranker_n.
-    # trust_remote_code=False: Das Modell darf beim Laden keinen
-    # fremden Python-Code ausführen (Standard wäre True).
-    return [
-        SentenceTransformerRerank(
-            top_n=reranker_n,
-            model=RERANKER_MODEL_NAME,
-            trust_remote_code=False,
-        )
-    ]
 
 
 def evaluate_chatbot_reranker_strategies() -> None:
@@ -178,7 +141,7 @@ def evaluate_chatbot_reranker_strategies() -> None:
     # Alle Varianten VOR dem ersten bezahlten Aufruf prüfen: Ein Tippfehler
     # in der letzten Variante soll nicht erst nach 20 Minuten auffallen
     for config in RERANKER_CONFIGS:
-        _validate_reranker_config(config['retriever_k'], config['reranker_n'])
+        validate_reranker_config(config['retriever_k'], config['reranker_n'])
 
     all_results: list[pd.DataFrame] = []
 
@@ -190,16 +153,16 @@ def evaluate_chatbot_reranker_strategies() -> None:
             print(f"--- Testing Chatbot Config: retrieve_k={retriever_k}, "
                   f"rerank_n={reranker_n} ---")
 
-            node_postprocessors: list[SentenceTransformerRerank] = (
-                _build_node_postprocessors(retriever_k, reranker_n)
-            )
+            if reranker_n == 0:
+                print("--- Kontrolllauf: ohne Reranker ---")
 
-            # Dieselbe Funktion, mit der auch main.py den Chatbot baut
+            # Dieselbe Funktion, mit der auch main.py den Chatbot baut,
+            # nur mit den Zahlen dieser Variante
             chat_engine: CondensePlusContextChatEngine = build_chat_engine(
                 index,
                 llm_to_test,
-                similarity_top_k=retriever_k,
-                node_postprocessors=node_postprocessors,
+                retriever_k=retriever_k,
+                reranker_n=reranker_n,
             )
 
             qa_dataset: Dataset = generate_qa_dataset_from_chat_engine(
@@ -273,9 +236,13 @@ def evaluate_baseline() -> None:
         embed_model=embed_model_to_test,
     )
 
-    # Hinweis: Die Query-Engine nutzt nicht den System-Prompt des Chatbots
+    # Hinweis: Die Query-Engine nutzt nicht den System-Prompt des Chatbots,
+    # aber dieselbe zweistufige Suche (inkl. Reranker) aus src/config.py
     query_engine: BaseQueryEngine = index.as_query_engine(
         similarity_top_k=SIMILARITY_TOP_K,
+        node_postprocessors=build_node_postprocessors(
+            SIMILARITY_TOP_K, RERANKER_TOP_N,
+        ),
         llm=llm_to_test,
     )
 
@@ -309,6 +276,8 @@ def evaluate_baseline() -> None:
     # Phase 3: Chunk-Einstellungen notieren und Ergebnisse speichern
     results_df['chunk_size'] = CHUNK_SIZE
     results_df['chunk_overlap'] = CHUNK_OVERLAP
+    results_df['retriever_k'] = SIMILARITY_TOP_K
+    results_df['reranker_n'] = RERANKER_TOP_N
 
     save_results(results_df, "baseline_evaluation")
 
@@ -349,8 +318,12 @@ def evaluate_chunking_strategies() -> None:
             embed_model=embed_model_to_test,
         )
 
+        # Dieselbe zweistufige Suche (inkl. Reranker) aus src/config.py
         query_engine: BaseQueryEngine = index.as_query_engine(
             similarity_top_k=SIMILARITY_TOP_K,
+            node_postprocessors=build_node_postprocessors(
+                SIMILARITY_TOP_K, RERANKER_TOP_N,
+            ),
             llm=llm_to_test,
         )
 
@@ -380,6 +353,8 @@ def evaluate_chunking_strategies() -> None:
         # in der Tabelle auseinanderhalten kann
         results_df['chunk_size'] = chunk_size
         results_df['chunk_overlap'] = chunk_overlap
+        results_df['retriever_k'] = SIMILARITY_TOP_K
+        results_df['reranker_n'] = RERANKER_TOP_N
 
         all_results.append(results_df)
 
@@ -436,8 +411,10 @@ def evaluate_reranker_strategies() -> None:
         # Stufe 2 (nur wenn reranker_n > 0): Der Cross-Encoder sortiert
         # die Kandidaten neu und behält nur die besten reranker_n.
         # Die Hilfsfunktion prüft die Variante auch gleich.
-        node_postprocessors: list[SentenceTransformerRerank] = (
-            _build_node_postprocessors(retriever_k, reranker_n)
+        if reranker_n == 0:
+            print("--- Kontrolllauf: ohne Reranker ---")
+        node_postprocessors: list[BaseNodePostprocessor] = (
+            build_node_postprocessors(retriever_k, reranker_n)
         )
 
         # Engine aus beiden Stufen zusammensetzen. Der Reranker ist ein
