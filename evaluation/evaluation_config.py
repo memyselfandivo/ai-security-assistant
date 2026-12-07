@@ -71,10 +71,13 @@ RERANKER_MODEL_NAME: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 # reranker_n = 0 bedeutet: Kontrolllauf OHNE Reranker, das LLM bekommt
 # einfach die retriever_k besten Chunks der Embedding-Suche
 RERANKER_CONFIGS: list[dict[str, int]] = [
-    # Schon gemessen (Ergebnis: reranker_evaluation_*_2026-12-03_21-28-38):
+    # Schon gemessen mit Query-Engine und 6 Fragen
+    # (reranker_evaluation_*_2026-12-03_21-28-38 und _21-54-00):
     # {'retriever_k': 10, 'reranker_n': 2},
-    # {'retriever_k': 10, 'reranker_n': 5},
     # {'retriever_k': 20, 'reranker_n': 5},
-    # Kontrolllauf: Liegt der Gewinn bei 10→5 am Reranker oder nur an 5 Chunks?
+    # Jetzt mit dem echten Chatbot und 26 Fragen (Schritt 3):
+    # A – Kontrolllauf: Was bringen 5 Chunks allein?
     {'retriever_k': 5, 'reranker_n': 0},
+    # B – Was bringt der Reranker zusätzlich?
+    {'retriever_k': 10, 'reranker_n': 5},
 ]
