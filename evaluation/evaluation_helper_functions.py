@@ -1,4 +1,7 @@
+import ast
+import io
 import time
+import tokenize
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -31,6 +34,10 @@ from evaluation.evaluation_config import (
     SLEEP_PER_QUESTION,
 )
 from evaluation.evaluation_questions import EVALUATION_DATA
+
+# Nur diese Spalten gehen an Ragas. Zusätzliche Spalten (z. B. die
+# Antwortzeit) bleiben in unseren Dateien, stören aber Ragas nicht.
+RAGAS_INPUT_COLUMNS: tuple[str, ...] = ("question", "answer", "contexts", "ground_truth")
 from src.config import INDEX_NAME_SUFFIX
 from src.document_loader import load_documents
 
@@ -158,6 +165,7 @@ def generate_qa_dataset_from_chat_engine(
 
     responses: list[str] = []
     contexts: list[list[str]] = []
+    response_seconds: list[float] = []
     for question_index, question in enumerate(questions):
         print(
             "Asking the chatbot question "
@@ -170,6 +178,10 @@ def generate_qa_dataset_from_chat_engine(
 
         # Bei einem Fehler (Netzwerk, API-Limit) abbrechen und sagen, bei
         # welcher Frage: Ein Lauf mit Lücken wäre nicht vergleichbar
+        # Zeitmessung: Suche, Reranker, ggf. HyDE und Antwort zusammen,
+        # also die Wartezeit, die ein Nutzer im Chat erlebt.
+        # perf_counter() ist eine Stoppuhr, keine Uhrzeit.
+        start: float = time.perf_counter()
         try:
             response_object: AgentChatResponse = chat_engine.chat(question)
         except Exception as error:
@@ -177,6 +189,7 @@ def generate_qa_dataset_from_chat_engine(
                 f"Frage {question_index + 1} ist fehlgeschlagen: {error}"
             ) from error
 
+        response_seconds.append(round(time.perf_counter() - start, 2))
         responses.append(str(response_object))
         question_contexts: list[str] = [
             node.get_content() for node in response_object.source_nodes
@@ -192,6 +205,7 @@ def generate_qa_dataset_from_chat_engine(
         "answer": responses,
         "contexts": contexts,
         "ground_truth": ground_truths,
+        "response_seconds": response_seconds,
     }
 
     return Dataset.from_dict(response_data)
@@ -250,7 +264,10 @@ def evaluate_with_rate_limit(
 
         # Mini-Dataset mit nur dieser einen Zeile bauen
         single_row_dataset: Dataset = Dataset.from_dict(
-            {key: [value] for key, value in row.items()}
+            {
+                key: [value] for key, value in row.items()
+                if key in RAGAS_INPUT_COLUMNS
+            }
         )
 
         # Nur diese eine Zeile bewerten.
@@ -272,9 +289,18 @@ def evaluate_with_rate_limit(
                 # Letzter Versuch auch fehlgeschlagen: Lauf mit klarer
                 # Meldung abbrechen, statt eine Lücke zu speichern
                 if attempt == total_attempts:
+                    # "Field required" beim Parsen heißt fast immer: Die
+                    # Ausgabe des Judges wurde am Token-Limit abgeschnitten
+                    hint: str = ""
+                    if "Field required" in str(error):
+                        hint = (
+                            "\nHinweis: Vermutlich wurde die Ausgabe des Judges "
+                            "am Token-Limit abgeschnitten. Prüfe "
+                            "EVALUATION_LLM_MAX_NEW_TOKENS in evaluation_config.py."
+                        )
                     raise RuntimeError(
                         f"Bewertung von Frage {i + 1} ist nach "
-                        f"{total_attempts} Versuchen fehlgeschlagen: {error}"
+                        f"{total_attempts} Versuchen fehlgeschlagen: {error}{hint}"
                     ) from error
                 print(
                     f"⚠️ Frage {i + 1}, Versuch {attempt}/{total_attempts} "
@@ -319,9 +345,73 @@ def save_answers(qa_dataset: Dataset, filename_prefix: str) -> Path:
         results_dir
         / f"{filename_prefix}_answers_{timestamp}.csv"
     )
-    qa_dataset.to_pandas().to_csv(answers_path, index=False)
+    answers_df: pd.DataFrame = qa_dataset.to_pandas()
+    # to_pandas() macht aus den Chunk-Listen NumPy-Arrays. Deren Text in
+    # der CSV hat keine Kommas zwischen den Chunks und wäre beim Einlesen
+    # nicht mehr sauber trennbar. list() macht echte Listen daraus.
+    answers_df["contexts"] = answers_df["contexts"].apply(list)
+    answers_df.to_csv(answers_path, index=False)
     print(f"--- 💾 Answers saved to {answers_path} ---")
     return answers_path
+
+
+def _parse_contexts(raw: str) -> list[str]:
+    """
+    Liest die Chunk-Liste aus einer Antwortdatei, in beiden Formaten:
+    neu: "['Chunk 1', 'Chunk 2']"     (Python-Liste)
+    alt: "['Chunk 1'\n 'Chunk 2']"   (NumPy-Array, ohne Kommas)
+
+    ast.literal_eval allein reicht nicht: Zwei Texte OHNE Komma dazwischen
+    klebt Python zu EINEM Text zusammen. Der tokenize-Modul zerlegt den
+    Text dagegen wie Python-Code in Bausteine; jeder Text-Baustein (STRING)
+    ist genau ein Chunk, egal ob Komma oder Zeilenumbruch dazwischen steht.
+    """
+
+    chunks: list[str] = []
+    for token in tokenize.generate_tokens(io.StringIO(raw).readline):
+        if token.type == tokenize.STRING:
+            # literal_eval nur auf EINEN Text-Baustein: führt keinen Code aus
+            chunks.append(ast.literal_eval(token.string))
+    return chunks
+
+
+def load_answers(answers_filename: str) -> Dataset:
+    """
+    Liest eine mit save_answers() gespeicherte Antwortdatei wieder ein.
+    So lassen sich schon bezahlte Antworten erneut bewerten, ohne sie
+    neu zu erzeugen (z. B. nach einem Abbruch in der Bewertung).
+    """
+
+    answers_path: Path = EVALUATION_RESULTS_PATH / answers_filename
+    if not answers_path.is_file():
+        raise FileNotFoundError(f"Antwortdatei nicht gefunden: {answers_path}")
+
+    answers_df: pd.DataFrame = pd.read_csv(answers_path)
+
+    missing: set[str] = set(RAGAS_INPUT_COLUMNS) - set(answers_df.columns)
+    if missing:
+        raise ValueError(
+            f"{answers_filename} ist keine Antwortdatei, es fehlen: {sorted(missing)}",
+        )
+
+    # Die Chunks stehen in der CSV als Text und werden wieder zur Liste
+    contexts: list[list[str]] = []
+    for row_number, raw in enumerate(answers_df["contexts"], start=1):
+        try:
+            parsed: list[str] = _parse_contexts(str(raw))
+        except (ValueError, SyntaxError, tokenize.TokenError) as error:
+            raise ValueError(
+                f"{answers_filename}, Frage {row_number}: Chunks nicht lesbar ({error})",
+            ) from error
+        if not parsed:
+            raise ValueError(
+                f"{answers_filename}, Frage {row_number}: keine Chunks gefunden",
+            )
+        contexts.append(parsed)
+    answers_df["contexts"] = contexts
+
+    print(f"--- {len(answers_df)} gespeicherte Antworten geladen: {answers_filename} ---")
+    return Dataset.from_pandas(answers_df, preserve_index=False)
 
 
 def save_results(results_df: pd.DataFrame, filename_prefix: str) -> None:

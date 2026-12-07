@@ -6,10 +6,13 @@ from llama_index.core import (
 from llama_index.core.base.base_retriever import BaseRetriever
 from llama_index.core.chat_engine import CondensePlusContextChatEngine
 from llama_index.core.chat_engine.types import AgentChatResponse
+from llama_index.core.indices.query.query_transform import HyDEQueryTransform
 from llama_index.core.memory import ChatMemoryBuffer
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.postprocessor.types import BaseNodePostprocessor
+from llama_index.core.prompts import PromptTemplate
+from llama_index.core.retrievers import TransformRetriever
 from llama_index.core.schema import Document
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.anthropic import Anthropic
@@ -18,11 +21,13 @@ from src.config import (
     CHAT_MEMORY_TOKEN_LIMIT,
     CHUNK_OVERLAP,
     CHUNK_SIZE,
+    HYDE_PROMPT,
     LLM_SYSTEM_PROMPT,
     RERANKER_MODEL_NAME,
     RERANKER_TOP_N,
     SIMILARITY_TOP_K,
     SYSTEM_PROMPT_CONTEXT_PLACEHOLDER,
+    USE_HYDE,
     VECTOR_STORE_PATH,
 )
 from src.document_loader import load_documents
@@ -165,6 +170,7 @@ def build_chat_engine(
         llm: Anthropic,
         retriever_k: int = SIMILARITY_TOP_K,
         reranker_n: int = RERANKER_TOP_N,
+        use_hyde: bool = USE_HYDE,
 ) -> CondensePlusContextChatEngine:
     """
     Baut die Chat-Engine aus einem fertigen Index.
@@ -184,6 +190,25 @@ def build_chat_engine(
     retriever: BaseRetriever = vector_index.as_retriever(
         similarity_top_k=retriever_k,
     )
+
+    # Optional davor: HyDE. TransformRetriever ist eine Hülle um die Suche:
+    # Erst schreibt Claude die ausgedachte Antwort, dann wird gesucht.
+    # include_original=True: Gesucht wird mit dem Mittelwert aus
+    # ausgedachter Antwort UND Originalfrage. Das dämpft Fehler, wenn die
+    # ausgedachte Antwort in die falsche Richtung geht.
+    # Der Reranker bewertet danach weiter gegen die Originalfrage.
+    # Kein stiller Rückfall: Scheitert der HyDE-Aufruf, wird der Fehler
+    # gemeldet (im Chat pro Nachricht, in der Evaluation mit Fragenummer).
+    if use_hyde:
+        hyde_transform: HyDEQueryTransform = HyDEQueryTransform(
+            llm=llm,
+            hyde_prompt=PromptTemplate(HYDE_PROMPT),
+            include_original=True,
+        )
+        retriever = TransformRetriever(
+            retriever=retriever,
+            query_transform=hyde_transform,
+        )
 
     # Gedächtnis für den Gesprächsverlauf
     memory: ChatMemoryBuffer = ChatMemoryBuffer.from_defaults(

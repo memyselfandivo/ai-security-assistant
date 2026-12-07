@@ -15,6 +15,7 @@ from ragas.llms.base import LlamaIndexLLMWrapper
 
 from evaluation.evaluation_config import (
     CHUNKING_STRATEGY_CONFIGS,
+    EVALUATION_RESULTS_PATH,
     RERANKER_CONFIGS,
 )
 from evaluation.evaluation_helper_functions import (
@@ -24,6 +25,7 @@ from evaluation.evaluation_helper_functions import (
     generate_qa_dataset_from_chat_engine,
     get_evaluation_data,
     get_or_build_index,
+    load_answers,
     save_answers,
     save_results,
 )
@@ -104,19 +106,30 @@ def evaluate_chatbot_baseline() -> None:
     results_df['reranker_n'] = RERANKER_TOP_N
     # Damit Läufe mit altem und neuem Loader unterscheidbar bleiben
     results_df['loader_version'] = DOCUMENT_LOADER_VERSION
+    # Antwortzeit pro Frage; die Summary zeigt den Durchschnitt
+    results_df['response_seconds'] = qa_dataset['response_seconds']
 
     save_results(results_df, "chatbot_baseline_evaluation")
 
     print("--- ✅ Chatbot Baseline Evaluation Complete ---")
 
 
-def evaluate_chatbot_reranker_strategies() -> None:
+def _evaluate_chatbot_variants(
+        variants: list[dict[str, int | bool]],
+        result_prefix: str,
+) -> None:
     """
-    Bewertet Reranker-Varianten mit dem echten Chatbot (inkl. System-Prompt).
-    Varianten aus RERANKER_CONFIGS, Chunks aus src/config.py.
+    Bewertet mehrere Varianten des echten Chatbots nacheinander.
+
+    Jede Variante ist ein dict mit retriever_k, reranker_n und use_hyde.
+    Diese Werte gehen direkt an build_chat_engine(), also an dieselbe
+    Funktion, mit der main.py den Chatbot baut.
     """
 
-    print("\n--- 🚀 Stage 3b: Evaluating Reranker Strategies (Real Chatbot) ---")
+    # Alle Varianten VOR dem ersten bezahlten Aufruf prüfen: Ein Tippfehler
+    # in der letzten Variante soll nicht erst nach 20 Minuten auffallen
+    for variant in variants:
+        validate_reranker_config(variant['retriever_k'], variant['reranker_n'])
 
     # Modelle nur einmal laden, nicht pro Variante (spart Zeit)
     llm_to_test: Anthropic = initialise_llm()
@@ -138,31 +151,29 @@ def evaluate_chatbot_reranker_strategies() -> None:
         embed_model=embed_model_to_test,
     )
 
-    # Alle Varianten VOR dem ersten bezahlten Aufruf prüfen: Ein Tippfehler
-    # in der letzten Variante soll nicht erst nach 20 Minuten auffallen
-    for config in RERANKER_CONFIGS:
-        validate_reranker_config(config['retriever_k'], config['reranker_n'])
-
     all_results: list[pd.DataFrame] = []
 
     try:
-        for config in RERANKER_CONFIGS:
+        for variant in variants:
 
-            retriever_k, reranker_n = config['retriever_k'], config['reranker_n']
+            retriever_k: int = int(variant['retriever_k'])
+            reranker_n: int = int(variant['reranker_n'])
+            use_hyde: bool = bool(variant['use_hyde'])
 
             print(f"--- Testing Chatbot Config: retrieve_k={retriever_k}, "
-                  f"rerank_n={reranker_n} ---")
+                  f"rerank_n={reranker_n}, use_hyde={use_hyde} ---")
 
             if reranker_n == 0:
                 print("--- Kontrolllauf: ohne Reranker ---")
 
             # Dieselbe Funktion, mit der auch main.py den Chatbot baut,
-            # nur mit den Zahlen dieser Variante
+            # nur mit den Werten dieser Variante
             chat_engine: CondensePlusContextChatEngine = build_chat_engine(
                 index,
                 llm_to_test,
                 retriever_k=retriever_k,
                 reranker_n=reranker_n,
+                use_hyde=use_hyde,
             )
 
             qa_dataset: Dataset = generate_qa_dataset_from_chat_engine(
@@ -172,12 +183,13 @@ def evaluate_chatbot_reranker_strategies() -> None:
             )
 
             # Antworten pro Variante sofort sichern
+            hyde_tag: str = "_hyde" if use_hyde else ""
             save_answers(
                 qa_dataset,
-                f"chatbot_reranker_k{retriever_k}_n{reranker_n}",
+                f"{result_prefix}_k{retriever_k}_n{reranker_n}{hyde_tag}",
             )
 
-            print("--- Running Ragas evaluation for chatbot reranker... ---")
+            print("--- Running Ragas evaluation for chatbot variant... ---")
 
             results_df: pd.DataFrame = evaluate_with_rate_limit(
                 qa_dataset,
@@ -191,7 +203,11 @@ def evaluate_chatbot_reranker_strategies() -> None:
             results_df['chunk_overlap'] = CHUNK_OVERLAP
             results_df['retriever_k'] = retriever_k
             results_df['reranker_n'] = reranker_n
+            results_df['use_hyde'] = use_hyde
             results_df['loader_version'] = DOCUMENT_LOADER_VERSION
+            # Antwortzeit pro Frage; die Summary zeigt den Durchschnitt.
+            # Ragas liefert die Zeilen in derselben Reihenfolge wie die Fragen.
+            results_df['response_seconds'] = qa_dataset['response_seconds']
 
             all_results.append(results_df)
 
@@ -204,16 +220,115 @@ def evaluate_chatbot_reranker_strategies() -> None:
             print("⚠️ Abbruch: Speichere die bereits fertigen Varianten...")
             save_results(
                 pd.concat(all_results, ignore_index=True),
-                "chatbot_reranker_evaluation_teilweise",
+                f"{result_prefix}_evaluation_teilweise",
             )
         raise
 
     # Ergebnisse aller Varianten untereinander zu einer Tabelle zusammenfügen
     final_df: pd.DataFrame = pd.concat(all_results, ignore_index=True)
 
-    save_results(final_df, "chatbot_reranker_evaluation")
+    save_results(final_df, f"{result_prefix}_evaluation")
+
+
+def evaluate_chatbot_reranker_strategies() -> None:
+    """
+    Bewertet Reranker-Varianten mit dem echten Chatbot (inkl. System-Prompt).
+    Varianten aus RERANKER_CONFIGS, ohne HyDE, Chunks aus src/config.py.
+    """
+
+    print("\n--- 🚀 Stage 3b: Evaluating Reranker Strategies (Real Chatbot) ---")
+
+    variants: list[dict[str, int | bool]] = [
+        {**config, 'use_hyde': False} for config in RERANKER_CONFIGS
+    ]
+    _evaluate_chatbot_variants(variants, "chatbot_reranker")
 
     print("--- ✅ Chatbot Reranker Evaluation Complete ---")
+
+
+def evaluate_saved_answers(
+        answers_filename: str,
+        variant: dict[str, int | bool],
+        result_prefix: str,
+        merge_with_detailed_filename: str | None = None,
+) -> None:
+    """
+    Bewertet schon gespeicherte Chatbot-Antworten, ohne sie neu zu erzeugen.
+
+    variant: die Einstellungen, mit denen die Antworten erzeugt wurden
+             (retriever_k, reranker_n, use_hyde). Chunk-Größe und Loader
+             kommen aus src/config.py und müssen ebenfalls dazu passen.
+    merge_with_detailed_filename: optional eine fertige Ergebnisdatei
+             (z. B. ..._teilweise_detailed_...), mit der die neuen
+             Ergebnisse zu einer gemeinsamen Datei zusammengeführt werden.
+    """
+
+    print(f"\n--- 🚀 Bewerte gespeicherte Antworten: {answers_filename} ---")
+
+    # Zuerst alles laden und prüfen, was schiefgehen kann: Fehler sollen
+    # VOR dem ersten bezahlten Judge-Aufruf auffallen
+    qa_dataset: Dataset = load_answers(answers_filename)
+
+    previous_df: pd.DataFrame | None = None
+    if merge_with_detailed_filename is not None:
+        previous_path = EVALUATION_RESULTS_PATH / merge_with_detailed_filename
+        if not previous_path.is_file():
+            raise FileNotFoundError(f"Ergebnisdatei nicht gefunden: {previous_path}")
+        previous_df = pd.read_csv(previous_path)
+
+    ragas_llm: LlamaIndexLLMWrapper
+    ragas_embeddings: HuggingFaceEmbeddings
+    ragas_llm, ragas_embeddings = load_ragas_models()
+
+    results_df: pd.DataFrame = evaluate_with_rate_limit(
+        qa_dataset,
+        ragas_llm,
+        ragas_embeddings,
+    )
+
+    # Dieselben Spalten wie bei _evaluate_chatbot_variants
+    results_df['chunk_size'] = CHUNK_SIZE
+    results_df['chunk_overlap'] = CHUNK_OVERLAP
+    results_df['retriever_k'] = variant['retriever_k']
+    results_df['reranker_n'] = variant['reranker_n']
+    results_df['use_hyde'] = variant['use_hyde']
+    results_df['loader_version'] = DOCUMENT_LOADER_VERSION
+    if 'response_seconds' in qa_dataset.column_names:
+        results_df['response_seconds'] = qa_dataset['response_seconds']
+
+    if previous_df is not None:
+        # Spalten müssen übereinstimmen, sonst entstehen leere Zellen
+        if set(previous_df.columns) != set(results_df.columns):
+            print("⚠️ Spalten weichen ab, speichere nur die neuen Ergebnisse.")
+            print(f"   nur alt: {sorted(set(previous_df.columns) - set(results_df.columns))}")
+            print(f"   nur neu: {sorted(set(results_df.columns) - set(previous_df.columns))}")
+        else:
+            results_df = pd.concat([previous_df, results_df], ignore_index=True)
+
+    save_results(results_df, f"{result_prefix}_evaluation")
+
+    print("--- ✅ Bewertung gespeicherter Antworten abgeschlossen ---")
+
+
+def evaluate_chatbot_query_rewriting() -> None:
+    """
+    Bewertet HyDE mit dem echten Chatbot: einmal ohne, einmal mit.
+    Alle anderen Einstellungen aus src/config.py (Suche 10→5).
+
+    Der Lauf ohne HyDE wiederholt die Referenz aus Schritt 3 und zeigt so,
+    wie stark zwei identische Läufe voneinander abweichen (Rauschen).
+    """
+
+    print("\n--- 🚀 Stage 4: Evaluating Query Rewriting (HyDE, Real Chatbot) ---")
+
+    variants: list[dict[str, int | bool]] = [
+        {'retriever_k': SIMILARITY_TOP_K, 'reranker_n': RERANKER_TOP_N,
+         'use_hyde': use_hyde}
+        for use_hyde in (False, True)
+    ]
+    _evaluate_chatbot_variants(variants, "chatbot_query_rewrite")
+
+    print("--- ✅ Chatbot Query Rewrite Evaluation Complete ---")
 
 
 def evaluate_baseline() -> None:

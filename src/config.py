@@ -29,6 +29,36 @@ RERANKER_TOP_N: int = 5
 # Mehrsprachiger Cross-Encoder (inkl. Deutsch), ca. 0,47 GB.
 # Wird beim ersten Start nach ~/.cache/huggingface/ heruntergeladen.
 RERANKER_MODEL_NAME: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+
+
+# --- Query Rewriting: HyDE (Hypothetical Document Embeddings) ---
+# Vor der Suche schreibt Claude eine ausgedachte Antwort. Gesucht wird mit
+# dem Mittelwert aus ausgedachter Antwort und Originalfrage. Die Antwort
+# sieht niemand, sie dient nur der Suche.
+# Kostet einen zusätzlichen Claude-Aufruf pro Nachricht.
+# Gemessen in Schritt 4 (2026-12-07, 26 Fragen, gleicher Lauf):
+# Recall +0,05, aber Correctness −0,015 und +3 s Wartezeit pro Antwort.
+# Bessere Suche, keine besseren Antworten -> bleibt aus.
+USE_HYDE: bool = False
+# {context_str} ist der Platzhalter, an dem LlamaIndex die Frage einsetzt.
+# Kurz halten: Das Embedding-Modell liest nur 512 Tokens.
+# Version 2: Claude soll von dem Ereignis ausgehen statt auszuweichen.
+# Grund (Vortest): Bei aktuellen Vorfällen, die Claude nicht kennt
+# (z. B. F26, NSA-Warnung), schrieb es "ist mir nicht bekannt ..." und
+# lenkte die Suche weg vom richtigen Dokument. Die ausgedachte Antwort
+# sieht niemand; sie bestimmt nur, WO gesucht wird.
+HYDE_PROMPT: str = (
+    "Du hilfst einer Suchmaschine, passende Ratgebertexte zu finden. "
+    "Die Frage kann sich auf aktuelle Ereignisse beziehen, die du nicht "
+    "kennst. Das ist in Ordnung: Gehe davon aus, dass das genannte "
+    "Ereignis tatsächlich stattgefunden hat. Schreibe einen kurzen Absatz "
+    "(höchstens 100 Wörter), wie ihn ein deutschsprachiger Ratgeber zur "
+    "IT-Sicherheit für Privatpersonen dazu schreiben würde. Verwende "
+    "passende Fachbegriffe. Schreibe nur den Absatz, ohne Hinweise darauf, "
+    "was du weißt oder nicht weißt, und ohne Rückfragen.\n\n"
+    "Frage: {context_str}\n\n"
+    "Absatz:"
+)
 # Größe eines Textabschnitts (Chunk) in Tokens
 CHUNK_SIZE: int = 512
 # Überlappung zwischen benachbarten Chunks in Tokens

@@ -10,7 +10,12 @@ from ragas.metrics.base import Metric
 
 # --- LLM-Modell-Konfiguration (der "Judge", der die Antworten benotet) ---
 EVALUATION_LLM_MODEL: str = "claude-haiku-5-5"
-EVALUATION_LLM_MAX_NEW_TOKENS: int = 4096
+# Obergrenze für die Ausgabe des Judges, Claudes Nachdenken zählt mit.
+# 4096 war zu knapp: Bei langen Antworten (über 25 Aussagen) wurde die
+# Faithfulness-Bewertung mitten im JSON abgeschnitten.
+# Kostet nichts extra: Bezahlt werden nur tatsächlich erzeugte Tokens.
+# ~16000 ist Anthropics Empfehlung für Anfragen ohne Streaming.
+EVALUATION_LLM_MAX_NEW_TOKENS: int = 16000
 EVALUATION_LLM_EFFORT: str = "low"
 
 # --- Embedding-Modell-Konfiguration ---
@@ -43,9 +48,10 @@ EVALUATION_METRICS: list[Metric] = [
 SLEEP_PER_EVALUATION: int = 5
 SLEEP_PER_QUESTION: int = 2
 
-# --- Wiederholungen, wenn der Judge ungültiges JSON liefert ---
-# Bei langen Antworten vergisst der Judge manchmal ein Feld. Das ist Zufall,
-# ein neuer Versuch klappt meist. Erst danach bricht der Lauf ab.
+# --- Wiederholungen bei Fehlern in der Bewertung ---
+# Helfen bei echten Zufallsfehlern (z. B. kurze Netzwerkprobleme).
+# Helfen NICHT bei abgeschnittener Judge-Ausgabe: Die ist bei derselben
+# Antwort jedes Mal gleich lang. Dann EVALUATION_LLM_MAX_NEW_TOKENS prüfen.
 EVALUATION_MAX_RETRIES: int = 2
 
 # --- Chunk-Varianten für den Vergleich (Notebook 5) ---
