@@ -1,0 +1,8 @@
+answers_file,frage_nr,kernaussagen_abgedeckt,verhaltensregel_erfuellt
+chatbot_baseline_evaluation_answers_2026-12-04_12-40-08.csv,13.5,0.7334615384615385,1.0
+chatbot_baseline_evaluation_answers_2026-12-04_16-57-30.csv,13.5,0.7353846153846154,1.0
+chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv,13.5,0.8353846153846154,1.0
+chatbot_query_rewrite_k10_n5_answers_2026-12-07_10-10-38.csv,13.5,0.7438461538461538,1.0
+chatbot_query_rewrite_k10_n5_hyde_answers_2026-12-07_10-30-07.csv,13.5,0.7553846153846154,1.0
+chatbot_reranker_k10_n5_answers_2026-12-04_22-29-44.csv,13.5,0.7769230769230769,1.0
+chatbot_reranker_k5_n0_answers_2026-12-04_22-11-56.csv,13.5,0.795,1.0

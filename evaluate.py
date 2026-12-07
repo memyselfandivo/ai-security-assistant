@@ -95,7 +95,31 @@ if __name__ == "__main__":
     # evaluate_answer_quality(
     #     ["chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv"],
     # )
-    # – Teil 2 (später): die sechs älteren Läufe dazunehmen
+    # – Teil 2: alle 7 Chatbot-Läufe mit demselben Maßstab (Commit 062e38c),
+    #   ~210 Judge-Aufrufe. Die Referenz ist zum dritten Mal dabei und
+    #   zeigt nebenbei das Rauschen des Judges.
+    # – Erledigt (2026-12-07_21-33-34). Kernaussagen / Regeln:
+    #   Loader v1 0,73 | Loader v2 0,74 | k=5 ohne Reranker 0,80 |
+    #   10→5 0,78 und 0,74 | HyDE 0,76 | Datenpflege 0,84 | Regeln 28/28.
+    #   Rauschen: Judge allein ±0,01 (Referenz 0,835 statt 0,845),
+    #   zwei Chatbot-Läufe gleicher Einstellung 0,03. Nur die Datenpflege
+    #   liegt deutlich darüber, und zwar genau bei F9 (L04) und F11 (L07).
+    # evaluate_answer_quality([
+    #     # Loader v1, k=2 ohne Reranker (Commit b35655c)
+    #     "chatbot_baseline_evaluation_answers_2026-12-04_12-40-08.csv",
+    #     # Loader v2, k=2 ohne Reranker (Commit 2d1c8b7)
+    #     "chatbot_baseline_evaluation_answers_2026-12-04_16-57-30.csv",
+    #     # 5 Chunks ohne Reranker (Kontrolllauf, Commit a0e57ff)
+    #     "chatbot_reranker_k5_n0_answers_2026-12-04_22-11-56.csv",
+    #     # Reranker 10→5 (Gewinner, Commit a0e57ff)
+    #     "chatbot_reranker_k10_n5_answers_2026-12-04_22-29-44.csv",
+    #     # 10→5 ohne HyDE (Wiederholung vor der Datenpflege)
+    #     "chatbot_query_rewrite_k10_n5_answers_2026-12-07_10-10-38.csv",
+    #     # 10→5 mit HyDE (verworfen)
+    #     "chatbot_query_rewrite_k10_n5_hyde_answers_2026-12-07_10-30-07.csv",
+    #     # Aktuelle Referenz: 10→5 + Datenpflege L04/L07 (Commit 6bbd1c9)
+    #     "chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv",
+    # ])
 
     # Wenn eine Stufe aktiv ist, diese Zeile auskommentieren:
     print("Keine Evaluations-Stufe aktiv. Siehe evaluate.py.")
