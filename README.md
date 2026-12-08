@@ -121,3 +121,12 @@ The code is released under the [MIT License](LICENSE).
 ## Background
 
 I built this as the final project of an AI Engineering course in 2026. I come from product design, and that shaped the focus here: the audience, the tone of the answers, and checking that each change actually helped users.
+
+The course provided seven lesson notebooks that walk through building a RAG system step by step, plus starter versions of files such as `main.py`, `evaluate.py` and `src/config.py`. The lesson notebooks are course material and not part of this repository. Starting from that scaffold, I built and adapted:
+
+- the knowledge base and the system prompt
+- the custom document loader and the automatic index rebuild
+- the two-stage retrieval with the reranker
+- the core-claims metric and the behaviour checks
+- every evaluation run and the decisions based on them
+- the Gradio web app
