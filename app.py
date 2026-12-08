@@ -47,6 +47,19 @@ EXAMPLES: list[str] = [
     "fremde Netzwerke eindringt.",
 ]
 
+# Schlichte Systemschrift statt der Google-Schrift des Soft-Themes.
+# Reihenfolge = Rückfallkette: Mac nutzt Helvetica Neue, Windows und
+# Android landen bei Arial. Futura wäre nur auf dem Mac verfügbar.
+# Nebeneffekt: Die Seite lädt keine Schrift mehr von Google nach.
+# gr.themes.Font = Schrift, die schon auf dem Gerät ist (Gradio braucht
+# Font-Objekte, mit einfachen Texten bricht der Start ab).
+THEME: gr.themes.Base = gr.themes.Soft(
+    font=[
+        gr.themes.Font(name)
+        for name in ("Helvetica Neue", "Helvetica", "Arial", "sans-serif")
+    ],
+)
+
 DESCRIPTION: str = (
     "Ordnet Nachrichten über KI und Cybersicherheit ein und hilft dir, dich "
     "im Alltag zu schützen. Wissensstand: 04.12.2026.  \n"
@@ -184,7 +197,7 @@ def main() -> None:
 
     if not args.share:
         # Nur auf diesem Rechner erreichbar (http://127.0.0.1:7860)
-        demo.launch(theme="soft", inbrowser=True)
+        demo.launch(theme=THEME, inbrowser=True)
         return
 
     # Neues Zufallspasswort bei jedem Start: Ein alter Link nützt
@@ -196,7 +209,7 @@ def main() -> None:
     print(f"  Passwort: {password}")
     print("=" * 50 + "\n")
     demo.launch(
-        theme="soft",
+        theme=THEME,
         share=True,
         auth=(SHARE_USERNAME, password),
         auth_message="Zugang zum KI-Sicherheitsassistenten (Passwort steht beim Vortragenden).",
