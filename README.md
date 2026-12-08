@@ -80,7 +80,6 @@ data/                      knowledge base (Q, V, L, G documents)
 evaluation/                test questions, core claims, metrics, results
 evaluate.py                entry point and log of all evaluation runs
 notebooks/                 analysis of chunking, reranking and query rewriting
-evaluation_flow.html       diagram of the evaluation pipeline
 ```
 
 ## Running it locally

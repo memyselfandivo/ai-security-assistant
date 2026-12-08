@@ -12,6 +12,9 @@ evaluation/evaluation_vector_stores/
 # --- Kursmaterial (nicht eigene Arbeit, jederzeit neu vom Kurs erhältlich) ---
 # Der führende / bedeutet: nur im Projektordner selbst, nicht in Unterordnern
 /[0-9]_*.ipynb
+# Übersicht der Referenz-Evaluation vom Instructor (beschreibt nicht
+# dieses Projekt, sondern die Kurs-Pipeline)
+/evaluation_flow.html
 
 # --- Automatisch erzeugte Dateien ---
 __pycache__/
