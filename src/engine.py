@@ -194,20 +194,24 @@ def build_chat_engine(
         retriever_k: int = SIMILARITY_TOP_K,
         reranker_n: int = RERANKER_TOP_N,
         use_hyde: bool = USE_HYDE,
+        node_postprocessors: list[BaseNodePostprocessor] | None = None,
 ) -> CondensePlusContextChatEngine:
     """
     Baut die Chat-Engine aus einem fertigen Index.
 
-    Chatbot UND Evaluation nutzen diese Funktion. So testet die
+    Chatbot, Web-App UND Evaluation nutzen diese Funktion. So testet die
     Evaluation garantiert denselben Bot, den die Nutzer bekommen.
     Ohne Angaben gelten die Einstellungen aus src/config.py.
+
+    node_postprocessors: optional ein schon geladener Reranker (aus
+    build_node_postprocessors). Die Web-App baut pro Frage eine frische
+    Engine und soll das Reranker-Modell nicht jedes Mal neu laden.
     """
 
     # Zuerst prüfen und den Reranker laden: Ein Fehler soll vor der
     # ersten Frage auffallen, nicht mitten im Gespräch
-    node_postprocessors: list[BaseNodePostprocessor] = (
-        build_node_postprocessors(retriever_k, reranker_n)
-    )
+    if node_postprocessors is None:
+        node_postprocessors = build_node_postprocessors(retriever_k, reranker_n)
 
     # Stufe 1 der Suche: holt die retriever_k passendsten Chunks
     retriever: BaseRetriever = vector_index.as_retriever(

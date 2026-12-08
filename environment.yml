@@ -24,3 +24,5 @@ dependencies:
     - llama-index-llms-anthropic
     # anthropic 2.x breaks llama-index-llms-anthropic 0.13.0 ("Cannot instantiate typing.Union")
     - anthropic<2
+    # Web-App (app.py); Version wie im Kurs-Notebook, Gradio 6 änderte viel
+    - gradio==6.3.0
