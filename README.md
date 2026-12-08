@@ -4,7 +4,13 @@ A German-language RAG chatbot that helps non-experts make sense of news about AI
 
 Ask it *"Were the supermarket freezers hacked by an AI?"* and it explains what really happened, whether AI played a role, and what the lesson is for your own smart-home devices. It cites the sources it used.
 
-<!-- TODO: add a screenshot of the Gradio app, e.g. docs/screenshot.png -->
+![The web app answering whether full-disk encryption needs changing because of the NSA's quantum warning](docs/screenshot-answer.png)
+
+*Question: "My laptop is protected with full-disk encryption. Do I need to change anything because of the quantum warning?" The answer first gives a short verdict, then explains why, then lists concrete steps.*
+
+![The end of the same answer, with the date of the information and the linked sources](docs/screenshot-sources.png)
+
+*The end of the same answer: the date of the information and the sources it is based on, with links.*
 
 > **Note:** The bot, its knowledge base and the code comments are in German, because the target audience is German-speaking. Its knowledge ends on 4 December 2026.
 
