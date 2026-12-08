@@ -24,10 +24,10 @@ if __name__ == "__main__":
     # evaluate_baseline()
 
     # Stufe 1b: Der echte Chatbot (dieselbe Engine wie main.py, MIT System-Prompt)
-    # – Loader v1 erledigt (2026-12-04_12-53-09, Commit b35655c)
-    # – Loader v2 erledigt (2026-12-04_17-13-22, Commit 2d1c8b7)
+    # – Loader v1 erledigt (2026-12-04_12-53-09, Commit ec69f8e)
+    # – Loader v2 erledigt (2026-12-04_17-13-22, Commit 50d6c33)
     # Nutzt automatisch die Einstellungen aus src/config.py (jetzt 10→5).
-    # – Datenpflege L04/L07 erledigt (2026-12-07_14-40-00, Commit 6bbd1c9):
+    # – Datenpflege L04/L07 erledigt (2026-12-07_14-40-00, Commit e117a65):
     #   neue Referenz 0,63/0,84/0,92 (Faithfulness/Precision/Recall),
     #   Correctness 0,54 unverändert. Vergleichsläufe 10→5 ohne Datenpflege:
     #   2026-12-04_22-49-13 und 2026-12-07_11-13-35.
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     # evaluate_reranker_strategies()
 
     # Stufe 3b: Reranker-Varianten mit dem echten Chatbot – erledigt
-    # (26 Fragen, 2026-12-04_22-49-13, Commit a0e57ff; Gewinner 10→5)
+    # (26 Fragen, 2026-12-04_22-49-13, Commit e0e1737; Gewinner 10→5)
     # evaluate_chatbot_reranker_strategies()
 
     # Stufe 4: Query Rewriting (HyDE) mit dem echten Chatbot (26 Fragen)
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     # evaluate_answer_quality(
     #     ["chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv"],
     # )
-    # – Teil 2: alle 7 Chatbot-Läufe mit demselben Maßstab (Commit 062e38c),
+    # – Teil 2: alle 7 Chatbot-Läufe mit demselben Maßstab (Commit 3288bbb),
     #   ~210 Judge-Aufrufe. Die Referenz ist zum dritten Mal dabei und
     #   zeigt nebenbei das Rauschen des Judges.
     # – Erledigt (2026-12-07_21-33-34). Kernaussagen / Regeln:
@@ -106,19 +106,19 @@ if __name__ == "__main__":
     #   zwei Chatbot-Läufe gleicher Einstellung 0,03. Nur die Datenpflege
     #   liegt deutlich darüber, und zwar genau bei F9 (L04) und F11 (L07).
     # evaluate_answer_quality([
-    #     # Loader v1, k=2 ohne Reranker (Commit b35655c)
+    #     # Loader v1, k=2 ohne Reranker (Commit ec69f8e)
     #     "chatbot_baseline_evaluation_answers_2026-12-04_12-40-08.csv",
-    #     # Loader v2, k=2 ohne Reranker (Commit 2d1c8b7)
+    #     # Loader v2, k=2 ohne Reranker (Commit 50d6c33)
     #     "chatbot_baseline_evaluation_answers_2026-12-04_16-57-30.csv",
-    #     # 5 Chunks ohne Reranker (Kontrolllauf, Commit a0e57ff)
+    #     # 5 Chunks ohne Reranker (Kontrolllauf, Commit e0e1737)
     #     "chatbot_reranker_k5_n0_answers_2026-12-04_22-11-56.csv",
-    #     # Reranker 10→5 (Gewinner, Commit a0e57ff)
+    #     # Reranker 10→5 (Gewinner, Commit e0e1737)
     #     "chatbot_reranker_k10_n5_answers_2026-12-04_22-29-44.csv",
     #     # 10→5 ohne HyDE (Wiederholung vor der Datenpflege)
     #     "chatbot_query_rewrite_k10_n5_answers_2026-12-07_10-10-38.csv",
     #     # 10→5 mit HyDE (verworfen)
     #     "chatbot_query_rewrite_k10_n5_hyde_answers_2026-12-07_10-30-07.csv",
-    #     # Aktuelle Referenz: 10→5 + Datenpflege L04/L07 (Commit 6bbd1c9)
+    #     # Aktuelle Referenz: 10→5 + Datenpflege L04/L07 (Commit e117a65)
     #     "chatbot_baseline_evaluation_answers_2026-12-07_14-25-54.csv",
     # ])
 

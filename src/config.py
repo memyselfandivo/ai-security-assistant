@@ -18,7 +18,7 @@ EMBEDDING_MODEL_NAME: str = "ibm-granite/granite-embedding-278m-multilingual"
 
 
 # --- RAG/VectorStore-Konfiguration ---
-# Suche in zwei Stufen (gemessen in Schritt 3, Commit a0e57ff):
+# Suche in zwei Stufen (gemessen in Schritt 3, Commit e0e1737):
 # 1. Die Embedding-Suche holt SIMILARITY_TOP_K Kandidaten.
 # 2. Der Reranker liest Frage und Kandidat zusammen und gibt die besten
 #    RERANKER_TOP_N an Claude weiter.

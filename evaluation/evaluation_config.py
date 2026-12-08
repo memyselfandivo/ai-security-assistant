@@ -180,7 +180,7 @@ RERANKER_CONFIGS: list[dict[str, int]] = [
     # (reranker_evaluation_*_2026-12-03_21-28-38 und _21-54-00):
     # {'retriever_k': 10, 'reranker_n': 2},
     # {'retriever_k': 20, 'reranker_n': 5},
-    # Mit dem echten Chatbot und 26 Fragen (Schritt 3, Commit a0e57ff):
+    # Mit dem echten Chatbot und 26 Fragen (Schritt 3, Commit e0e1737):
     # A – Kontrolllauf: Was bringen 5 Chunks allein?
     {'retriever_k': 5, 'reranker_n': 0},
     # B – Was bringt der Reranker zusätzlich? -> Gewinner, jetzt im Chatbot
